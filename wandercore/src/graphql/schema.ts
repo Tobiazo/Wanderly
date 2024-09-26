@@ -1,4 +1,4 @@
-
+import prisma from "@/db";
 import {
   GraphQLObjectType,
   GraphQLSchema,
@@ -7,33 +7,28 @@ import {
   GraphQLFloat,
   GraphQLInt,
 } from "graphql";
-import dbService from "@/db/index"; 
-import city from "@/db/schema/City/City"; 
-
 
 const CityType = new GraphQLObjectType({
   name: "City",
   fields: () => ({
-    name: { type: GraphQLString },        
-    lat: { type: GraphQLFloat },          
-    long: { type: GraphQLFloat },         
-    inhabitants: { type: GraphQLInt },    
+    name: { type: GraphQLString },
+    latitude: { type: GraphQLFloat },
+    longtitude: { type: GraphQLFloat },
+    inhabitants: { type: GraphQLInt },
   }),
 });
-
 
 const RootQuery = new GraphQLObjectType({
   name: "RootQueryType",
   fields: {
-    cities: { 
+    cities: {
       type: new GraphQLList(CityType),
       resolve: async () => {
-        return await dbService.select().from(city);
+        return await prisma.city.findMany();
       },
     },
   },
 });
-
 
 export default new GraphQLSchema({
   query: RootQuery,
