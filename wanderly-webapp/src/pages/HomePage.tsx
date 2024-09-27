@@ -1,11 +1,12 @@
-import { Button } from '../components/ui/button';
+import Navbar from '../components/Navbar';
+import Frontpage from './Frontpage';
 
 function App() {
   return (
-    <>
-      <h1 className="text-3xl">Hello world!</h1>
-      <Button>Click me!</Button>
-    </>
+    <div className="h-screen w-screen">
+      <Navbar></Navbar>
+      <Frontpage></Frontpage>
+    </div>
   );
 }
 

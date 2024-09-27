@@ -4,7 +4,7 @@ const Layout = () => {
   return (
     <>
       <header>{/* Navbar should be added here */}</header>
-      <main className="container mx-auto min-h-screen bg-background font-sans antialiased">
+      <main className="container min-h-screen bg-background font-sans antialiased">
         <Outlet />
       </main>
       <footer>{/* Footer should be added here */}</footer>
