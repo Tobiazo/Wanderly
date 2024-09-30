@@ -1,18 +1,19 @@
 import { Button } from '../components/ui/button';
-import { CountryCard } from '../components/CountryCard/CountryCard';
+import { CountryGrid } from '../components/CountryGrid/CountryGrid';
 
 function App() {
+  const countries = [
+    "Norway", "Brazil", "Japan", "Canada", "Germany",
+    "Australia", "South Africa", "India", "Argentina", "Spain",
+    "Sweden", "Mexico", "China", "Italy", "Egypt",
+    "France", "New Zealand", "Russia", "Colombia", "Thailand",
+    "Netherlands", "Kenya", "Saudi Arabia", "Vietnam", "Greece"
+  ];
   return (
     <>
       <h1 className="text-3xl">Hello world!</h1>
       <Button>Click me!</Button>
-      <div className='flex flex-row'>
-        <CountryCard countryName="United States of America"/>
-        <CountryCard countryName="United Kingdom"/>
-        <CountryCard countryName="Norway"/>
-        <CountryCard countryName="Brazil"/>
-      </div>
-      
+      <CountryGrid  countries={countries}/>
     </>
   );
 }
