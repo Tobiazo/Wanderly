@@ -12,7 +12,7 @@ function App() {
         <div className="absolute bottom-60 text-3xl">
           <p className="flex gap-2">
             Explore
-            <span className="font-bold text-white">
+            <span className="font-bold">
               <Typewriter
                 options={{
                   strings: ['Iceland', 'Norway', 'India'],
