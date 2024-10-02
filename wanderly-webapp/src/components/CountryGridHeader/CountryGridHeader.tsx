@@ -1,0 +1,116 @@
+import React, { useState } from 'react';
+import { Input } from '@/components/ui/input';
+import { DualRangeSlider } from '@/components/ui/slider';
+import { Button } from '../ui/button';
+import { Separator } from '../ui/separator';
+
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { Label } from '../ui/label';
+
+interface CountryGridHeaderProps {
+  handleSort: (value: string) => void;
+  setToggleView: (value: boolean) => void;
+  toggleView: boolean;
+}
+const CountryGridHeader: React.FC<CountryGridHeaderProps> = ({ handleSort, setToggleView, toggleView }) => {
+  const [values, setValues] = useState([0, 400]);
+
+  return (
+    <div className="flex w-full items-center space-x-2">
+      {/* Sorting */}
+      <Select onValueChange={handleSort}>
+        <SelectTrigger className="w-[140px] m-2">
+          <SelectValue placeholder="Sort By"></SelectValue>
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectLabel> Alphabetic </SelectLabel>
+            <SelectItem value="asc">Ascending</SelectItem>
+            <SelectItem value="desc">Descending</SelectItem>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+
+      {/* Change of View */}
+      <Button className="m-2" onClick={() => setToggleView(!toggleView)}>
+        Toggle View
+      </Button>
+
+      {/* Search */}
+      {/*TODO: Search logic*/}
+      <Input type="query" placeholder="Search" />
+      <Button type="submit"> Search </Button>
+
+      {/* Filters */}
+      {/*TODO: Filter logic*/}
+      <Dialog>
+        <DialogTrigger asChild>
+          <Button variant="outline"> Filters </Button>
+        </DialogTrigger>
+        <DialogContent className=" m-1 sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Filter Options</DialogTitle>
+          </DialogHeader>
+          <div className='mt-1 mb-3'>
+            
+          {/* Continent Filter */}
+          <Label className='p-1'> Continent </Label>
+          <Select>
+            <SelectTrigger className="mb-4 mt-2">
+              <SelectValue placeholder="Continents"></SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectItem value="Africa">Africa</SelectItem>
+                <SelectItem value="Asia">Asia</SelectItem>
+                <SelectItem value="Europe">Europe</SelectItem>
+                <SelectItem value="North America">North America</SelectItem>
+                <SelectItem value="South America">South America</SelectItem>
+                <SelectItem value="Oceania">Oceania</SelectItem>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+          <Separator className='m-1' />
+          {/* Population Filter */}
+          <Label> Population (In 100 000s) </Label>
+          <DualRangeSlider className='mt-2 mb-4'
+            label={(value) => value}
+            labelPosition="bottom"
+            value={values}
+            onValueChange={setValues}
+            min={0}
+            max={400}
+            step={1}
+          />
+          </div>
+          <DialogFooter className="sm:justify-start">
+            <DialogClose asChild>
+              <Button variant="default">
+                Apply filters
+              </Button>
+            </DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+};
+
+export { CountryGridHeader };
