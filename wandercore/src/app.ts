@@ -1,7 +1,7 @@
 import express from "express";
 import { createHandler } from "graphql-http/lib/use/express";
 import schema from "@/graphql";
-
+import cors from "cors";
 const app = express();
 
 app.use(
@@ -9,6 +9,10 @@ app.use(
   createHandler({
     schema: schema,
   }),
+  cors({
+    origin: "http://localhost:3000",
+    credentials: true,
+  })
 );
 
 const PORT = 4000;
