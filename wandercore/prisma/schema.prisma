@@ -11,8 +11,24 @@ datasource db {
 }
 
 model City {
-  name    String     @id @unique
-  latitude Float
-  longtitude Float 
-  inhabitants Int
+  name         String @id @unique
+  latitude     Float
+  longitude    Float
+  inhabitants  Int
+  description  String
+  image  Bytes
+  countryId    String 
+  country      Country @relation(fields: [countryId], references: [name])
+}
+
+model Country {
+  name         String    @id @unique
+  cities       City[]    
+  continentId  String    
+  continent    Continent @relation(fields: [continentId], references: [name])
+}
+
+model Continent {
+  name         String    @id @unique
+  countries    Country[] 
 }
