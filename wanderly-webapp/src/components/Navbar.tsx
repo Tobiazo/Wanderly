@@ -1,24 +1,43 @@
+import { useEffect, useState } from 'react';
 import { Button } from '../components/ui/button';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { cn, pathUrl } from '@/lib/utils';
 
 const Navbar = () => {
-  const navigate = useNavigate();
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  const handleScroll = () => {
+    const top = window.scrollY || document.documentElement.scrollTop;
+    if (top > 50) {
+      setIsScrolled(true);
+    } else {
+      setIsScrolled(false);
+    }
+  };
+
+  useEffect(() => {
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
   return (
-    <nav className="absolute top-0 left-0 z-10 w-full flex items-center justify-between pt-2 ">
-      <Link to="/" className="font-sans text-lg p-4 hover:font-medium">
-        Wanderly
-      </Link>
-      <div className="flex items-center">
-        <Button
-          className="font-sans text-lg text-slate-800 mr-4 p-4"
-          onClick={() => navigate('/globe')}
-          variant="ghost"
-        >
-          Globus
-        </Button>
-        <Button className="font-sans text-lg text-slate-800 p-4" onClick={() => navigate('/login')} variant="ghost">
-          Username
-        </Button>
+    <nav
+      className={cn('py-4 transition-colors duration-200 ease-in-out', isScrolled && 'bg-white/80 dark:bg-black/80')}
+    >
+      <div className="flex w-full justify-between container mx-auto">
+        <Link to={pathUrl('/')} className="font-sans text-lg p-4">
+          Wanderly
+        </Link>
+        <div className="flex items-center">
+          <Button asChild className="font-sans text-lg text-slate-800 mr-4 p-4" variant="link">
+            <Link to={pathUrl('/globe')}>Globus</Link>
+          </Button>
+          <Button asChild className="font-sans text-lg text-slate-800 p-4" variant="link">
+            <Link to={pathUrl('/login')}>Username</Link>
+          </Button>
+        </div>
       </div>
     </nav>
   );

@@ -9,7 +9,7 @@ import NoMatch from './no-match.tsx';
 
 const router = createBrowserRouter([
   {
-    path: '/*',
+    path: '/project2/*',
     element: <Layout />,
     children: [
       { path: '*', element: <NoMatch /> },
