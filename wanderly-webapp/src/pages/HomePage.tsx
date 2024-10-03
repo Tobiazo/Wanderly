@@ -10,7 +10,7 @@ function App() {
       <section>
         <img alt="Iceland" src={icelandImage} className="absolute top-0 left-0 w-screen h-screen object-cover" />
         <div className="absolute bottom-60 text-3xl">
-          <p className="flex gap-2">
+          <p className="flex gap-2 text-slate-400">
             Explore
             <span className="font-bold">
               <Typewriter
@@ -26,7 +26,7 @@ function App() {
         <Button
           asChild
           variant="secondary"
-          className="bg-gray-400 hover:bg-gray-200 text-xl px-10 absolute bottom-40 left-20  text-black"
+          className="bg-gray-400 hover:bg-gray-200 text-xl px-10 absolute bottom-40 flex gap-2 text-black"
         >
           <Link to={pathUrl('/')}>Explore</Link>
         </Button>
