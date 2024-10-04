@@ -1,8 +1,6 @@
-import { CountryGrid } from '../components/CountryGrid/CountryGrid';
+import { CountryGrid } from '../components/gridViewComponents/CityGrid';
 
 function App() {
-
-
   return (
     <>
       <CountryGrid />

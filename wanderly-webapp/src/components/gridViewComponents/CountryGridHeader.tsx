@@ -1,7 +1,8 @@
 import { Input } from '@/components/ui/input';
 import { DualRangeSlider } from '@/components/ui/slider';
-import { Button } from '../ui/button';
-import { Separator } from '../ui/separator';
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
+import { Label } from '@/components/ui/label';
 
 import {
   Select,
@@ -21,7 +22,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { Label } from '../ui/label';
 
 interface CountryGridHeaderProps {
   handleSort: (value: string) => void;
@@ -33,11 +33,20 @@ interface CountryGridHeaderProps {
   toggleView: boolean;
   applyFilter: () => void;
 }
-const CountryGridHeader: React.FC<CountryGridHeaderProps> = ({ handleSort, setContinentFilter, continentFilter, populationRange, setPopulationRange, setToggleView, toggleView, applyFilter}) => {
-
+const CountryGridHeader: React.FC<CountryGridHeaderProps> = ({
+  handleSort,
+  setContinentFilter,
+  continentFilter,
+  populationRange,
+  setPopulationRange,
+  setToggleView,
+  toggleView,
+  applyFilter,
+}) => {
   return (
     <div className="flex w-full items-center space-x-2">
       {/* Sorting */}
+      {/* TODO: Sorting logic */}
       <Select onValueChange={handleSort}>
         <SelectTrigger className="w-[140px] m-2">
           <SelectValue placeholder="Sort By"></SelectValue>
@@ -62,7 +71,6 @@ const CountryGridHeader: React.FC<CountryGridHeaderProps> = ({ handleSort, setCo
       <Button type="submit"> Search </Button>
 
       {/* Filters */}
-      {/*TODO: Filter logic*/}
       <Dialog>
         <DialogTrigger asChild>
           <Button variant="outline"> Filters </Button>
@@ -71,39 +79,41 @@ const CountryGridHeader: React.FC<CountryGridHeaderProps> = ({ handleSort, setCo
           <DialogHeader>
             <DialogTitle>Filter Options</DialogTitle>
           </DialogHeader>
-          <div className='mt-1 mb-3'>
+          <div className="mt-1 mb-3">
+            {/* Continent Filter */}
+            <Label className="p-1"> Continent </Label>
+            <Select onValueChange={setContinentFilter}>
+              <SelectTrigger className="mb-4 mt-2">
+                <SelectValue
+                  placeholder={continentFilter && continentFilter !== 'none' ? continentFilter : 'Select Continent'}
+                />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  <SelectItem value="none">All Continents</SelectItem>
+                  <SelectItem value="Africa">Africa</SelectItem>
+                  <SelectItem value="Asia">Asia</SelectItem>
+                  <SelectItem value="Europe">Europe</SelectItem>
+                  <SelectItem value="North America">North America</SelectItem>
+                  <SelectItem value="South America">South America</SelectItem>
+                  <SelectItem value="Oceania">Oceania</SelectItem>
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+            <Separator className="m-1" />
 
-          {/* Continent Filter */}
-          <Label className='p-1'> Continent </Label>
-          <Select onValueChange={setContinentFilter}>
-            <SelectTrigger className="mb-4 mt-2">
-              <SelectValue placeholder={continentFilter && continentFilter !== "none" ? continentFilter : "Select Continent"}  />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                <SelectItem value='none'>All Continents</SelectItem>
-                <SelectItem value="Africa">Africa</SelectItem>
-                <SelectItem value="Asia">Asia</SelectItem>
-                <SelectItem value="Europe">Europe</SelectItem>
-                <SelectItem value="North America">North America</SelectItem>
-                <SelectItem value="South America">South America</SelectItem>
-                <SelectItem value="Oceania">Oceania</SelectItem>
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-          <Separator className='m-1' />
-          
-          {/* Population Filter */}
-          <Label> Population (In 100 000s) </Label>
-          <DualRangeSlider className='mt-2 mb-4'
-            label={(value) => value}
-            labelPosition="bottom"
-            value={populationRange}
-            onValueChange={setPopulationRange}
-            min={0}
-            max={50000000}
-            step={1}
-          />
+            {/* Population Filter */}
+            <Label> Population (In 100 000s) </Label>
+            <DualRangeSlider
+              className="mt-2 mb-4"
+              label={(value) => value}
+              labelPosition="bottom"
+              value={populationRange}
+              onValueChange={setPopulationRange}
+              min={0}
+              max={50000000}
+              step={1}
+            />
           </div>
           <DialogFooter className="sm:justify-start">
             <DialogClose asChild>

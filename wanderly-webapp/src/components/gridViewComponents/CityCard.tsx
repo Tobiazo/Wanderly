@@ -2,11 +2,11 @@ import '../../index.css';
 import { Button } from '../ui/button';
 
 interface CountryCardProps {
-    cityName: string;
-    countryName: string;
-  }
+  cityName: string;
+  countryName: string;
+}
 
-const CountryCard = ( {cityName, countryName}: CountryCardProps) => {
+const CountryCard = ({ cityName, countryName }: CountryCardProps) => {
   const handleButtonClick = () => {
     // Insert logic here
   };
@@ -16,8 +16,8 @@ const CountryCard = ( {cityName, countryName}: CountryCardProps) => {
       {/* <ImageBackground  */}
       {/* source={{uri: 'https://source.unsplash.com/300x200/?country'}}> */}
       <div className="h-4/5 m-1">
-        <h2 className='text-3xl leading-3'>{cityName}</h2>
-        <h3 className='text-lg ml-4'> {countryName}</h3>
+        <h2 className="text-3xl leading-3">{cityName}</h2>
+        <h3 className="text-lg ml-4"> {countryName}</h3>
       </div>
       <Button className="rounded-3xl bg-white/80 text-black hover:bg-white/100" onClick={handleButtonClick}>
         Explore
