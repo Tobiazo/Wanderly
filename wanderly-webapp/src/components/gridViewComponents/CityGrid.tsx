@@ -1,8 +1,9 @@
 import { CountryCard } from './CityCard';
-import { CountryListItem } from './CountryListItem';
-import { CountryGridHeader } from './CountryGridHeader';
-import { City } from '@/types/city';
+import { CountryListItem } from './CityListItem';
+import { CountryGridHeader } from './CityGridHeader';
+import { getCities } from '../../dataAccess/getCities';
 import { useState, useEffect } from 'react';
+import { City } from '@/types/city';
 
 const CountryGrid = () => {
   const [toggleView, setToggleView] = useState(true);
@@ -20,33 +21,7 @@ const CountryGrid = () => {
             continent{name}}
         }`);
 
-  // Async function to fetch cities data
-  async function getCities(query: string): Promise<City[]> {
-    const results = await fetch('http://localhost:4000/graphql', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Access-Control-Allow-Origin': '*',
-      },
-      body: JSON.stringify({
-        query: query,
-      }),
-    });
 
-    const response = await results.json();
-    console.log('Full GraphQL Response:', response);
-
-    if (response.errors) {
-      console.error('GraphQL Error:', response.errors); // Log GraphQL errors
-      throw new Error('GraphQL query failed');
-    }
-
-    if (!response.data || !response.data.cities) {
-      throw new Error('Invalid response format');
-    }
-
-    return response.data.cities;
-  }
 
   // Fetch cities on component mount
   useEffect(() => {
