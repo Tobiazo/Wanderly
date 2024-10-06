@@ -21,7 +21,7 @@ The `cities` query allows you to retrieve a list of cities with optional filteri
 
 ### Example Query
 
-```
+```json
 query {
   cities(
     name: "Paris",
@@ -44,9 +44,11 @@ query {
 ```
 
 
+
 ### Example Response:
 
-```{
+```json
+{
   "data": {
     "cities": [
       {
@@ -64,4 +66,5 @@ query {
       }
     ]
   }
-}```
+}
+```
