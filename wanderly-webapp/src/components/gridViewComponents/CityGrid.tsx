@@ -1,0 +1,100 @@
+import { CountryCard } from './CityCard';
+import { CountryListItem } from './CityListItem';
+import { CountryGridHeader } from './CityGridHeader';
+import { getCities } from '../../dataAccess/getCities';
+import { useState, useEffect } from 'react';
+import { City } from '@/types/city';
+
+const CountryGrid = () => {
+  const [toggleView, setToggleView] = useState(true);
+  const [cities, setCities] = useState<City[]>([]); // Store cities data
+  const [populationRange, setPopulationRange] = useState([0, 50000000]); // Store population range
+  const [continentFilter, setContinentFilter] = useState('none'); // Store continent filter
+  const [query, setQuery] = useState(`{
+          cities{
+            name
+            latitude
+            longitude
+            inhabitants
+            description
+            country{name}
+            continent{name}}
+        }`);
+
+
+
+  // Fetch cities on component mount
+  useEffect(() => {
+    getCities(query).then((fetchedCities) => {
+      setCities(fetchedCities); // Set the cities state with the fetched data
+    });
+  }, [query]); // Empty dependency array to run only on mount
+
+  const handleSort = (value: string) => {
+    //TODO: Replace with backend API call
+    if (value === 'asc') {
+      // Sort cities alphabetically in ascending order
+    } else if (value === 'desc') {
+      // Sort cities alphabetically in descending order
+    }
+  };
+
+  const applyFilter = () => {
+    if (continentFilter === 'none') {
+      const query = `{cities (minInhabitants: ${populationRange[0]}, maxInhabitants: ${populationRange[1]}){
+            name
+            latitude
+            longitude
+            inhabitants
+            description
+            country{name}
+            continent{name}}
+        }`;
+      setQuery(query);
+    } else {
+      const query = `{cities(continentId: "${continentFilter}", minInhabitants: ${populationRange[0]}, maxInhabitants: ${populationRange[1]}){
+            name
+            latitude
+            longitude
+            inhabitants
+            description
+            country{name}
+            continent{name}}
+        }`;
+      setQuery(query);
+    }
+  };
+
+  return (
+    <div>
+      {/* Sort and Filter */}
+      <CountryGridHeader
+        handleSort={handleSort}
+        setContinentFilter={setContinentFilter}
+        continentFilter={continentFilter}
+        populationRange={populationRange}
+        setPopulationRange={setPopulationRange}
+        toggleView={toggleView}
+        setToggleView={setToggleView}
+        applyFilter={applyFilter}
+      />
+
+      {/* Grid */}
+      {toggleView ? (
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {cities.map((element) => (
+            <CountryCard cityName={element.name} countryName={element.country.name} />
+          ))}
+        </div>
+      ) : (
+        <div>
+          {cities.map((element) => (
+            <CountryListItem city={element} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export { CountryGrid };
