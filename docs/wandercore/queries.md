@@ -26,7 +26,7 @@ query {
   cities(
     name: "Paris",
     minInhabitants: 1000000,
-    continentId: "EU"
+    continentId: "Europe"
   ) {
     name
     latitude
