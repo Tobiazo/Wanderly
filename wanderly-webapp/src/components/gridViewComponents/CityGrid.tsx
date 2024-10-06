@@ -21,8 +21,6 @@ const CountryGrid = () => {
             continent{name}}
         }`);
 
-
-
   // Fetch cities on component mount
   useEffect(() => {
     getCities(query).then((fetchedCities) => {
