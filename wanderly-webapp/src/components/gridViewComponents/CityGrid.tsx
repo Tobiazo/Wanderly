@@ -1,11 +1,11 @@
-import { CountryCard } from './CityCard';
+import { CityCard } from './CityCard';
 import { CountryListItem } from './CityListItem';
 import { CountryGridHeader } from './CityGridHeader';
 import { getCities } from '../../dataAccess/getCities';
 import { useState, useEffect } from 'react';
 import { City } from '@/types/city';
 
-const CountryGrid = () => {
+const CityGrid = () => {
   const [toggleView, setToggleView] = useState(true);
   const [cities, setCities] = useState<City[]>([]); // Store cities data
   const [populationRange, setPopulationRange] = useState([0, 50000000]); // Store population range
@@ -81,7 +81,7 @@ const CountryGrid = () => {
       {toggleView ? (
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {cities.map((element) => (
-            <CountryCard cityName={element.name} countryName={element.country.name} />
+            <CityCard cityName={element.name} countryName={element.country.name} />
           ))}
         </div>
       ) : (
@@ -95,4 +95,4 @@ const CountryGrid = () => {
   );
 };
 
-export { CountryGrid };
+export { CityGrid };

@@ -6,7 +6,7 @@ interface CountryCardProps {
   countryName: string;
 }
 
-const CountryCard = ({ cityName, countryName }: CountryCardProps) => {
+const CityCard = ({ cityName, countryName }: CountryCardProps) => {
   const handleButtonClick = () => {
     // Insert logic here
   };
@@ -26,4 +26,4 @@ const CountryCard = ({ cityName, countryName }: CountryCardProps) => {
     </div>
   );
 };
-export { CountryCard };
+export { CityCard };
