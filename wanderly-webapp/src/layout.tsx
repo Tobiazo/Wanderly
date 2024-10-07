@@ -1,14 +1,17 @@
 import { Outlet } from 'react-router-dom';
+import Navbar from './components/Navbar';
 
 const Layout = () => {
   return (
-    <>
-      <header>{/* Navbar should be added here */}</header>
-      <main className="container mx-auto min-h-screen bg-background font-sans antialiased">
+    <body className="min-h-screen font-sans antialiased">
+      <header className="fixed z-30 w-full">
+        <Navbar />
+      </header>
+      <main className="container mx-auto">
         <Outlet />
       </main>
       <footer>{/* Footer should be added here */}</footer>
-    </>
+    </body>
   );
 };
 
