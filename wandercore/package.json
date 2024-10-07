@@ -5,7 +5,8 @@
   "main": "src/app.ts",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "prettier": "npx prettier '**/*.{js,ts,tsx,css,md,yml}' --write"
+    "prettier": "npx prettier '**/*.{js,ts,tsx,css,md,yml}' --write",
+    "dev": "npx tsx src/app.ts"
   },
   "engines": {
     "node": "^20  "
@@ -16,7 +17,9 @@
   "license": "ISC",
   "dependencies": {
     "@prisma/client": "^5.20.0",
+    "@types/cors": "^2.8.17",
     "better-sqlite3": "^8.7.0",
+    "cors": "^2.8.5",
     "express": "^4.21.0",
     "graphql": "^16.9.0",
     "graphql-http": "^1.22.1",

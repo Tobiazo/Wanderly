@@ -1,19 +1,79 @@
+import {
+  GraphQLObjectType,
+  GraphQLSchema,
+  GraphQLList,
+  GraphQLString,
+  GraphQLInt,
+  GraphQLFloat,
+} from "graphql";
+import { CityType } from "./city";
 import prisma from "@/db";
-import { GraphQLObjectType, GraphQLSchema, GraphQLList } from "graphql";
-import CityType from "./city";
 
-const RootQuery = new GraphQLObjectType({
+export const RootQuery = new GraphQLObjectType({
   name: "RootQueryType",
   fields: {
     cities: {
       type: new GraphQLList(CityType),
-      resolve: async () => {
-        return await prisma.city.findMany();
+      args: {
+        name: { type: GraphQLString },
+        latitude: { type: GraphQLFloat },
+        longitude: { type: GraphQLFloat },
+        inhabitants: { type: GraphQLInt },
+        minInhabitants: { type: GraphQLInt },
+        maxInhabitants: { type: GraphQLInt },
+        description: { type: GraphQLString },
+        countryId: { type: GraphQLString },
+        continentId: { type: GraphQLString },
+      },
+      resolve: async (
+        _,
+        {
+          name,
+          latitude,
+          longitude,
+          inhabitants,
+          minInhabitants,
+          maxInhabitants,
+          description,
+          countryId,
+          continentId,
+        },
+      ) => {
+        const filter = {
+          ...(name && { name: { contains: name } }),
+          ...(latitude && { latitude }),
+          ...(longitude && { longitude }),
+          ...(inhabitants && { inhabitants }),
+          ...(minInhabitants || maxInhabitants
+            ? {
+                inhabitants: {
+                  ...(minInhabitants && { gte: minInhabitants }),
+                  ...(maxInhabitants && { lte: maxInhabitants }),
+                },
+              }
+            : {}),
+          ...(description && { description: { contains: description } }),
+          ...(countryId && { countryId }),
+          ...(continentId
+            ? {
+                country: {
+                  continentId: continentId,
+                },
+              }
+            : {}),
+        };
+
+        return await prisma.city.findMany({
+          where: filter,
+          include: {
+            country: true,
+          },
+        });
       },
     },
   },
 });
 
-export default new GraphQLSchema({
+export const schema = new GraphQLSchema({
   query: RootQuery,
 });

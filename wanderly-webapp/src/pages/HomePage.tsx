@@ -3,6 +3,7 @@ import icelandImage from '../assets/iceland.jpg';
 import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
 import Typewriter from 'typewriter-effect';
+import { CountryGrid } from '../components/gridViewComponents/CityGrid';
 
 function App() {
   return (
@@ -31,6 +32,7 @@ function App() {
           <Link to={pathUrl('/')}>Explore</Link>
         </Button>
       </section>
+      <CountryGrid />
     </>
   );
 }

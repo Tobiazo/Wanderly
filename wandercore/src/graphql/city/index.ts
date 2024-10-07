@@ -1,18 +1,46 @@
 import {
-  GraphQLFloat,
-  GraphQLInt,
   GraphQLObjectType,
   GraphQLString,
+  GraphQLFloat,
+  GraphQLInt,
 } from "graphql";
+import { CountryType } from "../country";
+import { ContinentType } from "../continent";
+import prisma from "@/db";
 
-const CityType = new GraphQLObjectType({
+export const CityType: GraphQLObjectType = new GraphQLObjectType({
   name: "City",
   fields: () => ({
     name: { type: GraphQLString },
     latitude: { type: GraphQLFloat },
-    longtitude: { type: GraphQLFloat },
+    longitude: { type: GraphQLFloat },
     inhabitants: { type: GraphQLInt },
+    description: { type: GraphQLString },
+    image: { type: GraphQLString },
+    countryId: { type: GraphQLString },
+    country: {
+      type: CountryType,
+      resolve: async (city) => {
+        return await prisma.country.findUnique({
+          where: { name: city.countryId },
+        });
+      },
+    },
+    continent: {
+      type: ContinentType,
+      resolve: async (city) => {
+        const country = await prisma.country.findUnique({
+          where: { name: city.countryId },
+        });
+
+        if (country) {
+          return await prisma.continent.findUnique({
+            where: { name: country.continentId },
+          });
+        }
+
+        return null;
+      },
+    },
   }),
 });
-
-export default CityType;
