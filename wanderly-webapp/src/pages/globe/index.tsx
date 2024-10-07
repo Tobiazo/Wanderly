@@ -1,7 +1,7 @@
-import ReactGlobe from 'react-globe';
+import Globe from 'react-globe.gl';
 
 const GlobePage = () => {
-  return <ReactGlobe />;
+  return <Globe globeImageUrl={'https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg'} />;
 };
 
 export default GlobePage;
