@@ -1,5 +1,7 @@
+import ReactGlobe from 'react-globe';
+
 const GlobePage = () => {
-  return <>Globe</>;
+  return <ReactGlobe />;
 };
 
 export default GlobePage;

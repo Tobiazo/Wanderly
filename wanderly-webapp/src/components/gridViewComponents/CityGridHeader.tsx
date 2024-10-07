@@ -48,7 +48,7 @@ const CountryGridHeader: React.FC<CountryGridHeaderProps> = ({
       {/* Sorting */}
       {/* TODO: Sorting logic */}
       <Select onValueChange={handleSort}>
-        <SelectTrigger className="w-[140px] m-2">
+        <SelectTrigger className="min-w-8 m-2">
           <SelectValue placeholder="Sort By"></SelectValue>
         </SelectTrigger>
         <SelectContent>
