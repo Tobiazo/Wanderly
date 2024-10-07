@@ -9,7 +9,7 @@
     "dev": "npx tsx src/app.ts"
   },
   "engines": {
-    "node": "^20  "
+    "node": ">=20"
   },
   "type": "module",
   "keywords": [],
@@ -18,23 +18,23 @@
   "dependencies": {
     "@prisma/client": "^5.20.0",
     "@types/cors": "^2.8.17",
-    "better-sqlite3": "^8.7.0",
+    "better-sqlite3": "^11.3.0",
     "cors": "^2.8.5",
-    "express": "^4.21.0",
+    "express": "5.0.0",
     "graphql": "^16.9.0",
     "graphql-http": "^1.22.1",
     "prettier": "^3.3.3",
     "prisma": "^5.20.0"
   },
   "devDependencies": {
-    "@eslint/compat": "^1.1.1",
+    "@eslint/compat": "1.2.0",
     "@types/better-sqlite3": "^7.6.11",
     "@types/express": "^5.0.0",
-    "@types/graphql": "^14.5.0",
+    "@types/graphql": "14.2.3",
     "@types/node": "^22.7.2",
     "@typescript-eslint/eslint-plugin": "^8.7.0",
     "@typescript-eslint/parser": "^8.7.0",
-    "eslint": "^8.57.1",
+    "eslint": "^9.12.0",
     "eslint-define-config": "^2.1.0",
     "eslint-plugin-import": "^2.30.0",
     "nodemon": "^3.1.7",
