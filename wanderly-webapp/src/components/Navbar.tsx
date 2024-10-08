@@ -35,7 +35,7 @@ const Navbar = () => {
             <Link to={pathUrl('/globe')}>Globus</Link>
           </Button>
           <Button asChild className="font-outfit text-2xl text-white p-4" variant="link">
-            <Link to={pathUrl('/login')}>Username</Link>
+            <Link to={pathUrl('/login')}>Login</Link>
           </Button>
         </div>
       </div>
