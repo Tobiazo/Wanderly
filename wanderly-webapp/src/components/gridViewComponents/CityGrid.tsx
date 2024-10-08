@@ -64,7 +64,7 @@ const CityGrid = () => {
   };
 
   return (
-    <div className="flex flex-col w-full">
+    <div className="flex flex-col w-full items-center">
       <CountryGridHeader
         handleSort={handleSort}
         setContinentFilter={setContinentFilter}
@@ -75,7 +75,6 @@ const CityGrid = () => {
         setToggleView={setToggleView}
         applyFilter={applyFilter}
       />
-
       {toggleView ? (
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 w-full">
           {cities.map((element) => (
@@ -83,7 +82,7 @@ const CityGrid = () => {
           ))}
         </div>
       ) : (
-        <div>
+        <div className="flex flex-col w-3/5">
           {cities.map((element) => (
             <CountryListItem city={element} key={element.name} />
           ))}

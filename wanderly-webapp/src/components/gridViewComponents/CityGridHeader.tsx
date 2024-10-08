@@ -44,7 +44,7 @@ const CountryGridHeader: React.FC<CountryGridHeaderProps> = ({
   applyFilter,
 }) => {
   return (
-    <div className="flex w-full items-center space-x-2">
+    <div className={'flex items-center space-x-2 w-1/2'}>
       {/* Sorting */}
       {/* TODO: Sorting logic */}
       <Select onValueChange={handleSort}>
