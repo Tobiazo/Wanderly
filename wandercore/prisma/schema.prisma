@@ -16,7 +16,7 @@ model City {
   longitude    Float
   inhabitants  Int
   description  String
-  image  Bytes
+  image        String?
   countryId    String 
   country      Country @relation(fields: [countryId], references: [name])
 }
