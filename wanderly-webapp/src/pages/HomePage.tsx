@@ -6,9 +6,9 @@ import { FaArrowRight } from 'react-icons/fa6';
 import { Element, Link as ScrollLink } from 'react-scroll';
 function App() {
   return (
-    <div className="flex flex-col min-h-screen min-w-full m-0">
-      <section className="h-screen flex flex-col items-start justify-end pl-10 overflow-hidden">
-        <img alt="Iceland" src={icelandImage} className="absolute top-0 left-0 w-screen h-screen object-cover z-0" />
+    <div className="flex flex-col min-h-screen">
+      <section className="h-screen flex flex-col items-start justify-end pl-10">
+        <img alt="Iceland" src={icelandImage} className="absolute top-0 left-0 w-screen h-full object-cover" />
 
         <div className="relative bottom-[21rem] text-6xl text-left text-slate-50 ml-28 font-outfit z-10">
           <div className="flex flex-row items-center">
