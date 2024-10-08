@@ -4,4 +4,4 @@ node_modules
 
 prisma/databse.db
 
-node_modules
+node_modules*
