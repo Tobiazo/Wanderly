@@ -2,4 +2,4 @@ node_modules
 
 prisma/database.db
 
-node_modules
+node_modules*

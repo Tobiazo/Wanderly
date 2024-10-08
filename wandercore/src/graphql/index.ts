@@ -5,14 +5,14 @@ import {
   GraphQLString,
   GraphQLInt,
   GraphQLFloat,
-} from "graphql";
-import { CityType } from "./city";
-import prisma from "@/db";
-import { ContinentType } from "./continent";
-import { CountryType } from "./country";
+} from 'graphql';
+import { CityType } from './city';
+import { prisma } from '@/db';
+import { UserType } from './user';
+import { SessionType } from './session';
 
 export const RootQuery = new GraphQLObjectType({
-  name: "RootQueryType",
+  name: 'RootQueryType',
   fields: {
     continents: {
       type: new GraphQLList(ContinentType),
@@ -55,7 +55,7 @@ export const RootQuery = new GraphQLObjectType({
           description,
           countryId,
           continentId,
-        },
+        }
       ) => {
         const filter = {
           ...(name && { name: { contains: name } }),
@@ -85,6 +85,40 @@ export const RootQuery = new GraphQLObjectType({
           where: filter,
           include: {
             country: true,
+          },
+        });
+      },
+    },
+    user: {
+      type: UserType,
+      args: {
+        username: { type: GraphQLString },
+        id: { type: GraphQLString },
+      },
+      resolve: async (_, { username, id }) => {
+        const filter = {
+          ...(username && { username }),
+          ...(id && { id }),
+        };
+
+        return prisma.user.findUnique({
+          where: filter,
+        });
+      },
+    },
+    sessions: {
+      type: SessionType,
+      args: {
+        userId: { type: GraphQLString },
+      },
+      resolve: async (_, { userId }) => {
+        const filter = {
+          ...(userId && { userId }),
+        };
+        return prisma.session.findMany({
+          where: filter,
+          include: {
+            user: true,
           },
         });
       },
