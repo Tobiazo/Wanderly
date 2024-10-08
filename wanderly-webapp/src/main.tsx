@@ -6,6 +6,8 @@ import './index.css';
 import Layout from './layout.tsx';
 import GlobePage from './pages/globe/index.tsx';
 import NoMatch from './no-match.tsx';
+import LoginPage from './pages/login/index.tsx';
+import SignupPage from './pages/signup/index.tsx';
 
 const router = createBrowserRouter([
   {
@@ -15,6 +17,8 @@ const router = createBrowserRouter([
       { path: '*', element: <NoMatch /> },
       { index: true, element: <HomePage /> },
       { path: 'globe', element: <GlobePage /> },
+      { path: 'login', element: <LoginPage /> },
+      { path: 'signup', element: <SignupPage /> },
     ],
   },
 ]);
