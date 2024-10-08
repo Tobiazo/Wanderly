@@ -11,7 +11,7 @@ The `CityType` defines the structure of a `City` object in the GraphQL schema.
 - `longitude` (Float): The longitude coordinate of the city.
 - `inhabitants` (Int): The number of inhabitants in the city.
 - `description` (String): A brief description of the city.
-- `image` (String): BLOB encoded image.
+- `image` (String): Url of image.
 - `countryId` (String): The ID of the country the city belongs to.
 - `country` (CountryType): The country object associated with the city. Resolved via the `countryId`.
 - `continent` (ContinentType): The continent object associated with the city, resolved through the city’s country.
