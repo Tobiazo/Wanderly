@@ -1,8 +1,28 @@
 # Wanderly
 
+![App frontpage](app.png)
+
 Wanderly is an app designed to help people discover new locations, and collect visited ones.
 
 The front-end is written in react/typescript with vite, and the backend is built using express, typescript, prisma, and serves a graphQL api.
+
+## Roadmap:
+
+&check; Frontpage with typewriter effect
+
+&check; Grid display of locations
+
+&check; Interactive globe with markers and trajectories
+
+&cross; Mobile adaptive CSS
+
+&cross; Detail page about cities
+
+&cross; Comments and reviews
+
+&cross; "Your" page with favorite locations
+
+&cross; (Tests)
 
 ## Getting Started
 
@@ -76,4 +96,6 @@ To set up the core backend:
 ### Further Reading
 
 You can read more about each part of our development process in [our documentation](/docs).
+
+
 

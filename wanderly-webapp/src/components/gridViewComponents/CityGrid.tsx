@@ -17,6 +17,7 @@ const CityGrid = () => {
             longitude
             inhabitants
             description
+            image
             country{name}
             continent{name}}
         }`);
@@ -45,6 +46,7 @@ const CityGrid = () => {
             longitude
             inhabitants
             description
+            image
             country{name}
             continent{name}}
         }`;
@@ -56,6 +58,7 @@ const CityGrid = () => {
             longitude
             inhabitants
             description
+            image
             country{name}
             continent{name}}
         }`;
@@ -78,7 +81,12 @@ const CityGrid = () => {
       {toggleView ? (
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 w-full">
           {cities.map((element) => (
-            <CityCard key={element.name} cityName={element.name} countryName={element.country.name} />
+            <CityCard
+              key={element.name}
+              cityName={element.name}
+              countryName={element.country.name}
+              cityImage={element.image}
+            />
           ))}
         </div>
       ) : (

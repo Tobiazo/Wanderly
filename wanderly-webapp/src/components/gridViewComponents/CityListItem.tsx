@@ -13,7 +13,12 @@ const CityListItem = ({ city }: CityListItemProps) => {
 
   return (
     <div className="h-72 w-full m-1 mb-3 bg-gray-200 rounded-2xl overflow-hidden flex">
-      <div className="top-0 left-0 w-1/4 h-full bg-[url('../../../public/pexels-pixabay-208745.jpg')] bg-cover rounded-xl rounded-tr-none rounded-br-none"></div>
+      <div
+        className="top-0 left-0 w-1/4 h-full bg-cover rounded-xl rounded-tr-none rounded-br-none"
+        style={{
+          backgroundImage: `url('${city.image || '/pexels-pixabay-208745.jpg'}')`,
+        }}
+      ></div>
       <div className="w-3/4 p-3 flex flex-col">
         <h1 className="text-3xl m-1">
           {city.name}, {city.country.name}
