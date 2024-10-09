@@ -1,6 +1,6 @@
 import { CityCard } from './CityCard';
-import { CountryListItem } from './CityListItem';
-import { CountryGridHeader } from './CityGridHeader';
+import { CityListItem } from './CityListItem';
+import { CityGridHeader } from './CityGridHeader';
 import { getCities } from '../../dataAccess/getCities';
 import { useState, useEffect } from 'react';
 import { City } from '@/types/city';
@@ -65,7 +65,7 @@ const CityGrid = () => {
 
   return (
     <div className="flex flex-col w-full items-center">
-      <CountryGridHeader
+      <CityGridHeader
         handleSort={handleSort}
         setContinentFilter={setContinentFilter}
         continentFilter={continentFilter}
@@ -84,7 +84,7 @@ const CityGrid = () => {
       ) : (
         <div className="flex flex-col w-3/5">
           {cities.map((element) => (
-            <CountryListItem city={element} key={element.name} />
+            <CityListItem city={element} key={element.name} />
           ))}
         </div>
       )}

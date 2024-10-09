@@ -2,11 +2,11 @@ import '../../index.css';
 import { Button } from '../ui/button';
 import { City } from '@/types/city';
 
-interface CountryListItemProps {
+interface CityListItemProps {
   city: City;
 }
 
-const CountryListItem = ({ city }: CountryListItemProps) => {
+const CityListItem = ({ city }: CityListItemProps) => {
   const handleButtonClick = () => {
     // Insert logic here
   };
@@ -26,4 +26,4 @@ const CountryListItem = ({ city }: CountryListItemProps) => {
     </div>
   );
 };
-export { CountryListItem };
+export { CityListItem };

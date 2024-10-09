@@ -1,18 +1,18 @@
 import '../../index.css';
 import { Button } from '../ui/button';
 
-interface CountryCardProps {
+interface CityCardProps {
   cityName: string;
   countryName: string;
 }
 
-const CityCard = ({ cityName, countryName }: CountryCardProps) => {
+const CityCard = ({ cityName, countryName }: CityCardProps) => {
   const handleButtonClick = () => {
     // Insert logic here
   };
 
   return (
-    <div className="w-7/8 h-72 p-3 m-1 rounded-xl font-outfit bg-[url('../../../public/pexels-pixabay-208745.jpg')] bg-cover">
+    <div className="w-7/8 h-72 p-3 my-1 rounded-xl font-outfit bg-[url('../../../public/pexels-pixabay-208745.jpg')] bg-cover">
       {/* <ImageBackground  */}
       {/* source={{uri: 'https://source.unsplash.com/300x200/?country'}}> */}
       <div className="h-4/5 m-1">
