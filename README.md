@@ -133,11 +133,6 @@ Team members were occasionally unavailable due to vacations, which led to minor 
 
 Overall, we're proud of our progress. For the next sprint, we’ll focus on improving communication to ensure even smoother collaboration.
 
-## Improvements
-For the next iteration there are a few things we want to do to improve the design. Firstly we need to make a details page for each of the cards, so that the user can get more information about each destination.
-Secondly we want to make the components used throughout the webapp more consistent. By this we mean that for example the buttons used throughout the webapp should be the same color, size and font.
-For the next sprint we want to make the sort, search and filtering more intuitive, and see if we can make the globe more dynamic. Even though it is responsive, the user has to refresh the page if you change the view. We also want to make the globe more userfriendly, for example by making the geopoints more easy to read.
-
 ## Further Reading:
 
 You can read more about the modules in the README.md file in each module. For documentaions about tech choices and justifications see the backend and frontend READMEs.
