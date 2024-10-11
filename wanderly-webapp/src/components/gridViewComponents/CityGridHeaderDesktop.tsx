@@ -45,32 +45,10 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
   applyFilter,
 }) => {
   return (
-    <div className={'flex items-center space-x-2 w-1/2'}>
-      {/* Sorting */}
-      {/* TODO: Sorting logic */}
-      <Select onValueChange={handleSort}>
-        <SelectTrigger className="m-2 max-w-24">
-          <SelectValue placeholder="Sort By"></SelectValue>
-        </SelectTrigger>
-        <SelectContent>
-          <SelectGroup>
-            <SelectLabel> Alphabetic </SelectLabel>
-            <SelectItem value="asc">Ascending</SelectItem>
-            <SelectItem value="desc">Descending</SelectItem>
-          </SelectGroup>
-        </SelectContent>
-      </Select>
-
-      {/* Change of View */}
-      <Button className="m-2" onClick={() => setToggleView(!toggleView)}>
-        Toggle View
-      </Button>
-
+    <div className={'flex items-center space-x-2 w-3/4'}>
       {/* Search */}
       {/*TODO: Search logic*/}
       <Input type="query" placeholder="Search" className="w-full" />
-      <Button type="submit"> Search </Button>
-
       {/* Filters */}
       <Dialog>
         <DialogTrigger asChild>
@@ -133,6 +111,25 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* Sorting */}
+      {/* TODO: Sorting logic */}
+      <Select onValueChange={handleSort}>
+        <SelectTrigger className="m-2 max-w-24">
+          <SelectValue placeholder="Sort By"></SelectValue>
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectLabel> Alphabetic </SelectLabel>
+            <SelectItem value="asc">Ascending</SelectItem>
+            <SelectItem value="desc">Descending</SelectItem>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+      {/* Change of View */}
+      <Button className="m-2" onClick={() => setToggleView(!toggleView)}>
+        Toggle View
+      </Button>
     </div>
   );
 };
