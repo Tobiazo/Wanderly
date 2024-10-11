@@ -5,7 +5,7 @@ import { prisma } from '@/db';
 export const UserType: GraphQLObjectType = new GraphQLObjectType({
   name: 'User',
   fields: () => ({
-    name: { type: GraphQLString },
+    username: { type: GraphQLString },
     id: { type: GraphQLString },
     session: {
       type: SessionType,

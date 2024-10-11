@@ -1,10 +1,21 @@
-export const signup = async (credentials: { username: string; password: string }) => {
-  return fetch('http://localhost:4000/signup', {
+export const signup = async ({ username, password }: { username: string; password: string }) => {
+  const query = `
+    mutation {
+      signup(username: "${username}", password: "${password}") {
+          id
+          username
+      }
+    }
+  `;
+
+  const response = await fetch('http://localhost:4000/graphql', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Access-Control-Allow-Origin': '*',
     },
-    body: JSON.stringify(credentials),
+    credentials: 'include',
+    body: JSON.stringify({ query }),
   });
+
+  return await response.json();
 };

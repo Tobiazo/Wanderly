@@ -1,12 +1,9 @@
 import { PrismaAdapter } from '@lucia-auth/adapter-prisma';
 import { Lucia } from 'lucia';
 import { prisma as db } from '@/db';
-import { PrismaClient, User } from '@prisma/client';
+import { User } from '@prisma/client';
 
-// import { webcrypto } from "crypto";
-// globalThis.crypto = webcrypto as Crypto;
-
-const adapter = new PrismaAdapter(db.user, db.session);
+const adapter = new PrismaAdapter(db.session, db.user);
 
 export const lucia = new Lucia(adapter, {
   sessionCookie: {
