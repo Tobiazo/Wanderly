@@ -8,6 +8,7 @@ async function main() {
     { name: "Asia" },
     { name: "South America" },
     { name: "North America" },
+    { name: "Africa" },
   ];
 
   const countriesData = [
@@ -19,7 +20,7 @@ async function main() {
     { name: "Brazil", continentName: "South America" },
     { name: "Korea, South", continentName: "Asia" },
     { name: "Mexico", continentName: "North America" },
-    { name: "Egypt", continentName: "Asia" },
+    { name: "Egypt", continentName: "Africa" },
     { name: "United States", continentName: "North America" },
     { name: "Bangladesh", continentName: "Asia" },
   ];
@@ -40,7 +41,7 @@ async function main() {
       name: "Jakarta",
       latitude: -6.2088,
       longitude: 106.8456,
-      inhabitants: 33756000,
+      inhabitants: 11356000,
       description:
         "Jakarta, the capital city of Indonesia, is a sprawling metropolis known for its rich culture and history. The city has vibrant markets, traditional Betawi culture, and colonial architecture. Jakarta is the economic, political, and cultural center of Indonesia and one of Southeast Asia's fastest-growing urban centers.",
       countryName: "Indonesia",
@@ -51,7 +52,7 @@ async function main() {
       name: "Delhi",
       latitude: 28.6139,
       longitude: 77.209,
-      inhabitants: 32226000,
+      inhabitants: 33807000,
       description:
         "Delhi, the capital city of India, is known for its historical landmarks, including the Red Fort, India Gate, and Humayun's Tomb. As one of the oldest cities in the world, Delhi blends ancient history with a rapidly modernizing landscape. It is a major cultural, political, and economic hub of India.",
       countryName: "India",
@@ -62,7 +63,7 @@ async function main() {
       name: "Guangzhou",
       latitude: 23.1291,
       longitude: 113.2644,
-      inhabitants: 26940000,
+      inhabitants: 18680000,
       description:
         "Guangzhou, a city in southern China, is famous for its vibrant economy and being a key port city. Known historically as Canton, Guangzhou is a cultural melting pot with a rich history of trade and diverse culinary heritage. It also hosts the Canton Fair, China's largest trade fair.",
       countryName: "China",
@@ -73,7 +74,7 @@ async function main() {
       name: "Mumbai",
       latitude: 19.076,
       longitude: 72.8777,
-      inhabitants: 24973000,
+      inhabitants: 20961000,
       description:
         "Mumbai, the financial capital of India, is known for its fast-paced life, Bollywood film industry, and iconic landmarks such as the Gateway of India and Marine Drive. Mumbai is also a melting pot of cultures, offering a mix of colonial architecture, vibrant street life, and diverse cuisine.",
       countryName: "India",
@@ -84,7 +85,7 @@ async function main() {
       name: "Manila",
       latitude: 14.5995,
       longitude: 120.9842,
-      inhabitants: 24922000,
+      inhabitants: 1780000,
       description:
         "Manila, the capital of the Philippines, is a densely populated city on the island of Luzon. Known for its waterfront promenade and centuries-old Chinatown, Manila offers a blend of Spanish colonial architecture and modern skyscrapers. It’s a center for commerce, finance, and culture in the Philippines.",
       countryName: "Philippines",
@@ -106,7 +107,7 @@ async function main() {
       name: "São Paulo",
       latitude: -23.5505,
       longitude: -46.6333,
-      inhabitants: 23086000,
+      inhabitants: 11450000,
       description:
         "São Paulo, the largest city in Brazil, is known for its multiculturalism and economic influence in South America. The city offers an extensive arts scene, vibrant nightlife, and a rich gastronomic landscape. São Paulo is a global financial center and a major player in commerce, finance, and the arts.",
       countryName: "Brazil",
@@ -117,7 +118,7 @@ async function main() {
       name: "Seoul",
       latitude: 37.5665,
       longitude: 126.978,
-      inhabitants: 23016000,
+      inhabitants: 9776000,
       description:
         "Seoul, the capital city of South Korea, is famous for its K-pop music, high-tech industry, and ancient palaces such as Gyeongbokgung. It’s a bustling city where traditional culture meets cutting-edge technology, and home to thriving fashion and culinary scenes.",
       countryName: "Korea, South",
@@ -128,7 +129,7 @@ async function main() {
       name: "Mexico City",
       latitude: 19.4326,
       longitude: -99.1332,
-      inhabitants: 21804000,
+      inhabitants: 8800000,
       description:
         "Mexico City, the capital of Mexico, is a vibrant and historic city with roots going back to the Aztec Empire. Known for its grand colonial architecture, historic landmarks, and world-class museums, Mexico City is a major cultural and economic center in Latin America.",
       countryName: "Mexico",
@@ -139,7 +140,7 @@ async function main() {
       name: "Cairo",
       latitude: 30.0444,
       longitude: 31.2357,
-      inhabitants: 20296000,
+      inhabitants: 10200000,
       description:
         "Cairo, the capital of Egypt, is known as the gateway to the ancient world, with landmarks like the Great Pyramids of Giza and the Sphinx. This bustling metropolis sits along the Nile River and is also famous for its Islamic architecture and vibrant culture.",
       countryName: "Egypt",
@@ -150,7 +151,7 @@ async function main() {
       name: "New York",
       latitude: 40.7128,
       longitude: -74.006,
-      inhabitants: 18908608,
+      inhabitants: 8336000,
       description:
         "New York City, the most populous city in the United States, is known for its towering skyscrapers, iconic landmarks like Times Square, Central Park, and the Statue of Liberty, and its diverse cultural scene. It is a global center for finance, media, fashion, and entertainment.",
       countryName: "United States",
@@ -161,7 +162,7 @@ async function main() {
       name: "Dhaka",
       latitude: 23.8103,
       longitude: 90.4125,
-      inhabitants: 18627000,
+      inhabitants: 21280000,
       description:
         "Dhaka, the capital of Bangladesh, is known for its bustling streets, rich history, and vibrant culture. Located along the Buriganga River, Dhaka is an important economic and political hub in South Asia with a diverse cultural heritage and rapid urban development.",
       countryName: "Bangladesh",
@@ -172,7 +173,7 @@ async function main() {
       name: "Beijing",
       latitude: 39.9042,
       longitude: 116.4074,
-      inhabitants: 18522000,
+      inhabitants: 21890000,
       description:
         "Beijing, the capital city of China, is known for its historic landmarks, including the Forbidden City, Tiananmen Square, and the Great Wall. A city of political and cultural significance, Beijing is a major hub for business, technology, and the arts in China.",
       countryName: "China",
