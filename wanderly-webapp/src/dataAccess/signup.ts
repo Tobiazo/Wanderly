@@ -2,8 +2,8 @@ export const signup = async ({ username, password }: { username: string; passwor
   const query = `
     mutation {
       signup(username: "${username}", password: "${password}") {
-          id
-          username
+        id
+        username
       }
     }
   `;
