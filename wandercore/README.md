@@ -6,35 +6,35 @@ To set up the core backend:
 
 1. Navigate to the core directory:
 
-    ```bash
-    cd wandercore
-    ```
+   ```bash
+   cd wandercore
+   ```
 
 2. Install the necessary packages:
 
-    ```bash
-    npm install
-    ```
+   ```bash
+   npm install
+   ```
 
 3. Migrate the database:
-    ```bash
-    npm run prisma:migrate
-    ```
 
-3. Seed the database with dummy data:
+   ```bash
+   npm run prisma:migrate
+   ```
 
-    ```bash
-    npm run prisma:seed
-    ```
+4. Seed the database with dummy data:
 
-4. Run the backend server:
+   ```bash
+   npm run prisma:seed
+   ```
 
-    ```bash
-    npm run dev
-    ```
+5. Run the backend server:
 
-    The backend will be running on **port 4000**.
+   ```bash
+   npm run dev
+   ```
 
+   The backend will be running on **port 4000**.
 
 ## Design choices
 

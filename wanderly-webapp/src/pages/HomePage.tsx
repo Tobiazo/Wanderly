@@ -7,9 +7,8 @@ import { Element, Link as ScrollLink } from 'react-scroll';
 function App() {
   return (
     <div className="flex flex-col min-h-screen min-w-full m-0">
-      <section className="h-screen flex flex-col items-start justify-end pl-10">
-        <img alt="Iceland" src={icelandImage} className="absolute top-0 left-0 w-full h-full object-cover" />
-
+      <section className=" h-screen flex flex-col items-start justify-end pl-10 overflow-hidden   ">
+        <img alt="Iceland" src={icelandImage} className="absolute top-0 left-0 w-screen h-screen object-cover" />
         <div className="absolute bottom-80 text-6xl text-left text-slate-50 ml-32 font-outfit">
           <div className="flex flex-row items-center">
             <p className="mr-2">Discover</p>
@@ -22,7 +21,6 @@ function App() {
             />
           </div>
         </div>
-
         <Button
           asChild
           variant="ghost"
