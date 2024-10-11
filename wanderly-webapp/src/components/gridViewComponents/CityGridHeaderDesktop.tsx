@@ -1,0 +1,139 @@
+import '../../index.css';
+import { Input } from '@/components/ui/input';
+import { DualRangeSlider } from '@/components/ui/slider';
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
+import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+
+interface CityGridHeaderDesktopProps {
+  handleSort: (value: string) => void;
+  setToggleView: (value: boolean) => void;
+  setContinentFilter: (value: string) => void;
+  continentFilter: string;
+  populationRange: number[];
+  setPopulationRange: (value: number[]) => void;
+  toggleView: boolean;
+  applyFilter: () => void;
+}
+
+const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
+  handleSort,
+  setContinentFilter,
+  continentFilter,
+  populationRange,
+  setPopulationRange,
+  setToggleView,
+  toggleView,
+  applyFilter,
+}) => {
+  return (
+    <div className={'flex items-center space-x-2 w-1/2'}>
+      {/* Sorting */}
+      {/* TODO: Sorting logic */}
+      <Select onValueChange={handleSort}>
+        <SelectTrigger className="m-2 max-w-24">
+          <SelectValue placeholder="Sort By"></SelectValue>
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectLabel> Alphabetic </SelectLabel>
+            <SelectItem value="asc">Ascending</SelectItem>
+            <SelectItem value="desc">Descending</SelectItem>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+
+      {/* Change of View */}
+      <Button className="m-2" onClick={() => setToggleView(!toggleView)}>
+        Toggle View
+      </Button>
+
+      {/* Search */}
+      {/*TODO: Search logic*/}
+      <Input type="query" placeholder="Search" className="w-full" />
+      <Button type="submit"> Search </Button>
+
+      {/* Filters */}
+      <Dialog>
+        <DialogTrigger asChild>
+          <Button variant="outline"> Filters </Button>
+        </DialogTrigger>
+        <DialogContent className=" m-1 sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Filter Options</DialogTitle>
+          </DialogHeader>
+          <div className="mt-1 mb-3">
+            {/* Continent Filter */}
+            <Label className="p-1"> Continent </Label>
+            <Select onValueChange={setContinentFilter}>
+              <SelectTrigger className="mb-4 mt-2">
+                <SelectValue
+                  placeholder={continentFilter && continentFilter !== 'none' ? continentFilter : 'Select Continent'}
+                />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  <SelectItem value="none">All Continents</SelectItem>
+                  <SelectItem value="Africa">Africa</SelectItem>
+                  <SelectItem value="Asia">Asia</SelectItem>
+                  <SelectItem value="Europe">Europe</SelectItem>
+                  <SelectItem value="North America">North America</SelectItem>
+                  <SelectItem value="South America">South America</SelectItem>
+                  <SelectItem value="Oceania">Oceania</SelectItem>
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+            <Separator className="m-1" />
+
+            <div className="m-2">
+              {' '}
+              <Label> Population </Label>{' '}
+            </div>
+            <div className="my-8">
+              {/* Population Filter */}
+
+              <DualRangeSlider
+                className="w-5/6 m-auto"
+                label={(value) => value}
+                labelPosition="bottom"
+                value={populationRange}
+                onValueChange={setPopulationRange}
+                min={0}
+                max={50000000}
+                step={1}
+              />
+            </div>
+
+            <Separator className="m-1" />
+          </div>
+          <DialogFooter className="sm:justify-start">
+            <DialogClose asChild>
+              <Button variant="default" onClick={applyFilter}>
+                Apply filters
+              </Button>
+            </DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+};
+export { CityGridHeaderDesktop };

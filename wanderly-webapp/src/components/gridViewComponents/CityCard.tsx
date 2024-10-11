@@ -2,13 +2,13 @@ import '../../index.css';
 import { Button } from '../ui/button';
 import { cn } from '@/lib/utils';
 
-interface CountryCardProps {
+interface CityCardProps {
   cityName: string;
   countryName: string;
   cityImage?: string;
 }
 
-const CityCard = ({ cityName, countryName, cityImage }: CountryCardProps) => {
+const CityCard = ({ cityName, countryName, cityImage }: CityCardProps) => {
   const handleButtonClick = () => {
     // Insert logic here
   };
