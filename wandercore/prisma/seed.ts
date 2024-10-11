@@ -8,6 +8,7 @@ async function main() {
     { name: "Asia" },
     { name: "South America" },
     { name: "North America" },
+    { name: "Africa" },
   ];
 
   const countriesData = [
