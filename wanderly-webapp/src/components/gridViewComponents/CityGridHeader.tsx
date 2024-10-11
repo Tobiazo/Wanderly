@@ -1,29 +1,8 @@
-import { Input } from '@/components/ui/input';
-import { DualRangeSlider } from '@/components/ui/slider';
-import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
-import { Label } from '@/components/ui/label';
+import { CityGridHeaderDesktop } from './CityGridHeaderDesktop';
+import { CityGridHeaderMobile } from './CityGridHeaderMobile';
+import windowResizeThreshold from '@/lib/windowResizeThreshold';
 
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog';
-
-interface CountryGridHeaderProps {
+interface CityGridHeaderProps {
   handleSort: (value: string) => void;
   setToggleView: (value: boolean) => void;
   setContinentFilter: (value: string) => void;
@@ -33,7 +12,7 @@ interface CountryGridHeaderProps {
   toggleView: boolean;
   applyFilter: () => void;
 }
-const CountryGridHeader: React.FC<CountryGridHeaderProps> = ({
+const CityGridHeader: React.FC<CityGridHeaderProps> = ({
   handleSort,
   setContinentFilter,
   continentFilter,
@@ -43,89 +22,33 @@ const CountryGridHeader: React.FC<CountryGridHeaderProps> = ({
   toggleView,
   applyFilter,
 }) => {
+  const isMobileSize = windowResizeThreshold(1000);
+
   return (
-    <div className="flex w-full items-center space-x-2">
-      {/* Sorting */}
-      {/* TODO: Sorting logic */}
-      <Select onValueChange={handleSort}>
-        <SelectTrigger className="min-w-8 m-2">
-          <SelectValue placeholder="Sort By"></SelectValue>
-        </SelectTrigger>
-        <SelectContent>
-          <SelectGroup>
-            <SelectLabel> Alphabetic </SelectLabel>
-            <SelectItem value="asc">Ascending</SelectItem>
-            <SelectItem value="desc">Descending</SelectItem>
-          </SelectGroup>
-        </SelectContent>
-      </Select>
-
-      {/* Change of View */}
-      <Button className="m-2" onClick={() => setToggleView(!toggleView)}>
-        Toggle View
-      </Button>
-
-      {/* Search */}
-      {/*TODO: Search logic*/}
-      <Input type="query" placeholder="Search" />
-      <Button type="submit"> Search </Button>
-
-      {/* Filters */}
-      <Dialog>
-        <DialogTrigger asChild>
-          <Button variant="outline"> Filters </Button>
-        </DialogTrigger>
-        <DialogContent className=" m-1 sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle>Filter Options</DialogTitle>
-          </DialogHeader>
-          <div className="mt-1 mb-3">
-            {/* Continent Filter */}
-            <Label className="p-1"> Continent </Label>
-            <Select onValueChange={setContinentFilter}>
-              <SelectTrigger className="mb-4 mt-2">
-                <SelectValue
-                  placeholder={continentFilter && continentFilter !== 'none' ? continentFilter : 'Select Continent'}
-                />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectGroup>
-                  <SelectItem value="none">All Continents</SelectItem>
-                  <SelectItem value="Africa">Africa</SelectItem>
-                  <SelectItem value="Asia">Asia</SelectItem>
-                  <SelectItem value="Europe">Europe</SelectItem>
-                  <SelectItem value="North America">North America</SelectItem>
-                  <SelectItem value="South America">South America</SelectItem>
-                  <SelectItem value="Oceania">Oceania</SelectItem>
-                </SelectGroup>
-              </SelectContent>
-            </Select>
-            <Separator className="m-1" />
-
-            {/* Population Filter */}
-            <Label> Population (In 100 000s) </Label>
-            <DualRangeSlider
-              className="mt-2 mb-4"
-              label={(value) => value}
-              labelPosition="bottom"
-              value={populationRange}
-              onValueChange={setPopulationRange}
-              min={0}
-              max={50000000}
-              step={1}
-            />
-          </div>
-          <DialogFooter className="sm:justify-start">
-            <DialogClose asChild>
-              <Button variant="default" onClick={applyFilter}>
-                Apply filters
-              </Button>
-            </DialogClose>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </div>
+    <>
+      {isMobileSize ? (
+        <CityGridHeaderMobile
+          handleSort={handleSort}
+          setContinentFilter={setContinentFilter}
+          continentFilter={continentFilter}
+          populationRange={populationRange}
+          setPopulationRange={setPopulationRange}
+          applyFilter={applyFilter}
+        />
+      ) : (
+        <CityGridHeaderDesktop
+          handleSort={handleSort}
+          setContinentFilter={setContinentFilter}
+          continentFilter={continentFilter}
+          populationRange={populationRange}
+          setPopulationRange={setPopulationRange}
+          setToggleView={setToggleView}
+          toggleView={toggleView}
+          applyFilter={applyFilter}
+        />
+      )}
+    </>
   );
 };
 
-export { CountryGridHeader };
+export { CityGridHeader };

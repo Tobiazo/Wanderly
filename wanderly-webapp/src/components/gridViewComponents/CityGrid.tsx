@@ -1,6 +1,6 @@
 import { CityCard } from './CityCard';
-import { CountryListItem } from './CityListItem';
-import { CountryGridHeader } from './CityGridHeader';
+import { CityListItem } from './CityListItem';
+import { CityGridHeader } from './CityGridHeader';
 import { getCities } from '../../dataAccess/getCities';
 import { useState, useEffect } from 'react';
 import { City } from '@/types/city';
@@ -17,6 +17,7 @@ const CityGrid = () => {
             longitude
             inhabitants
             description
+            image
             country{name}
             continent{name}}
         }`);
@@ -45,6 +46,7 @@ const CityGrid = () => {
             longitude
             inhabitants
             description
+            image
             country{name}
             continent{name}}
         }`;
@@ -56,6 +58,7 @@ const CityGrid = () => {
             longitude
             inhabitants
             description
+            image
             country{name}
             continent{name}}
         }`;
@@ -64,8 +67,8 @@ const CityGrid = () => {
   };
 
   return (
-    <div className="flex flex-col w-full">
-      <CountryGridHeader
+    <div className="flex flex-col w-full items-center">
+      <CityGridHeader
         handleSort={handleSort}
         setContinentFilter={setContinentFilter}
         continentFilter={continentFilter}
@@ -75,17 +78,21 @@ const CityGrid = () => {
         setToggleView={setToggleView}
         applyFilter={applyFilter}
       />
-
       {toggleView ? (
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 w-full">
           {cities.map((element) => (
-            <CityCard key={element.name} cityName={element.name} countryName={element.country.name} />
+            <CityCard
+              key={element.name}
+              cityName={element.name}
+              countryName={element.country.name}
+              cityImage={element.image}
+            />
           ))}
         </div>
       ) : (
-        <div>
+        <div className="flex flex-col w-3/5">
           {cities.map((element) => (
-            <CountryListItem city={element} key={element.name} />
+            <CityListItem city={element} key={element.name} />
           ))}
         </div>
       )}

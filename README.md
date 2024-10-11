@@ -1,8 +1,30 @@
 # Wanderly
 
+![App frontpage](app.png)
+
 Wanderly is an app designed to help people discover new locations, and collect visited ones.
 
 The front-end is written in react/typescript with vite, and the backend is built using express, typescript, prisma, and serves a graphQL api.
+
+## Roadmap:
+
+&check; Frontpage with typewriter effect
+
+&check; Grid display of locations
+
+&check; Interactive globe with markers and trajectories
+
+&cross; Mobile adaptive CSS
+
+&cross; Login
+
+&cross; Detail page about cities
+
+&cross; Comments and reviews
+
+&cross; "Your" page with favorite locations
+
+&cross; (Tests)
 
 ## Getting Started
 
@@ -73,7 +95,41 @@ To set up the core backend:
 
 ---
 
-### Further Reading
 
-You can read more about each part of our development process in [our documentation](/docs).
+## Creating Wanderly
+
+### Idea
+
+Wanderly was created from an idea of a tool we’d love to use ourselves. We envisioned a platform that blends travel inspiration with practical details, making exploration engaging and accessible.
+
+### Design
+
+We began with a "crazy eights" brainstorming session to rapidly explore design ideas. This method allowed us to create and iterate on diverse concepts, which we then refined into our final design.
+
+### Project Management
+
+We created issues and linked PRs to them, ensuring traceability and clear objectives. Tasks were delegated based on each member’s strengths.
+
+### Meetings
+
+We held weekly meetings for collaboration and alignment, adding extra sessions as deadlines approached. These sessions allowed us to address blockers early and adapt our roadmap as needed.
+
+### Challenges
+
+Team members were occasionally unavailable due to vacations, which led to minor communication gaps. To address this in future sprints, we plan to ensure better task delegation and proactive updates when team availability changes.
+
+### Reflection
+
+Overall, we're proud of our progress. For the next sprint, we’ll focus on improving communication to ensure even smoother collaboration.
+
+
+## Further Reading:
+
+You can read more about the modules in the README.md file in each module. For documentaions about tech choices and justifications see the backend and frontend READMEs.
+
+ - wandercore documentation: [README.md](/wandercore/README.md)
+
+ - wanderly-webapp documentation: [README.md](/wanderly-webapp/README.md)
+
+
 

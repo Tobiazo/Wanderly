@@ -1,50 +1,47 @@
-# React + TypeScript + Vite
+# Wanderly-App
+To begin working with the webapp, follow these steps:
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+1. Navigate to the webapp directory:
 
-Currently, two official plugins are available:
+    ```bash
+    cd wanderly-webapp
+    ```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+2. Install the necessary packages:
 
-## Expanding the ESLint configuration
+    ```bash
+    npm install
+    ```
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+3. Start the development server:
 
-- Configure the top-level `parserOptions` property like this:
+    ```bash
+    npm run dev
+    ```
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-});
-```
+    Alternatively, you can build the project using:
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+    ```bash
+    npm run build
+    ```
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react';
+4. To ensure code quality, run **eslint** and **prettier** with:
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-});
-```
+    ```bash
+    npm run lint
+    ```
+
+## Design choices
+Here are our thoughts on the design choices we made for delivery 1, and our justifications for the choices of technologies. 
+
+### shadcn
+We chose to use shadcn for premade components. Shadcn has already implemented many of the components we wanted to utilise on the project. All the components used in the header of the gridview(Button, navbar, searchbar, drawer) are shadcn components directly. Utilising shadcn allows us to efficiently add adjustable components to our project. Generally speaking shadcn helps us streamline our development and maintain a high standard of design quality. Utilising a external library like shadcn, who has components that adhere to the best practices for accessiblilty, ensures that our application usable by as many people as possible. 
+We could alternatively have used other component libraries such as MUI or TailwindUI.
+
+### Redux-Toolkit
+We have chosen to use Redux as our state management tool. As of know, Redux has not yet been implemented. It will be used for the next deliveries.
+
+## Improvements
+For the next iteration we need to make the components more consistent. By this we mean that for example the buttons used throughout the webapp should be the same (color, size and font). Also we want to make the sort, search and filtering more intuitive for the next sprint.
+
+Also we want to see if we can bake the globe more dynamic for the next sprint, even though it is responsive, one needs to refresh the page if you change the view. We also want to make the globe more userfriendly, for example by making the geopoints more easy to read. 

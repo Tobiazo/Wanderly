@@ -1,11 +1,9 @@
-import { pathUrl } from '@/lib/utils';
 import icelandImage from '../assets/iceland.jpg';
 import { Button } from '../components/ui/button';
-import { Link } from 'react-router-dom';
 import Typewriter from 'typewriter-effect';
 import { CityGrid } from '../components/gridViewComponents/CityGrid';
 import { FaArrowRight } from 'react-icons/fa6';
-
+import { Element, Link as ScrollLink } from 'react-scroll';
 function App() {
   return (
     <div className="flex flex-col min-h-screen">
@@ -27,18 +25,28 @@ function App() {
 
         <Button
           asChild
-          variant="secondary"
-          className="bg-sky-700 text-3xl px-12 absolute bottom-60 ml-32 py-8 text-white font-outfit"
+          variant="ghost"
+          className="bg-sky-700 text-3xl px-12 absolute bottom-60 ml-32 py-8 text-white font-outfit cursor-pointer"
         >
-          <Link to={pathUrl('/')} className="group inline-flex items-center">
+          <ScrollLink
+            activeClass="active"
+            to="city-grid"
+            spy={true}
+            smooth={true}
+            offset={-115}
+            duration={500}
+            className="group inline-flex items-center"
+          >
             <span className="font-bold">Explore</span>
             <FaArrowRight className="ml-2 transform transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
+          </ScrollLink>
         </Button>
       </section>
 
       <section className="flex-grow flex justify-center items-start p-4">
-        <CityGrid />
+        <Element name="city-grid" className="w-full flex flex-grow items-start">
+          <CityGrid />
+        </Element>
       </section>
     </div>
   );
