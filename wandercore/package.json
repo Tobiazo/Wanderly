@@ -6,7 +6,9 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "prettier": "npx prettier '**/*.{js,ts,tsx,css,md,yml}' --write",
-    "dev": "npx tsx src/app.ts"
+    "dev": "npx tsx src/app.ts",
+    "prisma:seed": "npx tsx prisma/seed.ts",
+    "prisma:migrate": "npx prisma migrate dev"
   },
   "engines": {
     "node": "^20  "
