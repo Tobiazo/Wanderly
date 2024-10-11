@@ -1,11 +1,12 @@
 import express from 'express';
 import { prisma } from '@/db';
 import { verify } from '@node-rs/argon2';
-import { lucia } from '.';
+import { lucia } from '../../auth';
 
 export const loginRouter = express.Router();
 
 loginRouter.post('/login', async (req, res) => {
+  console.log('we are here at least');
   const json = '{error: "invalid username or password"}';
   const username: string | null = req.body.username ?? null;
   if (

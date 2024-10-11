@@ -1,5 +1,5 @@
 import express from 'express';
-import { lucia } from '.';
+import { lucia } from '../../auth';
 
 export const logoutRouter = express.Router();
 

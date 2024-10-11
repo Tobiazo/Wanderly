@@ -2,12 +2,13 @@ import express from 'express';
 import { hash } from '@node-rs/argon2';
 import { generateId } from 'lucia';
 import { prisma } from '@/db';
-import { lucia } from '.';
+import { lucia } from '../../auth';
 
 export const signupRouter = express.Router();
 
 signupRouter.post('/signup', async (req, res) => {
-  const username: string | null = req.body.username ?? null;
+  const username = req;
+  console.log(username);
   if (
     !username ||
     username.length < 3 ||

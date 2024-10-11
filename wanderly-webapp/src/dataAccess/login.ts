@@ -1,5 +1,5 @@
 export const login = async (credentials: { username: string; password: string }) => {
-  return fetch('https://localhost:4000/login', {
+  return fetch('http://localhost:4000/login', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

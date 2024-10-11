@@ -25,7 +25,8 @@ export function LoginForm() {
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    await login(values);
+    const result = await login(values);
+    console.log(result);
   }
 
   return (

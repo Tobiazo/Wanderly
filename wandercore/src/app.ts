@@ -4,6 +4,9 @@ import { schema } from '@/graphql';
 import cors from 'cors';
 import { Session, User, verifyRequestOrigin } from 'lucia';
 import { lucia } from './auth';
+import { loginRouter } from './graphql/auth/login';
+import { logoutRouter } from './graphql/auth/logout';
+import { signupRouter } from './graphql/auth/signup';
 
 const app = express();
 
@@ -31,13 +34,13 @@ app.use((req, res, next) => {
   const originHeader = req.headers.origin ?? null;
   const hostHeader = req.headers.host ?? null;
 
-  if (
-    !originHeader ||
-    !hostHeader ||
-    !verifyRequestOrigin(originHeader, [hostHeader])
-  ) {
-    return res.status(403).end();
-  }
+  // if (
+  //   !originHeader ||
+  //   !hostHeader ||
+  //   !verifyRequestOrigin(originHeader, [hostHeader])
+  // ) {
+  //   return res.status(403).end();
+  // }
 
   return next();
 });
@@ -76,6 +79,8 @@ declare global {
     }
   }
 }
+
+app.use(loginRouter, logoutRouter, signupRouter);
 
 const PORT = 4000;
 app.listen(PORT, () => {
