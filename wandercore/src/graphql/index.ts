@@ -8,10 +8,22 @@ import {
 } from "graphql";
 import { CityType } from "./city";
 import prisma from "@/db";
+import { ContinentType } from "./continent";
 
 export const RootQuery = new GraphQLObjectType({
   name: "RootQueryType",
   fields: {
+    continents: {
+      type: new GraphQLList(ContinentType),
+      resolve: async (_, { name, countries }) => {
+        return await prisma.continent.findMany({
+          include: {
+            countries: true,
+          },
+        });
+      },
+    },
+
     cities: {
       type: new GraphQLList(CityType),
       args: {
