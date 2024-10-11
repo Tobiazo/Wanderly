@@ -2,11 +2,8 @@ export const login = async ({ username, password }: { username: string; password
   const query = `
     mutation {
       login(username: "${username}", password: "${password}") {
-        message
-        user {
-          id
-          username
-        }
+        id
+        username
       }
     }
   `;
