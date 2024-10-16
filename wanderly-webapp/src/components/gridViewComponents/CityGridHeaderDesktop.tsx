@@ -22,33 +22,42 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import debounce from 'lodash.debounce';
+import { useMemo } from 'react';
 
 interface CityGridHeaderDesktopProps {
-  handleSort: (value: string) => void;
+  setSortOrder: (value: string) => void;
   setToggleView: (value: boolean) => void;
   setContinentFilter: (value: string) => void;
   continentFilter: string;
   populationRange: number[];
   setPopulationRange: (value: number[]) => void;
   toggleView: boolean;
+  setSearchTerm: (value: string) => void;
   applyFilter: () => void;
 }
 
 const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
-  handleSort,
+  setSortOrder,
   setContinentFilter,
   continentFilter,
   populationRange,
   setPopulationRange,
   setToggleView,
   toggleView,
+  setSearchTerm,
   applyFilter,
 }) => {
+
+  const debounceSearch = useMemo(() => debounce((value: string) => {
+    setSearchTerm(value);
+  }, 500), [setSearchTerm]);
+
   return (
     <div className={'flex items-center space-x-2 w-3/4'}>
       {/* Search */}
-      {/*TODO: Search logic*/}
-      <Input type="query" placeholder="Search" className="w-full" />
+      <Input type="query" placeholder="Search" className="w-full" onChange={(e) =>{debounceSearch(e.target.value)}} />
+
       {/* Filters */}
       <Dialog>
         <DialogTrigger asChild>
@@ -59,6 +68,7 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
             <DialogTitle>Filter Options</DialogTitle>
           </DialogHeader>
           <div className="mt-1 mb-3">
+
             {/* Continent Filter */}
             <Label className="p-1"> Continent </Label>
             <Select onValueChange={setContinentFilter}>
@@ -80,14 +90,12 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
               </SelectContent>
             </Select>
             <Separator className="m-1" />
-
             <div className="m-2">
-              {' '}
-              <Label> Population </Label>{' '}
+              <Label> Population </Label>
             </div>
             <div className="my-8">
-              {/* Population Filter */}
 
+              {/* Population Filter */}
               <DualRangeSlider
                 className="w-5/6 m-auto"
                 label={(value) => value}
@@ -99,7 +107,6 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
                 step={1}
               />
             </div>
-
             <Separator className="m-1" />
           </div>
           <DialogFooter className="sm:justify-start">
@@ -113,19 +120,19 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
       </Dialog>
 
       {/* Sorting */}
-      {/* TODO: Sorting logic */}
-      <Select onValueChange={handleSort}>
+      <Select onValueChange={setSortOrder}>
         <SelectTrigger className="m-2 max-w-24">
-          <SelectValue placeholder="Sort By"></SelectValue>
+          <SelectValue placeholder={'Sort By'}></SelectValue>
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
             <SelectLabel> Alphabetic </SelectLabel>
-            <SelectItem value="asc">Ascending</SelectItem>
-            <SelectItem value="desc">Descending</SelectItem>
+            <SelectItem value="asc"> A to Z </SelectItem>
+            <SelectItem value="desc"> Z to A </SelectItem>
           </SelectGroup>
         </SelectContent>
       </Select>
+      
       {/* Change of View */}
       <Button className="m-2" onClick={() => setToggleView(!toggleView)}>
         Toggle View

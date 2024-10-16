@@ -16,7 +16,7 @@ export const RootQuery = new GraphQLObjectType({
   fields: {
     continents: {
       type: new GraphQLList(ContinentType),
-      resolve: async (_, { name, countries }) => {
+      resolve: async () => {
         return await prisma.continent.findMany({
           include: {
             countries: true,
@@ -26,7 +26,7 @@ export const RootQuery = new GraphQLObjectType({
     },
     countries: {
       type: new GraphQLList(CountryType),
-      resolve: async (_, { name, continentId, continent }) => {
+      resolve: async () => {
         return await prisma.country.findMany({});
       },
     },
@@ -42,6 +42,8 @@ export const RootQuery = new GraphQLObjectType({
         description: { type: GraphQLString },
         countryId: { type: GraphQLString },
         continentId: { type: GraphQLString },
+        orderBy: { type: GraphQLString },
+        searchTerm: { type: GraphQLString },
       },
       resolve: async (
         _,
@@ -55,7 +57,9 @@ export const RootQuery = new GraphQLObjectType({
           description,
           countryId,
           continentId,
-        },
+          orderBy,
+          searchTerm,
+        }
       ) => {
         const filter = {
           ...(name && { name: { contains: name } }),
@@ -79,14 +83,28 @@ export const RootQuery = new GraphQLObjectType({
                 },
               }
             : {}),
+          ...(searchTerm && {
+            OR: [
+              { name: { contains: searchTerm } },
+              { description: { contains: searchTerm} },
+            ],
+          }),
         };
 
-        return await prisma.city.findMany({
+        const queryOptions: any = {
           where: filter,
           include: {
             country: true,
           },
-        });
+        };
+
+        if (orderBy === 'asc' || orderBy === 'desc') {
+          queryOptions.orderBy = {
+            name: orderBy,  // Use the provided sortOrder
+          };
+        }
+
+        return await prisma.city.findMany(queryOptions);
       },
     },
   },
