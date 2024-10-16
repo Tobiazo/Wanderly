@@ -3,7 +3,7 @@ import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
 import { cn, pathUrl } from '@/lib/utils';
 
-const Navbar = () => {
+const Navbar = ({ isBlack }: { isBlack?: boolean }) => {
   const [isScrolled, setIsScrolled] = useState(false);
 
   const handleScroll = () => {
@@ -24,7 +24,11 @@ const Navbar = () => {
 
   return (
     <nav
-      className={cn('py-4 transition-colors duration-200 ease-in-out', isScrolled && 'bg-black/80 dark:bg-white/80')}
+      className={cn(
+        'py-4 transition-colors duration-200 ease-in-out',
+        isScrolled && 'bg-black/80 dark:bg-white/80',
+        isBlack && 'bg-black dark:bg-white',
+      )}
     >
       <div className="flex w-full justify-between container mx-auto">
         <Link to={pathUrl('/')} className="text-white text-3xl font-outfit p-4">
