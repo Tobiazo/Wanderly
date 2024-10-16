@@ -8,6 +8,8 @@ import Layout from './layout.tsx';
 import GlobePage from './pages/globe/index.tsx';
 import NoMatch from './no-match.tsx';
 import { store } from './redux/store/index.ts';
+import LoginPage from './pages/login/index.tsx';
+import SignupPage from './pages/signup/index.tsx';
 
 const router = createBrowserRouter([
   {
@@ -16,9 +18,11 @@ const router = createBrowserRouter([
     children: [
       { path: '*', element: <NoMatch /> },
       { index: true, element: <HomePage /> },
-      { path: 'globe', element: <GlobePage /> },
+      { path: 'login', element: <LoginPage /> },
+      { path: 'signup', element: <SignupPage /> },
     ],
   },
+  { path: '/project2/globe', element: <GlobePage /> },
 ]);
 
 createRoot(document.getElementById('root')!).render(
