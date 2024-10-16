@@ -11,8 +11,9 @@ interface CityCardProps {
 
 const CityCard = ({ cityName, countryName, cityImage }: CityCardProps) => {
   const navigate = useNavigate();
+  const navigate = useNavigate();
   const handleButtonClick = () => {
-    navigate(`/project2/${cityName}`);
+    navigate(`/project2/${cityName}`)
   };
 
   return (

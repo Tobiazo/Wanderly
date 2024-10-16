@@ -9,6 +9,7 @@ import NoMatch from './no-match.tsx';
 import DestinationPage from './pages/DestinationPage.tsx';
 import LoginPage from './pages/login/index.tsx';
 import SignupPage from './pages/signup/index.tsx';
+import DestinationPage from './pages/DestinationPage.tsx';
 
 const router = createBrowserRouter([
   {
@@ -20,6 +21,9 @@ const router = createBrowserRouter([
       { path: 'globe', element: <GlobePage /> },
       { path: 'login', element: <LoginPage /> },
       { path: 'signup', element: <SignupPage /> },
+      { path: 'globe', element: <GlobePage /> },
+      //fikse sånn at det kommer opp navnet på destinasjonen og ikke destination
+      {path: ':cityName', element: <DestinationPage/>}
     ],
   },
   {path: '/project2/:cityName', element: <DestinationPage/>},
