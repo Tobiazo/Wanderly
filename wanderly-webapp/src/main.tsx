@@ -14,9 +14,9 @@ const router = createBrowserRouter([
     children: [
       { path: '*', element: <NoMatch /> },
       { index: true, element: <HomePage /> },
-      { path: 'globe', element: <GlobePage /> },
     ],
   },
+  { path: '/project2/globe', element: <GlobePage /> },
 ]);
 
 createRoot(document.getElementById('root')!).render(
