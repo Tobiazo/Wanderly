@@ -26,8 +26,8 @@ const Navbar = ({ isBlack }: { isBlack?: boolean }) => {
     <nav
       className={cn(
         'py-4 transition-colors duration-200 ease-in-out',
-        isScrolled && 'bg-black/80 dark:bg-white/80',
-        isBlack && 'bg-black dark:bg-white',
+        isScrolled && 'bg-accent1 ',
+        isBlack && 'bg-accent1 dark:bg-white',
       )}
     >
       <div className="flex w-full justify-between container mx-auto">

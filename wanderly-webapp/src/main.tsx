@@ -6,6 +6,7 @@ import './index.css';
 import Layout from './layout.tsx';
 import GlobePage from './pages/globe/index.tsx';
 import NoMatch from './no-match.tsx';
+import DestinationPage from './pages/DestinationPage.tsx';
 
 const router = createBrowserRouter([
   {
@@ -14,6 +15,9 @@ const router = createBrowserRouter([
     children: [
       { path: '*', element: <NoMatch /> },
       { index: true, element: <HomePage /> },
+      { path: 'globe', element: <GlobePage /> },
+      //fikse sånn at det kommer opp navnet på destinasjonen og ikke destination
+      {path: ':cityName', element: <DestinationPage/>}
     ],
   },
   { path: '/project2/globe', element: <GlobePage /> },

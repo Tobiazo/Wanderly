@@ -27,7 +27,7 @@ function App() {
           <Button
             asChild
             variant="ghost"
-            className="bg-sky-700 text-3xl px-12 py-8 text-white font-outfit cursor-pointer"
+            className="bg-accent1 text-3xl px-12 py-8 text-white font-outfit cursor-pointer hover:bg-accent2"
           >
             <ScrollLink
               activeClass="active"
