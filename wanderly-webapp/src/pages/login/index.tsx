@@ -6,23 +6,31 @@ import { pathUrl } from '@/lib/utils';
 
 const LoginPage = () => {
   return (
-    <div className="flex h-screen items-center justify-center w-full">
-      <Card className="w-1/2">
-        <CardHeader>
-          <CardTitle>Log in</CardTitle>
-          <CardDescription>Log in to Wanderly</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <LoginForm />
-        </CardContent>
-        <CardFooter className="flex justify-end">
-          Dont have an account?{' '}
-          <Button asChild variant="link" className="text-md">
-            <Link to={pathUrl('/signup')}>Sign up here</Link>
-          </Button>
-        </CardFooter>
-      </Card>
-    </div>
+    <article className="overflow-hidden h-screen">
+      <img
+        alt="City nightscape"
+        src={'/login_bg.jpg'}
+        className="absolute top-0 left-0 w-auto min-w-full h-full object-cover opacity-80 scale-115 -z-10"
+      />
+
+      <div className="relative flex h-full items-center justify-center w-full">
+        <Card className="w-1/2 z-10 bg-white bg-opacity-90">
+          <CardHeader>
+            <CardTitle>Log in</CardTitle>
+            <CardDescription>Log in to Wanderly</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <LoginForm />
+          </CardContent>
+          <CardFooter className="flex justify-end">
+            Don’t have an account?{' '}
+            <Button asChild variant="link" className="text-md">
+              <Link to={pathUrl('/signup')}>Sign up here</Link>
+            </Button>
+          </CardFooter>
+        </Card>
+      </div>
+    </article>
   );
 };
 
