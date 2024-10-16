@@ -12,8 +12,10 @@ import { prisma } from '@/db';
 import { UserType } from './user';
 import { lucia } from '@/auth';
 import { verify, hash } from '@node-rs/argon2';
-import { Request } from 'express';
+import { Response } from 'express';
 import { generateId } from 'lucia';
+import { ContinentType } from './continent';
+import { CountryType } from './country';
 
 export const RootQuery = new GraphQLObjectType({
   name: 'RootQueryType',
@@ -105,8 +107,8 @@ export const Mutation = new GraphQLObjectType({
         username: { type: new GraphQLNonNull(GraphQLString) },
         password: { type: new GraphQLNonNull(GraphQLString) },
       },
-      resolve: async (_, { username, password }, { req }) => {
-        const request = req as Request;
+      resolve: async (_, { username, password }, { res }) => {
+        const response = res as Response;
         if (!username || !password) {
           throw new Error('Invalid credentials');
         }
@@ -133,9 +135,11 @@ export const Mutation = new GraphQLObjectType({
           throw new Error('Inavlid credentials');
         }
         const session = await lucia.createSession(existingUser.id, {});
-        request.res?.cookie(
-          'Set-Cookie',
-          lucia.createSessionCookie(session.id).serialize()
+        const sessionCookie = lucia.createSessionCookie(session.id);
+        response.cookie(
+          sessionCookie.name,
+          sessionCookie.value,
+          sessionCookie.attributes
         );
 
         return existingUser;
@@ -147,8 +151,8 @@ export const Mutation = new GraphQLObjectType({
         username: { type: new GraphQLNonNull(GraphQLString) },
         password: { type: new GraphQLNonNull(GraphQLString) },
       },
-      resolve: async (_, { username, password }, { req }) => {
-        const request = req as Request;
+      resolve: async (_, { username, password }, { res }) => {
+        const response = res as Response;
         console.log(username, password);
         if (!username) {
           throw new Error('Invalid credentials');
@@ -182,9 +186,11 @@ export const Mutation = new GraphQLObjectType({
           });
 
           const session = await lucia.createSession(userId, {});
-          request.res?.cookie(
-            'Set-Cookie',
-            lucia.createSessionCookie(session.id).serialize()
+          const sessionCookie = lucia.createSessionCookie(session.id);
+          response.cookie(
+            sessionCookie.name,
+            sessionCookie.value,
+            sessionCookie.attributes
           );
           return user;
         } catch (e) {
@@ -198,15 +204,19 @@ export const Mutation = new GraphQLObjectType({
     },
     logout: {
       type: UserType,
-      resolve: async (_, __, { req }) => {
-        const request = req as Request;
-        if (!request.res?.locals.session) {
+      resolve: async (_, __, { res }) => {
+        const response = res as Response;
+        if (!response.locals.session) {
           throw new Error('Not logged in');
         }
-        await lucia.invalidateSession(request.res.locals.session.id);
-        return request.res
-          .setHeader('Set-Cookie', lucia.createBlankSessionCookie().serialize())
-          .redirect('/login');
+        await lucia.invalidateSession(response.locals.session.id);
+        const sessionCookie = lucia.createBlankSessionCookie();
+        response.cookie(
+          sessionCookie.name,
+          sessionCookie.value,
+          sessionCookie.attributes
+        );
+        return true;
       },
     },
   },
