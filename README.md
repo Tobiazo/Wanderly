@@ -85,7 +85,18 @@ To set up the core backend:
     npm install
     ```
 
-3. Run the backend server:
+3. Migrate the database:
+    ```bash
+    npm run prisma:migrate
+    ```
+
+3. Seed the database with dummy data:
+
+    ```bash
+    npm run prisma:seed
+    ```
+
+4. Run the backend server:
 
     ```bash
     npm run dev
@@ -121,7 +132,6 @@ Team members were occasionally unavailable due to vacations, which led to minor 
 ### Reflection
 
 Overall, we're proud of our progress. For the next sprint, we’ll focus on improving communication to ensure even smoother collaboration.
-
 
 ## Further Reading:
 

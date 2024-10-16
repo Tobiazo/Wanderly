@@ -18,6 +18,22 @@ import { generateId } from 'lucia';
 export const RootQuery = new GraphQLObjectType({
   name: 'RootQueryType',
   fields: {
+    continents: {
+      type: new GraphQLList(ContinentType),
+      resolve: async (_, { name, countries }) => {
+        return await prisma.continent.findMany({
+          include: {
+            countries: true,
+          },
+        });
+      },
+    },
+    countries: {
+      type: new GraphQLList(CountryType),
+      resolve: async (_, { name, continentId, continent }) => {
+        return await prisma.country.findMany({});
+      },
+    },
     cities: {
       type: new GraphQLList(CityType),
       args: {

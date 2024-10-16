@@ -47,7 +47,11 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
   const [open, setOpen] = useState(false);
 
   return (
-    <div className={'flex items-center space-x-2'}>
+    <div className={'flex flex-row items-center space-x-2 w-3/4 my-2'}>
+      {/* Search */}
+      {/*TODO: Search logic*/}
+      <Input type="query" placeholder="Search" className="" />
+
       <Drawer open={open} onOpenChange={setOpen}>
         <DrawerTrigger asChild>
           <Button>
@@ -132,11 +136,6 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
           </DrawerFooter>
         </DrawerContent>
       </Drawer>
-
-      {/* Search */}
-      {/*TODO: Search logic*/}
-      <Input type="query" placeholder="Search" className="sm:w-1/2" />
-      <Button type="submit"> Search </Button>
     </div>
   );
 };
