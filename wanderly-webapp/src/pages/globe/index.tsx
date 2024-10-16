@@ -3,13 +3,20 @@ import Globe from 'react-globe.gl';
 import { Select, SelectTrigger, SelectContent, SelectItem } from '@/components/ui/select';
 import { allDestinations, haversineDistance, visitedDestinations } from './utils';
 import Navbar from '@/components/Navbar';
+import type { GlobeMethods } from 'react-globe.gl';
+
+type Country = {
+  name: string;
+  lat: number;
+  lng: number;
+  color: string;
+};
 
 const GlobePage = () => {
-  const globeRef = useRef();
-  const [selectedCountry, setSelectedCountry] = useState(null);
-  const [flightTime, setFlightTime] = useState(null);
+  const globeRef = useRef<GlobeMethods | undefined>();
+  const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
+  const [flightTime, setFlightTime] = useState<string | null>(null);
 
-  // Adjust the initial viewpoint for mobile screens
   useEffect(() => {
     const adjustGlobeView = () => {
       if (globeRef.current) {
@@ -22,11 +29,14 @@ const GlobePage = () => {
     return () => window.removeEventListener('resize', adjustGlobeView);
   }, []);
 
-  const handleLabelClick = (label) => {
+  const handleLabelClick = (label: Country) => {
     if (!label) return;
 
-    globeRef.current.controls().autoRotate = false;
-    globeRef.current.pointOfView({ lat: label.lat, lng: label.lng, altitude: 2 }, 700);
+    if (globeRef.current) {
+      globeRef.current.controls().autoRotate = false;
+      globeRef.current.pointOfView({ lat: label.lat, lng: label.lng, altitude: 2 }, 700);
+    }
+
     setSelectedCountry(label);
 
     const distance = haversineDistance(59.9139, 10.7522, label.lat, label.lng);
@@ -37,7 +47,9 @@ const GlobePage = () => {
   const resetSelection = () => {
     setSelectedCountry(null);
     setFlightTime(null);
-    globeRef.current.pointOfView({ lat: 0, lng: 0, altitude: 2 }, 700); // Reset to default view
+    if (globeRef.current) {
+      globeRef.current.pointOfView({ lat: 0, lng: 0, altitude: 2 }, 700);
+    }
   };
 
   const arcsData = selectedCountry
@@ -56,19 +68,17 @@ const GlobePage = () => {
 
   return (
     <div className="flex flex-col h-screen w-full overflow-hidden relative">
-      {/* Navbar with higher z-index */}
       <div className="relative z-50">
         <Navbar isBlack />
       </div>
 
-      {/* Globe Container */}
       <div className="absolute inset-0 z-0">
         <Globe
           ref={globeRef}
           globeImageUrl={'https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg'}
           labelsData={allDestinations}
           labelText="name"
-          labelSize={(label) => label.size}
+          labelSize={1.5}
           labelColor={() => 'yellow'}
           labelDotRadius={0.5}
           onLabelClick={handleLabelClick}
@@ -84,7 +94,6 @@ const GlobePage = () => {
         />
       </div>
 
-      {/* Responsive Info Box for Selected Country */}
       {selectedCountry && flightTime && (
         <section className="absolute bottom-4 left-1/2 transform -translate-x-1/2  text-white p-2 rounded-md shadow-md w-11/12 max-w-xs text-sm z-50 md:w-64 md:max-w-sm md:top-40 md:right-10 md:left-auto md:bottom-auto md:text-base">
           <h2 className="text-lg font-bold mb-1">Oslo to {selectedCountry.name}</h2>
@@ -94,7 +103,6 @@ const GlobePage = () => {
         </section>
       )}
 
-      {/* Centered Select Dropdown for Visited Destinations */}
       <div className="fixed top-28 left-1/2 transform -translate-x-1/2 z-50 w-60 md:top-40 md:left-16 md:transform-none">
         <Select
           onValueChange={(value) => {
@@ -102,7 +110,7 @@ const GlobePage = () => {
               resetSelection();
             } else {
               const selectedCity = visitedDestinations.find((city) => city.name === value);
-              handleLabelClick(selectedCity);
+              handleLabelClick(selectedCity as Country);
             }
           }}
         >
