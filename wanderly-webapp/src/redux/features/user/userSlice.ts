@@ -1,10 +1,11 @@
 import { RootState } from '@/redux/store';
+import { User } from '@/types/user';
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 export interface UserState {
   user: {
     id: string;
-    name: string;
+    username: string;
   } | null;
 }
 
@@ -27,6 +28,6 @@ export const userSlice = createSlice({
 
 export const { clearUser, setUser } = userSlice.actions;
 
-export const currentUser = (state: RootState) => state.user.value;
+export const selectUser = (state: RootState) => state.user;
 
 export default userSlice.reducer;

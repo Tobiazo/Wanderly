@@ -153,7 +153,6 @@ export const Mutation = new GraphQLObjectType({
       },
       resolve: async (_, { username, password }, { res }) => {
         const response = res as Response;
-        console.log(username, password);
         if (!username) {
           throw new Error('Invalid credentials');
         }
@@ -211,12 +210,13 @@ export const Mutation = new GraphQLObjectType({
         }
         await lucia.invalidateSession(response.locals.session.id);
         const sessionCookie = lucia.createBlankSessionCookie();
-        response.cookie(
-          sessionCookie.name,
-          sessionCookie.value,
-          sessionCookie.attributes
-        );
-        return true;
+        return response
+          .cookie(
+            sessionCookie.name,
+            sessionCookie.value,
+            sessionCookie.attributes
+          )
+          .redirect('/login');
       },
     },
   },
