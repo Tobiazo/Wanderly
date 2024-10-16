@@ -12,13 +12,12 @@ app.use(
   })
 );
 
-app.all(
-  '/graphql',
+app.use('/graphql', (req, res, next) => {
   createHandler({
-    schema: schema,
-    context: (req, params) => ({ req, params }),
-  })
-);
+    schema,
+    context: { req, res, next },
+  })(req, res, next);
+});
 
 const PORT = 4000;
 app.listen(PORT, () => {

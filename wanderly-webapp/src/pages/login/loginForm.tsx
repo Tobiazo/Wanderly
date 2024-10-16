@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { login } from '@/dataAccess/login';
+import { useNavigate } from 'react-router-dom';
+import { pathUrl } from '@/lib/utils';
 
 const formSchema = z.object({
   username: z.string().min(2, {
@@ -17,16 +19,26 @@ const formSchema = z.object({
 });
 
 export function LoginForm() {
+  const navigate = useNavigate();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       username: '',
+      password: '',
     },
   });
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    const result = await login(values);
-    console.log(result);
+    const { data, errors } = await login(values);
+    console.log(errors);
+    if (data.login) {
+      navigate(pathUrl('/'), { replace: true });
+    } else if (errors) {
+      form.setError('password', { message: errors[0].message });
+      form.setError('username', { message: errors[0].message });
+    } else {
+      console.log('What happend hgere?');
+    }
   }
 
   return (

@@ -1,3 +1,14 @@
+import { User } from '@/types/user';
+
+interface LoginResponse {
+  data: {
+    login: User | null;
+  };
+  errors?: {
+    message: string;
+  }[];
+}
+
 export const login = async ({ username, password }: { username: string; password: string }) => {
   const query = `
     mutation {
@@ -17,5 +28,5 @@ export const login = async ({ username, password }: { username: string; password
     body: JSON.stringify({ query }),
   });
 
-  return await response.json();
+  return (await response.json()) as LoginResponse;
 };
