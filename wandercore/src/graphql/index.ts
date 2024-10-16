@@ -5,14 +5,20 @@ import {
   GraphQLString,
   GraphQLInt,
   GraphQLFloat,
-} from "graphql";
-import { CityType } from "./city";
-import prisma from "@/db";
-import { ContinentType } from "./continent";
-import { CountryType } from "./country";
+  GraphQLNonNull,
+} from 'graphql';
+import { CityType } from './city';
+import { prisma } from '@/db';
+import { UserType } from './user';
+import { lucia } from '@/auth';
+import { verify, hash } from '@node-rs/argon2';
+import { Response } from 'express';
+import { generateId } from 'lucia';
+import { ContinentType } from './continent';
+import { CountryType } from './country';
 
 export const RootQuery = new GraphQLObjectType({
-  name: "RootQueryType",
+  name: 'RootQueryType',
   fields: {
     continents: {
       type: new GraphQLList(ContinentType),
@@ -55,7 +61,7 @@ export const RootQuery = new GraphQLObjectType({
           description,
           countryId,
           continentId,
-        },
+        }
       ) => {
         const filter = {
           ...(name && { name: { contains: name } }),
@@ -92,6 +98,131 @@ export const RootQuery = new GraphQLObjectType({
   },
 });
 
+export const Mutation = new GraphQLObjectType({
+  name: 'Mutation',
+  fields: {
+    login: {
+      type: UserType,
+      args: {
+        username: { type: new GraphQLNonNull(GraphQLString) },
+        password: { type: new GraphQLNonNull(GraphQLString) },
+      },
+      resolve: async (_, { username, password }, { res }) => {
+        const response = res as Response;
+        if (!username || !password) {
+          throw new Error('Invalid credentials');
+        }
+
+        const existingUser = await prisma.user.findUnique({
+          where: { username },
+        });
+
+        if (!existingUser) {
+          throw new Error('User do not exist');
+        }
+
+        const validPassword = await verify(
+          existingUser.password_hash,
+          password,
+          {
+            memoryCost: 19456,
+            timeCost: 2,
+            outputLen: 32,
+            parallelism: 1,
+          }
+        );
+        if (!validPassword) {
+          throw new Error('Inavlid credentials');
+        }
+        const session = await lucia.createSession(existingUser.id, {});
+        const sessionCookie = lucia.createSessionCookie(session.id);
+        response.cookie(
+          sessionCookie.name,
+          sessionCookie.value,
+          sessionCookie.attributes
+        );
+
+        return existingUser;
+      },
+    },
+    signup: {
+      type: UserType,
+      args: {
+        username: { type: new GraphQLNonNull(GraphQLString) },
+        password: { type: new GraphQLNonNull(GraphQLString) },
+      },
+      resolve: async (_, { username, password }, { res }) => {
+        const response = res as Response;
+        console.log(username, password);
+        if (!username) {
+          throw new Error('Invalid credentials');
+        }
+        if (!password) {
+          throw new Error('Invalid credentials');
+        }
+
+        const passwordHash = await hash(password, {
+          // recommended minimum parameters
+          memoryCost: 19456,
+          timeCost: 2,
+          outputLen: 32,
+          parallelism: 1,
+        });
+        const userId = generateId(15);
+
+        try {
+          const existingUser = await prisma.user.findUnique({
+            where: { username },
+          });
+          if (existingUser) {
+            throw new Error('User already exist');
+          }
+          const user = await prisma.user.create({
+            data: {
+              id: userId,
+              username: username,
+              password_hash: passwordHash,
+            },
+          });
+
+          const session = await lucia.createSession(userId, {});
+          const sessionCookie = lucia.createSessionCookie(session.id);
+          response.cookie(
+            sessionCookie.name,
+            sessionCookie.value,
+            sessionCookie.attributes
+          );
+          return user;
+        } catch (e) {
+          if (e instanceof Error) {
+            throw new Error(e.message);
+          } else {
+            throw new Error('Something went wrong');
+          }
+        }
+      },
+    },
+    logout: {
+      type: UserType,
+      resolve: async (_, __, { res }) => {
+        const response = res as Response;
+        if (!response.locals.session) {
+          throw new Error('Not logged in');
+        }
+        await lucia.invalidateSession(response.locals.session.id);
+        const sessionCookie = lucia.createBlankSessionCookie();
+        response.cookie(
+          sessionCookie.name,
+          sessionCookie.value,
+          sessionCookie.attributes
+        );
+        return true;
+      },
+    },
+  },
+});
+
 export const schema = new GraphQLSchema({
   query: RootQuery,
+  mutation: Mutation,
 });

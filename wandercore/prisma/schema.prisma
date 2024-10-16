@@ -11,24 +11,39 @@ datasource db {
 }
 
 model City {
-  name         String @id @unique
-  latitude     Float
-  longitude    Float
-  inhabitants  Int
-  description  String
-  image        String?
-  countryId    String 
-  country      Country @relation(fields: [countryId], references: [name])
+  name        String  @id @unique
+  latitude    Float
+  longitude   Float
+  inhabitants Int
+  description String
+  image       String?
+  countryId   String
+  country     Country @relation(fields: [countryId], references: [name])
 }
 
 model Country {
-  name         String    @id @unique
-  cities       City[]    
-  continentId  String    
-  continent    Continent @relation(fields: [continentId], references: [name])
+  name        String    @id @unique
+  cities      City[]
+  continentId String
+  continent   Continent @relation(fields: [continentId], references: [name])
 }
 
 model Continent {
-  name         String    @id @unique
-  countries    Country[] 
+  name      String    @id @unique
+  countries Country[]
+}
+
+model User {
+  id            String    @id
+  username      String    @unique
+  password_hash String
+  sessions      Session[]
+}
+
+model Session {
+  id        String   @id
+  userId    String
+  expiresAt DateTime
+
+  user User @relation(references: [id], fields: [userId], onDelete: Cascade)
 }
