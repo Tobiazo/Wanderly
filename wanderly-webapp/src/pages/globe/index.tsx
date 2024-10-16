@@ -1,54 +1,43 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import Globe from 'react-globe.gl';
-
-const allDestinations = [
-  { name: 'Oslo', lat: 59.9139, lng: 10.7522, size: 1.5, color: 'yellow' },
-  { name: 'Tokyo', lat: 35.652832, lng: 139.839478, size: 1.5, color: 'red' },
-  { name: 'New York', lat: 40.712776, lng: -74.005974, size: 1.5, color: 'blue' },
-  { name: 'Sydney', lat: -33.8688, lng: 151.2093, size: 1.5, color: 'green' },
-  { name: 'Paris', lat: 48.8566, lng: 2.3522, size: 1.5, color: 'purple' },
-  { name: 'Cairo', lat: 30.0444, lng: 31.2357, size: 1.5, color: 'orange' },
-  { name: 'Beijing', lat: 39.9042, lng: 116.4074, size: 1.5, color: 'pink' },
-];
-
-const visitedDestinations = [
-  { name: 'Oslo', lat: 59.9139, lng: 10.7522, size: 1.5, color: 'yellow' },
-  { name: 'Paris', lat: 48.8566, lng: 2.3522, size: 1.5, color: 'purple' },
-  { name: 'Cairo', lat: 30.0444, lng: 31.2357, size: 1.5, color: 'orange' },
-  { name: 'Beijing', lat: 39.9042, lng: 116.4074, size: 1.5, color: 'pink' },
-];
-
-// Haversine formula to calculate distance between two lat/lng points in kilometers
-const haversineDistance = (lat1, lng1, lat2, lng2) => {
-  const toRad = (value) => (value * Math.PI) / 180;
-  const R = 6371; // Radius of the Earth in kilometers
-
-  const dLat = toRad(lat2 - lat1);
-  const dLng = toRad(lng2 - lng1);
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-
-  return R * c;
-};
+import { Select, SelectTrigger, SelectContent, SelectItem } from '@/components/ui/select';
+import { allDestinations, haversineDistance, visitedDestinations } from './utils';
+import Navbar from '@/components/Navbar';
 
 const GlobePage = () => {
   const globeRef = useRef();
   const [selectedCountry, setSelectedCountry] = useState(null);
-  const [showVisited, setShowVisited] = useState(false);
   const [flightTime, setFlightTime] = useState(null);
 
+  // Adjust the initial viewpoint for mobile screens
+  useEffect(() => {
+    const adjustGlobeView = () => {
+      if (globeRef.current) {
+        const isMobile = window.innerWidth < 768;
+        globeRef.current.pointOfView({ lat: 0, lng: 0, altitude: isMobile ? 3 : 2 }, 0);
+      }
+    };
+    adjustGlobeView();
+    window.addEventListener('resize', adjustGlobeView);
+    return () => window.removeEventListener('resize', adjustGlobeView);
+  }, []);
+
   const handleLabelClick = (label) => {
-    globeRef.current.pointOfView({ lat: label.lat, lng: label.lng, altitude: 2 }, 1000);
+    if (!label) return;
+
+    globeRef.current.controls().autoRotate = false;
+    globeRef.current.pointOfView({ lat: label.lat, lng: label.lng, altitude: 2 }, 700);
     setSelectedCountry(label);
 
-    // Calculate distance from Oslo to selected city
     const distance = haversineDistance(59.9139, 10.7522, label.lat, label.lng);
-
-    // Assume average flight speed of 900 km/h
     const flightTimeEstimate = distance / 900;
-    setFlightTime(flightTimeEstimate.toFixed(2)); // round to 2 decimal places
+    setFlightTime(flightTimeEstimate.toFixed(2));
+  };
+
+  const resetSelection = () => {
+    setSelectedCountry(null);
+    setFlightTime(null);
+    globeRef.current.pointOfView({ lat: 0, lng: 0, altitude: 2 }, 700); // Reset to default view
   };
 
   const arcsData = selectedCountry
@@ -59,58 +48,76 @@ const GlobePage = () => {
           endLat: selectedCountry.lat,
           endLng: selectedCountry.lng,
           color: ['yellow', selectedCountry.color],
+          dashLength: 1,
+          animationSpeed: 0.01,
         },
       ]
     : [];
 
-  const destinationsToShow = showVisited ? visitedDestinations : allDestinations;
-
   return (
-    <div className="relative w-full h-screen">
-      <Globe
-        ref={globeRef}
-        globeImageUrl={'https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg'}
-        labelsData={destinationsToShow}
-        labelText="name"
-        labelSize={(label) => label.size}
-        labelColor={(label) => label.color}
-        labelDotRadius={0.5}
-        onLabelClick={handleLabelClick}
-        arcsData={arcsData}
-        arcColor={(arc) => arc.color}
-        arcStroke={0.7}
-        arcAltitudeAutoScale={0.7}
-        arcDashLength={0.3}
-        arcDashGap={1}
-        arcDashInitialGap={0.3}
-        arcDashAnimateTime={4000}
-        arcAltitude={0.25}
-      />
+    <div className="flex flex-col h-screen w-full overflow-hidden relative">
+      {/* Navbar with higher z-index */}
+      <div className="relative z-50">
+        <Navbar isBlack />
+      </div>
 
-      <div className="absolute top-1/3 left-56 transform -translate-x-1/2 -translate-y-1/2 text-center bg-white p-5 rounded-md border-2 border-white">
-        <h1 className="text-4xl font-bold mb-2">{showVisited ? 'Your destinations' : 'All destinations'}</h1>
-        <button
-          onClick={() => {
-            setShowVisited(!showVisited);
-            setSelectedCountry(null);
-            setFlightTime(null);
+      {/* Globe Container */}
+      <div className="absolute inset-0 z-0">
+        <Globe
+          ref={globeRef}
+          globeImageUrl={'https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg'}
+          labelsData={allDestinations}
+          labelText="name"
+          labelSize={(label) => label.size}
+          labelColor={() => 'yellow'}
+          labelDotRadius={0.5}
+          onLabelClick={handleLabelClick}
+          arcsData={arcsData}
+          arcColor={(arc) => arc.color}
+          arcStroke={0.7}
+          arcAltitudeAutoScale={0.7}
+          arcDashLength={1}
+          arcDashGap={0}
+          arcDashInitialGap={0}
+          arcDashAnimateTime={4000}
+          arcAltitude={0.25}
+        />
+      </div>
+
+      {/* Responsive Info Box for Selected Country */}
+      {selectedCountry && flightTime && (
+        <section className="absolute bottom-4 left-1/2 transform -translate-x-1/2  text-white p-2 rounded-md shadow-md w-11/12 max-w-xs text-sm z-50 md:w-64 md:max-w-sm md:top-40 md:right-10 md:left-auto md:bottom-auto md:text-base">
+          <h2 className="text-lg font-bold mb-1">Oslo to {selectedCountry.name}</h2>
+          <p>Flight time from Oslo: {flightTime} hours</p>
+          <p className="mt-1">Latitude: {selectedCountry.lat}</p>
+          <p>Longitude: {selectedCountry.lng}</p>
+        </section>
+      )}
+
+      {/* Centered Select Dropdown for Visited Destinations */}
+      <div className="fixed top-28 left-1/2 transform -translate-x-1/2 z-50 w-60 md:top-40 md:left-16 md:transform-none">
+        <Select
+          onValueChange={(value) => {
+            if (value === 'reset') {
+              resetSelection();
+            } else {
+              const selectedCity = visitedDestinations.find((city) => city.name === value);
+              handleLabelClick(selectedCity);
+            }
           }}
-          className="mb-4 px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition"
         >
-          {showVisited ? 'Show All Destinations' : 'Show Visited Destinations'}
-        </button>
-        <ul className="list-none text-xl">
-          {destinationsToShow.map((city) => (
-            <li key={city.name} className="cursor-pointer hover:text-red-400" onClick={() => handleLabelClick(city)}>
-              {city.name}
-            </li>
-          ))}
-        </ul>
-        {selectedCountry && flightTime && (
-          <p className="mt-4 text-lg">
-            Estimated flight time to {selectedCountry.name}: {flightTime} hours
-          </p>
-        )}
+          <SelectTrigger className="bg-black text-white px-4 py-2 rounded-md shadow-md w-full">
+            {selectedCountry ? selectedCountry.name : 'Select Destination'}
+          </SelectTrigger>
+          <SelectContent className="bg-black text-white">
+            <SelectItem value="reset">Select Destination</SelectItem>
+            {visitedDestinations.map((city) => (
+              <SelectItem key={city.name} value={city.name}>
+                {city.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
     </div>
   );
