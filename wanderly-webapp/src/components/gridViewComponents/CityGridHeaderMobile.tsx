@@ -5,6 +5,7 @@ import { FaFilter } from 'react-icons/fa6';
 import { Separator } from '@/components/ui/separator';
 import { Label } from '@/components/ui/label';
 import { DualRangeSlider } from '@/components/ui/slider';
+import debounce from 'lodash.debounce';
 import {
   Select,
   SelectContent,
@@ -24,33 +25,41 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/ui/drawer';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 interface CityGridHeaderMobileProps {
-  handleSort: (value: string) => void;
+  setSortOrder: (value: string) => void;
+  sortOrder: string;
   setContinentFilter: (value: string) => void;
   continentFilter: string;
   populationRange: number[];
   setPopulationRange: (value: number[]) => void;
+  setSearchTerm: (value: string) => void;
   applyFilter: () => void;
 }
 
 const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
-  handleSort,
+  setSortOrder,
+  sortOrder,
   setContinentFilter,
   continentFilter,
   populationRange,
   setPopulationRange,
+  setSearchTerm,
   applyFilter,
 }) => {
   // const [openFilters, setOpenFilters] = useState(false);
   const [open, setOpen] = useState(false);
 
+  const debounceSearch = useMemo(() => debounce((value: string) => {
+    setSearchTerm(value);
+  }, 500), [setSearchTerm]);
+
   return (
     <div className={'flex flex-row items-center space-x-2 w-3/4 my-2'}>
       {/* Search */}
       {/*TODO: Search logic*/}
-      <Input type="query" placeholder="Search" className="" />
+      <Input type="query" placeholder="Search" onChange={(e) =>{debounceSearch(e.target.value)}} />
 
       <Drawer open={open} onOpenChange={setOpen}>
         <DrawerTrigger asChild>
@@ -68,16 +77,19 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
           <Separator className="m-1" />
           <div className="py-2">
             {/* Sorting */}
-            {/* TODO: Sorting logic */}
-            <Select onValueChange={handleSort}>
+            <Select onValueChange={setSortOrder}>
               <SelectTrigger className="w-11/12 m-auto">
-                <SelectValue placeholder="Sort By"></SelectValue>
+                <SelectValue placeholder={
+                  sortOrder === "asc" ? "A to Z" 
+                  : sortOrder === "desc" ? "Z to A" 
+                  : "Sort By"}
+                ></SelectValue>
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
                   <SelectLabel> Alphabetic </SelectLabel>
-                  <SelectItem value="asc">Ascending</SelectItem>
-                  <SelectItem value="desc">Descending</SelectItem>
+                  <SelectItem value="asc">A to Z</SelectItem>
+                  <SelectItem value="desc">Z to A</SelectItem>
                 </SelectGroup>
               </SelectContent>
             </Select>
