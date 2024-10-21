@@ -7,9 +7,11 @@ import { City } from '@/types/city';
 
 const CityGrid = () => {
   const [toggleView, setToggleView] = useState(true);
-  const [cities, setCities] = useState<City[]>([]); // Store cities data
-  const [populationRange, setPopulationRange] = useState([0, 50000000]); // Store population range
-  const [continentFilter, setContinentFilter] = useState('none'); // Store continent filter
+  const [cities, setCities] = useState<City[]>([]);
+  const [populationRange, setPopulationRange] = useState([0, 50000000]);
+  const [continentFilter, setContinentFilter] = useState('none');
+  const [sortOrder, setSortOrder] = useState('none');
+  const [searchTerm, setSearchTerm] = useState('');
   const [query, setQuery] = useState(`{
           cities{
             name
@@ -27,20 +29,21 @@ const CityGrid = () => {
     getCities(query).then((fetchedCities) => {
       setCities(fetchedCities); // Set the cities state with the fetched data
     });
-  }, [query]); // Empty dependency array to run only on mount
+  }, [query]);
 
-  const handleSort = (value: string) => {
-    //TODO: Replace with backend API call
-    if (value === 'asc') {
-      // Sort cities alphabetically in ascending order
-    } else if (value === 'desc') {
-      // Sort cities alphabetically in descending order
-    }
-  };
+  useEffect(() => {
+    applyFilter();
+  }, [sortOrder, searchTerm]);
+
 
   const applyFilter = () => {
     if (continentFilter === 'none') {
-      const query = `{cities (minInhabitants: ${populationRange[0]}, maxInhabitants: ${populationRange[1]}){
+      const query = `{cities (
+        minInhabitants: ${populationRange[0]}, 
+        maxInhabitants: ${populationRange[1]}, 
+        orderBy: "${sortOrder || ''}", 
+        searchTerm: "${searchTerm || ''}"
+        ){
             name
             latitude
             longitude
@@ -51,8 +54,15 @@ const CityGrid = () => {
             continent{name}}
         }`;
       setQuery(query);
+      console.log(searchTerm);
     } else {
-      const query = `{cities(continentId: "${continentFilter}", minInhabitants: ${populationRange[0]}, maxInhabitants: ${populationRange[1]}){
+      const query = `{cities(
+        continentId: "${continentFilter}", 
+        minInhabitants: ${populationRange[0]}, 
+        maxInhabitants: ${populationRange[1]}, 
+        orderBy: "${sortOrder}",
+        searchTerm: "${searchTerm}"
+        ){
             name
             latitude
             longitude
@@ -70,13 +80,15 @@ const CityGrid = () => {
     <div className="flex flex-col w-full items-center">
       <div className="flex flex-col my-4 w-full items-center">
         <CityGridHeader
-          handleSort={handleSort}
+          setSortOrder={setSortOrder}
+          sortOrder={sortOrder}
           setContinentFilter={setContinentFilter}
           continentFilter={continentFilter}
           populationRange={populationRange}
           setPopulationRange={setPopulationRange}
           toggleView={toggleView}
           setToggleView={setToggleView}
+          setSearchTerm={setSearchTerm}
           applyFilter={applyFilter}
         />
       </div>
@@ -98,6 +110,9 @@ const CityGrid = () => {
             <CityListItem city={element} key={element.name} />
           ))}
         </div>
+      )}
+      {cities.length === 0 && (
+        <div className="text-2xl mt-8">No cities found for the search "{searchTerm}" </div>
       )}
     </div>
   );

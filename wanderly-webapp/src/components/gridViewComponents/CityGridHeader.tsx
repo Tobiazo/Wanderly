@@ -3,23 +3,27 @@ import { CityGridHeaderMobile } from './CityGridHeaderMobile';
 import windowResizeThreshold from '@/lib/windowResizeThreshold';
 
 interface CityGridHeaderProps {
-  handleSort: (value: string) => void;
+  setSortOrder: (value: string) => void;
+  sortOrder: string;
   setToggleView: (value: boolean) => void;
   setContinentFilter: (value: string) => void;
   continentFilter: string;
   populationRange: number[];
   setPopulationRange: (value: number[]) => void;
   toggleView: boolean;
+  setSearchTerm: (value: string) => void;
   applyFilter: () => void;
 }
 const CityGridHeader: React.FC<CityGridHeaderProps> = ({
-  handleSort,
+  setSortOrder,
+  sortOrder,
   setContinentFilter,
   continentFilter,
   populationRange,
   setPopulationRange,
   setToggleView,
   toggleView,
+  setSearchTerm,
   applyFilter,
 }) => {
   const isMobileSize = windowResizeThreshold(1000);
@@ -28,22 +32,25 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
     <>
       {isMobileSize ? (
         <CityGridHeaderMobile
-          handleSort={handleSort}
+          setSortOrder={setSortOrder}
+          sortOrder={sortOrder}
           setContinentFilter={setContinentFilter}
           continentFilter={continentFilter}
           populationRange={populationRange}
           setPopulationRange={setPopulationRange}
+          setSearchTerm={setSearchTerm}
           applyFilter={applyFilter}
         />
       ) : (
         <CityGridHeaderDesktop
-          handleSort={handleSort}
+          setSortOrder={setSortOrder}
           setContinentFilter={setContinentFilter}
           continentFilter={continentFilter}
           populationRange={populationRange}
           setPopulationRange={setPopulationRange}
           setToggleView={setToggleView}
           toggleView={toggleView}
+          setSearchTerm={setSearchTerm}
           applyFilter={applyFilter}
         />
       )}
