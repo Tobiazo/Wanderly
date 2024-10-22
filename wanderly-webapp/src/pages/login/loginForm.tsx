@@ -30,14 +30,11 @@ export function LoginForm() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     const { data, errors } = await login(values);
-    console.log(errors);
     if (data.login) {
       navigate(pathUrl('/'), { replace: true });
     } else if (errors) {
       form.setError('password', { message: errors[0].message });
       form.setError('username', { message: errors[0].message });
-    } else {
-      console.log('What happend hgere?');
     }
   }
 

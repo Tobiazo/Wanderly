@@ -1,29 +1,60 @@
 import { City } from '@/types/city';
 
-// Async function to fetch cities data
-export async function getCities(query: string): Promise<City[]> {
-  const results = await fetch('http://localhost:4000/graphql', {
+interface GetCitiesResponse {
+  data: {
+    cities: City[] | null;
+  };
+  errors?: {
+    message: string;
+  }[];
+}
+
+interface getCitiesProps {
+  continent: string;
+  minInhabitants: number;
+  maxInhabitants: number;
+  sortOrder: 'asc' | 'desc';
+  searchTerm: string;
+}
+export async function getCities({
+  continent = '',
+  minInhabitants = 0,
+  maxInhabitants = 9999999999,
+  sortOrder = 'asc',
+  searchTerm = '',
+}: getCitiesProps) {
+  const query = `
+    query {
+      cities(
+        continentId: "${continent}", 
+        minInhabitants: ${minInhabitants}, 
+        maxInhabitants: ${maxInhabitants}, 
+        orderBy: "${sortOrder}",
+        searchTerm: "${searchTerm}"
+        ){
+          name
+          latitude
+          longitude
+          inhabitants
+          description
+          image
+          country {
+            name
+            }
+          continent {
+            name
+            }
+          }
+        }
+        `;
+
+  const response = await fetch('http://localhost:4000/graphql', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Access-Control-Allow-Origin': '*',
     },
-    body: JSON.stringify({
-      query: query,
-    }),
+    body: JSON.stringify({ query }),
   });
 
-  const response = await results.json();
-  console.log('Full GraphQL Response:', response);
-
-  if (response.errors) {
-    console.error('GraphQL Error:', response.errors); // Log GraphQL errors
-    throw new Error('GraphQL query failed');
-  }
-
-  if (!response.data || !response.data.cities) {
-    throw new Error('Invalid response format');
-  }
-
-  return response.data.cities;
+  return (await response.json()) as GetCitiesResponse;
 }
