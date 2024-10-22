@@ -16,7 +16,7 @@ const LoginPage = () => {
           <LoginForm />
         </CardContent>
         <CardFooter className="flex justify-end">
-          Dont have an account?{' '}
+          Dont have an account?
           <Button asChild variant="link" className="text-md">
             <Link to={pathUrl('/signup')}>Sign up here</Link>
           </Button>

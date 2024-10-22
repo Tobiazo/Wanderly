@@ -1,7 +1,7 @@
 export const logout = async () => {
   const query = `
     mutation {
-      logout {}
+      logout
     }
   `;
 

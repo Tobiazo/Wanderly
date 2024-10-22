@@ -2,15 +2,15 @@ import { useEffect, useState } from 'react';
 import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
 import { cn, pathUrl } from '@/lib/utils';
-import { useAppSelector } from '@/redux/hooks';
-import { selectUser } from '@/redux/features/user/userSlice';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { selectCurrentUser, userLoggedOut } from '@/redux/features/auth/authSlice';
 import { Avatar, AvatarFallback } from './ui/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from './ui/dropdown-menu';
-import { logout } from '@/dataAccess/logout';
 
 const Navbar = ({ isBlack }: { isBlack?: boolean }) => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const { user } = useAppSelector(selectUser);
+  const dispatch = useAppDispatch();
+  const user = useAppSelector(selectCurrentUser);
 
   const handleScroll = () => {
     const top = window.scrollY || document.documentElement.scrollTop;
@@ -54,8 +54,7 @@ const Navbar = ({ isBlack }: { isBlack?: boolean }) => {
               <DropdownMenuContent>
                 <Button
                   onClick={async () => {
-                    const result = await logout();
-                    console.log(result);
+                    dispatch(userLoggedOut());
                   }}
                 >
                   Log out

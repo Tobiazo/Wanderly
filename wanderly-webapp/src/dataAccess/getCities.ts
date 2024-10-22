@@ -1,7 +1,19 @@
 import { City } from '@/types/city';
 
 // Async function to fetch cities data
-export async function getCities(query: string): Promise<City[]> {
+export async function getCities(
+  query: string = `{
+          cities{
+            name
+            latitude
+            longitude
+            inhabitants
+            description
+            image
+            country{name}
+            continent{name}}
+        }`,
+): Promise<City[]> {
   const results = await fetch('http://localhost:4000/graphql', {
     method: 'POST',
     headers: {

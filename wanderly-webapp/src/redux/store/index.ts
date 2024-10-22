@@ -1,9 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit';
-import userReducer from '@/redux/features/user/userSlice';
+import authReducer from '@/redux/features/auth/authSlice';
+import cityReducer from '@/redux/features/city/citySlice';
 
 export const store = configureStore({
   reducer: {
-    user: userReducer,
+    auth: authReducer,
+    cities: cityReducer,
   },
 });
 
