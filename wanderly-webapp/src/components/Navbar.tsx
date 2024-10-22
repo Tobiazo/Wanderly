@@ -2,9 +2,15 @@ import { useEffect, useState } from 'react';
 import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
 import { cn, pathUrl } from '@/lib/utils';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { selectCurrentUser, userLoggedOut } from '@/redux/features/auth/authSlice';
+import { Avatar, AvatarFallback } from './ui/avatar';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from './ui/dropdown-menu';
 
 const Navbar = ({ isBlack }: { isBlack?: boolean }) => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const dispatch = useAppDispatch();
+  const user = useAppSelector(selectCurrentUser);
 
   const handleScroll = () => {
     const top = window.scrollY || document.documentElement.scrollTop;
@@ -38,9 +44,28 @@ const Navbar = ({ isBlack }: { isBlack?: boolean }) => {
           <Button asChild className="font-outfit text-2xl text-white mr-4 p-4" variant="link">
             <Link to={pathUrl('/globe')}>Globus</Link>
           </Button>
-          <Button asChild className="font-outfit text-2xl text-white p-4" variant="link">
-            <Link to={pathUrl('/login')}>Login</Link>
-          </Button>
+          {user ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger>
+                <Avatar>
+                  <AvatarFallback>{user.username.match(/\b\w/g)?.slice(0, 2)}</AvatarFallback>
+                </Avatar>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <Button
+                  onClick={async () => {
+                    dispatch(userLoggedOut());
+                  }}
+                >
+                  Log out
+                </Button>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <Button asChild className="font-outfit text-2xl text-white p-4" variant="link">
+              <Link to={pathUrl('/login')}>Login</Link>
+            </Button>
+          )}
         </div>
       </div>
     </nav>
