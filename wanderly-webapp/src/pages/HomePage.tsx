@@ -6,10 +6,14 @@ import { FaArrowRight } from 'react-icons/fa6';
 import { Element, Link as ScrollLink } from 'react-scroll';
 function App() {
   return (
-    <div className="flex flex-col min-h-screen">
-      <section className="h-screen flex flex-col items-start justify-end pl-10">
-        <img alt="Iceland" src={icelandImage} className="absolute top-0 left-0 w-screen h-full object-cover" />
-
+    <div className="flex flex-col min-h-screen w-full">
+      <section className="relative h-screen flex flex-col items-start justify-end pl-10 w-full">
+        {/* Ensure the background image is properly styled */}
+        <img
+          alt="Iceland"
+          src={icelandImage}
+          className="absolute top-0 left-0 w-full h-full object-cover z-[-1]" // Fix position and layering
+        />
         <div className="relative bottom-[21rem] text-6xl text-left text-slate-50 ml-28 font-outfit z-10">
           <div className="flex flex-row items-center">
             <p className="mr-2">Discover</p>
@@ -45,7 +49,7 @@ function App() {
         </div>
       </section>
 
-      <section className="flex-grow flex justify-center items-start p-4">
+      <section className="flex-grow flex justify-center items-start p-4 container mx-auto">
         <Element name="city-grid" className="w-full flex flex-grow items-start">
           <CityGrid />
         </Element>
