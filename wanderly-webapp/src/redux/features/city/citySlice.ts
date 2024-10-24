@@ -6,8 +6,14 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 export const fetchCities = createAppAsyncThunk(
   'cities/fetchCities',
-  async () => {
-    return await getCities();
+  async (filters: {
+    continent: string;
+    minInhabitants: number;
+    maxInhabitants: number;
+    sortOrder: 'asc' | 'desc';
+    searchTerm: string;
+  }) => {
+    return await getCities(...filters);
   },
   {
     condition(_, api) {
@@ -53,7 +59,7 @@ const citySlice = createSlice({
       })
       .addCase(fetchCities.fulfilled, (state, action) => {
         state.status = 'success';
-        state.cities.push(...action.payload);
+        state.cities.push(...(<[]>action.payload.data.cities));
       })
       .addCase(fetchCities.rejected, (state, action) => {
         state.status = 'failed';
@@ -66,7 +72,7 @@ export const { cityAdded } = citySlice.actions;
 
 export default citySlice.reducer;
 
-export const selectAllPosts = (state: RootState) => state.cities.cities;
+export const selectAllCities = (state: RootState) => state.cities.cities;
 
 export const selectCityByName = (state: RootState, cityName: string) =>
   state.cities.cities.find((city) => city.name === cityName);

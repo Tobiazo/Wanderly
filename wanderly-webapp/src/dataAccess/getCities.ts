@@ -9,20 +9,13 @@ interface GetCitiesResponse {
   }[];
 }
 
-interface getCitiesProps {
-  continent: string;
-  minInhabitants: number;
-  maxInhabitants: number;
-  sortOrder: 'asc' | 'desc';
-  searchTerm: string;
-}
-export async function getCities({
-  continent = '',
+export async function getCities(
+  continent: string | null = null,
   minInhabitants = 0,
   maxInhabitants = 9999999999,
-  sortOrder = 'asc',
+  sortOrder: 'asc' | 'desc' = 'asc',
   searchTerm = '',
-}: getCitiesProps) {
+) {
   const query = `
     query {
       cities(

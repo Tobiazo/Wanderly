@@ -34,13 +34,20 @@ import {
 } from '@/components/ui/dialog';
 import debounce from 'lodash.debounce';
 import { useMemo, useState } from 'react';
+import { useAppDispatch } from '@/redux/hooks';
+import { fetchCities } from '@/redux/features/city/citySlice';
 
 interface CityGridHeaderProps {
   setToggleView: (value: boolean) => void;
   toggleView: boolean;
 }
 const CityGridHeader: React.FC<CityGridHeaderProps> = ({ setToggleView, toggleView }) => {
+  const dispatch = useAppDispatch();
   const [open, setOpen] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
+  const [continent, setContinent] = useState<string | null>(null);
+  const [populationRange, setPopulationRange] = useState([0, 50000000]);
 
   const debounceSearch = useMemo(
     () =>
@@ -50,6 +57,18 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({ setToggleView, toggleVi
     [setSearchTerm],
   );
 
+  const applyFilter = () => {
+    dispatch(
+      fetchCities({
+        minInhabitants: populationRange[0],
+        maxInhabitants: populationRange[1],
+        sortOrder,
+        continent,
+        searchTerm,
+      }),
+    );
+  };
+
   return (
     <>
       <section className="block md:hidden">
@@ -58,6 +77,7 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({ setToggleView, toggleVi
           <Input
             type="query"
             placeholder="Search"
+            value={searchTerm}
             onChange={(e) => {
               debounceSearch(e.target.value);
             }}
@@ -78,7 +98,14 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({ setToggleView, toggleVi
               <Separator className="m-1" />
               <div className="py-2">
                 {/* Sorting */}
-                <Select onValueChange={setSortOrder}>
+                <Select
+                  onValueChange={() =>
+                    setSortOrder(() => {
+                      if (sortOrder === 'asc') return 'desc';
+                      else return 'asc';
+                    })
+                  }
+                >
                   <SelectTrigger className="w-11/12 m-auto">
                     <SelectValue
                       placeholder={sortOrder === 'asc' ? 'A to Z' : sortOrder === 'desc' ? 'Z to A' : 'Sort By'}
@@ -98,11 +125,9 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({ setToggleView, toggleVi
 
               <div className="py-2">
                 {/* Continent Filter */}
-                <Select onValueChange={setContinentFilter}>
+                <Select onValueChange={setContinent}>
                   <SelectTrigger className="w-11/12 m-auto">
-                    <SelectValue
-                      placeholder={continentFilter && continentFilter !== 'none' ? continentFilter : 'Filter by'}
-                    />
+                    <SelectValue placeholder={continent ? continent : 'Filter by'} />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectGroup>
@@ -173,11 +198,9 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({ setToggleView, toggleVi
               <div className="mt-1 mb-3">
                 {/* Continent Filter */}
                 <Label className="p-1"> Continent </Label>
-                <Select onValueChange={setContinentFilter}>
+                <Select onValueChange={setContinent}>
                   <SelectTrigger className="mb-4 mt-2">
-                    <SelectValue
-                      placeholder={continentFilter && continentFilter !== 'none' ? continentFilter : 'Select Continent'}
-                    />
+                    <SelectValue placeholder={continent ? continent : 'Select Continent'} />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectGroup>
@@ -221,7 +244,14 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({ setToggleView, toggleVi
           </Dialog>
 
           {/* Sorting */}
-          <Select onValueChange={setSortOrder}>
+          <Select
+            onValueChange={() => {
+              setSortOrder(() => {
+                if (sortOrder === 'asc') return 'desc';
+                else return 'asc';
+              });
+            }}
+          >
             <SelectTrigger className="m-2 max-w-24">
               <SelectValue placeholder={'Sort By'}></SelectValue>
             </SelectTrigger>

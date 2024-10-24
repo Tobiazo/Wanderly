@@ -2,18 +2,25 @@ import { CityCard } from './CityCard';
 import { CityListItem } from './CityListItem';
 import { CityGridHeader } from './CityGridHeader';
 import { useState, useEffect } from 'react';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { fetchCities, selectAllCities, selectCityStatus } from '@/redux/features/city/citySlice';
 
 export const CityGrid = () => {
   const [toggleView, setToggleView] = useState(true);
-  const dispatch = 
+  const dispatch = useAppDispatch();
+  const cities = useAppSelector(selectAllCities);
+  const status = useAppSelector(selectCityStatus);
+
+  useEffect(() => {
+    if (status === 'idle') {
+      dispatch(fetchCities);
+    }
+  }, [dispatch, status]);
 
   return (
     <div className="flex flex-col w-full items-center">
       <div className="flex flex-col my-4 w-full items-center">
-        <CityGridHeader
-          toggleView={toggleView}
-          setToggleView={setToggleView}
-        />
+        <CityGridHeader toggleView={toggleView} setToggleView={setToggleView} />
       </div>
 
       {toggleView ? (
@@ -34,7 +41,7 @@ export const CityGrid = () => {
           ))}
         </div>
       )}
-      {cities.length === 0 && <div className="text-2xl mt-8">No cities found for the search "{searchTerm}" </div>}
+      {cities.length === 0 && <div className="text-2xl mt-8">No cities found for the search "searchTerm"</div>}
     </div>
   );
 };
