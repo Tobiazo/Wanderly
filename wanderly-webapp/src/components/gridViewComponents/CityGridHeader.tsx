@@ -1,58 +1,64 @@
-import { useState } from 'react';
 import { useAppDispatch } from '@/redux/hooks';
 import { fetchCities } from '@/redux/features/city/citySlice';
-import { CityGridHeaderDesktop } from './CityGridHeaderDesktop';
-import { CityGridHeaderMobile } from './CityGridHeaderMobile';
+import { MobileGridView } from './temp';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { GridView } from './desktemp';
+import { Button } from '@/components/ui/button';
 
 interface CityGridHeaderProps {
-  setToggleView: (value: boolean) => void;
-  toggleView: boolean;
+  setToggleView: React.Dispatch<React.SetStateAction<boolean>>;
 }
-const CityGridHeader: React.FC<CityGridHeaderProps> = ({ setToggleView, toggleView }) => {
-  const dispatch = useAppDispatch();
-  const [searchTerm, setSearchTerm] = useState('');
-  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
-  const [continent, setContinent] = useState<string | null>(null);
-  const [populationRange, setPopulationRange] = useState([0, 50000000]);
 
-  const applyFilter = () => {
+const FormSchema = z.object({
+  term: z.string(),
+  sortOrder: z.enum(['asc', 'desc']),
+  continent: z.enum(['none', 'Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania']),
+  population: z.number().array().min(0).max(50000000),
+});
+
+const CityGridHeader: React.FC<CityGridHeaderProps> = ({ setToggleView }) => {
+  const dispatch = useAppDispatch();
+
+  const onSubmit = () => {
+    console.log(form.getValues());
+    const { term, population, sortOrder, continent } = form.getValues();
     dispatch(
       fetchCities({
-        minInhabitants: populationRange[0],
-        maxInhabitants: populationRange[1],
+        minInhabitants: population[0],
+        maxInhabitants: population[1],
         sortOrder,
         continent,
-        searchTerm,
+        searchTerm: term,
       }),
     );
   };
 
+  const form = useForm<z.infer<typeof FormSchema>>({
+    resolver: zodResolver(FormSchema),
+    defaultValues: {
+      term: '',
+      sortOrder: 'asc',
+      continent: 'none',
+      population: [0, 50000000],
+    },
+  });
+
   return (
     <>
       <section className="block md:hidden">
-        <CityGridHeaderMobile
-          applyFilter={applyFilter}
-          setContinentFilter={setContinent}
-          continentFilter={continent}
-          setPopulationRange={setPopulationRange}
-          populationRange={populationRange}
-          setSortOrder={setSortOrder}
-          sortOrder={sortOrder}
-          setSearchTerm={setSearchTerm}
-        />
+        <MobileGridView form={form} onSubmit={() => onSubmit()} />
       </section>
-      <section className="hidden md:block">
-        <CityGridHeaderDesktop
-          applyFilter={applyFilter}
-          setSearchTerm={setSearchTerm}
-          setPopulationRange={setPopulationRange}
-          populationRange={populationRange}
-          setSortOrder={setSortOrder}
-          setContinentFilter={setContinent}
-          continentFilter={continent}
-          setToggleView={setToggleView}
-          toggleView={toggleView}
-        />
+      <section className="hidden md:flex gap-4 items-center">
+        <GridView form={form} onSubmit={() => onSubmit()} />
+        <Button
+          onClick={() => {
+            setToggleView((prev) => !prev);
+          }}
+        >
+          Toggle view
+        </Button>
       </section>
     </>
   );

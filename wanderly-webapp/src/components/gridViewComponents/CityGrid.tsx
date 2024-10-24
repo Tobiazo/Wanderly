@@ -13,14 +13,22 @@ export const CityGrid = () => {
 
   useEffect(() => {
     if (status === 'idle') {
-      dispatch(fetchCities);
+      dispatch(
+        fetchCities({
+          continent: '',
+          searchTerm: '',
+          sortOrder: 'asc',
+          minInhabitants: 0,
+          maxInhabitants: 50000000,
+        }),
+      );
     }
   }, [dispatch, status]);
 
   return (
     <div className="flex flex-col w-full items-center">
       <div className="flex flex-col my-4 w-full items-center">
-        <CityGridHeader toggleView={toggleView} setToggleView={setToggleView} />
+        <CityGridHeader setToggleView={setToggleView} />
       </div>
 
       {toggleView ? (
@@ -41,7 +49,7 @@ export const CityGrid = () => {
           ))}
         </div>
       )}
-      {cities.length === 0 && <div className="text-2xl mt-8">No cities found for the search "searchTerm"</div>}
+      {cities.length === 0 && <div className="text-2xl mt-8">No cities found</div>}
     </div>
   );
 };

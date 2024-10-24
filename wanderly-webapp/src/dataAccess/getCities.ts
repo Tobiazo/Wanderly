@@ -10,7 +10,7 @@ interface GetCitiesResponse {
 }
 
 export async function getCities(
-  continent: string | null = null,
+  continent: string | null = '',
   minInhabitants = 0,
   maxInhabitants = 9999999999,
   sortOrder: 'asc' | 'desc' = 'asc',
@@ -18,13 +18,15 @@ export async function getCities(
 ) {
   const query = `
     query {
-      cities(
-        continentId: "${continent}", 
-        minInhabitants: ${minInhabitants}, 
-        maxInhabitants: ${maxInhabitants}, 
+      cities
+      (
+        continentId: "${continent}",
+        minInhabitants: ${minInhabitants},
+        maxInhabitants: ${maxInhabitants},
         orderBy: "${sortOrder}",
-        searchTerm: "${searchTerm}"
-        ){
+        ${searchTerm === '' && `searchTerm: "${searchTerm}"`}
+        )
+        {
           name
           latitude
           longitude
