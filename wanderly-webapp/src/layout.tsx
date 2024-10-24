@@ -7,7 +7,7 @@ const Layout = () => {
       <header className="fixed z-30 w-full">
         <Navbar />
       </header>
-      <main className="container mx-auto">
+      <main>
         <Outlet />
       </main>
       <footer>{/* Footer should be added here */}</footer>
