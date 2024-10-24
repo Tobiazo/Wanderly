@@ -17,16 +17,12 @@ const router = createBrowserRouter([
     children: [
       { path: '*', element: <NoMatch /> },
       { index: true, element: <HomePage /> },
-      { path: 'globe', element: <GlobePage /> },
       { path: 'login', element: <LoginPage /> },
       { path: 'signup', element: <SignupPage /> },
       { path: 'globe', element: <GlobePage /> },
-      //fikse sånn at det kommer opp navnet på destinasjonen og ikke destination
-      {path: ':cityName', element: <DestinationPage/>}
+      { path: ':cityName', element: <DestinationPage /> },
     ],
   },
-  {path: '/project2/:cityName', element: <DestinationPage/>},
-  { path: '/project2/globe', element: <GlobePage /> },
 ]);
 
 createRoot(document.getElementById('root')!).render(
