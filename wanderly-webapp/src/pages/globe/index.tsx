@@ -1,8 +1,8 @@
 import { useRef, useState, useEffect } from 'react';
+import { debounce } from 'lodash';
 import Globe from 'react-globe.gl';
 import { Select, SelectTrigger, SelectContent, SelectItem } from '@/components/ui/select';
 import { allDestinations, haversineDistance, visitedDestinations } from './utils';
-import Navbar from '@/components/Navbar';
 import type { GlobeMethods } from 'react-globe.gl';
 
 type Country = {
@@ -16,18 +16,28 @@ const GlobePage = () => {
   const globeRef = useRef<GlobeMethods | undefined>();
   const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
   const [flightTime, setFlightTime] = useState<string | null>(null);
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+  const [windowSize, setWindowSize] = useState<number>(window.innerWidth);
+
+  const handleResize = debounce(() => {
+    setWindowSize(window.innerWidth);
+    setIsMobile(window.innerWidth < 768);
+  }, 300);
+  useEffect(() => {
+    window.addEventListener('resize', handleResize);
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      handleResize.cancel();
+    };
+  }, [handleResize]);
 
   useEffect(() => {
-    const adjustGlobeView = () => {
-      if (globeRef.current) {
-        const isMobile = window.innerWidth < 768;
-        globeRef.current.pointOfView({ lat: 0, lng: 0, altitude: isMobile ? 3 : 2 }, 0);
-      }
-    };
-    adjustGlobeView();
-    window.addEventListener('resize', adjustGlobeView);
-    return () => window.removeEventListener('resize', adjustGlobeView);
-  }, []);
+    if (globeRef.current) {
+      const altitude = isMobile ? 4 : 2;
+      globeRef.current.pointOfView({ lat: 0, lng: 0, altitude }, 0);
+    }
+  }, [isMobile]);
 
   const handleLabelClick = (label: Country) => {
     if (!label) return;
@@ -68,14 +78,11 @@ const GlobePage = () => {
 
   return (
     <div className="flex flex-col h-screen w-full overflow-hidden relative">
-      <div className="relative z-50">
-        <Navbar isBlack />
-      </div>
-
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 flex justify-center items-center">
         <Globe
+          key={windowSize}
           ref={globeRef}
-          globeImageUrl={'https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg'}
+          globeImageUrl={'/earth-blue-marble.jpg'}
           labelsData={allDestinations}
           labelText="name"
           labelSize={1.5}
