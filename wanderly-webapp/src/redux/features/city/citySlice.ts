@@ -7,13 +7,14 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 export const fetchCities = createAppAsyncThunk(
   'cities/fetchCities',
   async (filters: {
-    continent: string;
+    continent: string | null;
     minInhabitants: number;
     maxInhabitants: number;
     sortOrder: 'asc' | 'desc';
     searchTerm: string;
   }) => {
-    return await getCities(...filters);
+    const { continent, maxInhabitants, minInhabitants, searchTerm, sortOrder } = filters;
+    return await getCities(continent, minInhabitants, maxInhabitants, sortOrder, searchTerm);
   },
   {
     condition(_, api) {

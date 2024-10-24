@@ -26,10 +26,10 @@ import debounce from 'lodash.debounce';
 import { useMemo } from 'react';
 
 interface CityGridHeaderDesktopProps {
-  setSortOrder: (value: string) => void;
+  setSortOrder: (value: 'asc' | 'desc') => void;
   setToggleView: (value: boolean) => void;
-  setContinentFilter: (value: string) => void;
-  continentFilter: string;
+  setContinentFilter: (value: string | null) => void;
+  continentFilter: string | null;
   populationRange: number[];
   setPopulationRange: (value: number[]) => void;
   toggleView: boolean;
