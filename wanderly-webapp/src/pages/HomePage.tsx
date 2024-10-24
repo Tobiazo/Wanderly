@@ -61,7 +61,6 @@ function App() {
             variant="ghost"
             className="bg-white/90  text-3xl px-12 py-8 text-black font-outfit cursor-pointer"
             onClick={() => goto(1)}
-
           >
             <div className="flex items-center space-x-2">
               <span className="font-bold">Explore</span>

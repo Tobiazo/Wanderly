@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
 import { cn, pathUrl } from '@/lib/utils';
+import { Earth } from 'lucide-react';
 
 const Navbar = ({ isBlack }: { isBlack?: boolean }) => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -31,9 +32,12 @@ const Navbar = ({ isBlack }: { isBlack?: boolean }) => {
       )}
     >
       <div className="flex w-full justify-between container mx-auto">
-        <Link to={pathUrl('/')} className="text-white text-3xl font-outfit p-4">
-          Wanderly
-        </Link>
+        <div className="flex flex-row items-center">
+          <Link to={pathUrl('/')} className="flex items-center text-white text-3xl font-outfit p-4">
+            <Earth className="text-white mr-2" />
+            Wanderly
+          </Link>
+        </div>
         <div className="flex items-center">
           <Button asChild className="font-outfit text-2xl text-white mr-4 p-4" variant="link">
             <Link to={pathUrl('/globe')}>Globus</Link>

@@ -19,9 +19,9 @@ const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: 'login', element: <LoginPage /> },
       { path: 'signup', element: <SignupPage /> },
-      { path: 'globe', element: <GlobePage /> },
     ],
   },
+  { path: '/project2/globe', element: <GlobePage /> },
   { path: '/project2/:cityName', element: <DestinationPage /> },
 ]);
 
