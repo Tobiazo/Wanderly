@@ -10,7 +10,7 @@ export default {
         sm: 'calc(var(--radius) - 4px)',
       },
       colors: {
-        accent1: '#004953',
+        accent1: '#6689A1',
         accent2: '#adbec2',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
