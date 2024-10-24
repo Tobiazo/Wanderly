@@ -9,6 +9,16 @@ interface GetCitiesResponse {
   }[];
 }
 
+interface GetCityResponse {
+  data: {
+    city: City | null;
+  };
+  errors?: {
+    message: string;
+  }[];
+}
+
+
 export async function getCities(
   continent: string = '',
   minInhabitants = 0,
@@ -52,4 +62,40 @@ export async function getCities(
   });
 
   return (await response.json()) as GetCitiesResponse;
+}
+
+export async function getCity(name : string) {
+  const query = `
+    query {
+      city
+      (
+        name: "${name}",
+        )
+        {
+          name
+          latitude
+          longitude
+          inhabitants
+          description
+          image
+          country {
+            name
+            }
+          continent {
+            name
+            }
+          }
+        }
+        `;
+
+  const response = await fetch('http://localhost:4000/graphql', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ query }),
+  });
+
+  return (await response.json()) as GetCityResponse;
+
 }

@@ -1,4 +1,4 @@
-import { getCities } from '@/dataAccess/getCities';
+import { getCities, getCity } from '@/dataAccess/getCities';
 import { RootState } from '@/redux/store';
 import { createAppAsyncThunk, ThunkState } from '@/redux/thunk';
 import { City } from '@/types/city';
@@ -10,6 +10,23 @@ export const fetchCities = createAppAsyncThunk(
     const cities = await getCities();
     console.log(cities);
     return cities;
+  },
+  {
+    condition(_, api) {
+      const cityStatus = selectCityStatus(api.getState());
+      if (cityStatus !== 'idle') {
+        return false;
+      }
+    },
+  },
+);
+
+export const fetchCity = createAppAsyncThunk(
+  'cities/fetchCity',
+  async (name: string) => {
+    const city = await getCity(name);
+    console.log(city);
+    return city;
   },
   {
     condition(_, api) {
@@ -88,8 +105,17 @@ const citySlice = createSlice({
       .addCase(filterCities.rejected, (state, action) => {
         state.status = 'failed';
         state.error = action.error.message ?? 'Something went wrong';
-      });
-  },
+      })
+      .addCase(fetchCity.pending, (state) => {
+        state.status = 'pending';
+      })
+      .addCase(fetchCity.fulfilled, (state, action) => {
+        const city = action.payload.data.city;
+        state.status = 'success';
+        if (city) {
+          state.cities = [city];}
+      })
+    }
 });
 
 export const { cityAdded } = citySlice.actions;

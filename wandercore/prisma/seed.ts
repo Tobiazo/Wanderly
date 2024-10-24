@@ -599,6 +599,7 @@ async function main() {
 			update: {},
 			create: {
 				name: countryData.name,
+				isocode: countryData.isocode,
 				continent: {
 					connect: { name: countryData.continentName },
 				},
