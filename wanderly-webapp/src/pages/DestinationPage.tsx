@@ -41,7 +41,7 @@ const DestinationPage = () => {
     <article className=" min-h-screen relative bg-accent1 ">
       <div className=" z-30 relative">
         <Button
-          className="m-5 shadow-md relative z-30 bg-white/100 text-accent1 font-outfit cursor-pointer hover:bg-accent2"
+          className="m-5 shadow-md relative z-30 bg-white/90 font-outfit cursor-pointer hover:bg-accent2"
           variant="ghost"
           onClick={handleButtonClick}
         >
@@ -54,7 +54,7 @@ const DestinationPage = () => {
       <img src={city?.image} alt={cityName} className="absolute top-0 left-0 z-20 w-full h-[300px] object-cover" />
       <div className=" mt-[150px] mx-5 flex flex-row-reverse max-w-screen-md mx-auto ">
         <Button
-          className="m-2 shadow-md relative z-30  bg-white/100 text-accent1 font-outfit cursor-pointer hover:bg-accent2"
+          className="m-2 shadow-md relative z-30  bg-white/80 font-outfit cursor-pointer hover:bg-accent2"
           variant="ghost"
           onClick={handleFavoriteButton}
         >
@@ -62,7 +62,7 @@ const DestinationPage = () => {
           Want to visit
         </Button>
         <Button
-          className="m-2 shadow-md relative z-30 bg-white/100 text-accent1 font-outfit cursor-pointer hover:bg-accent2"
+          className="m-2 shadow-md relative z-30 bg-white/80  font-outfit cursor-pointer hover:bg-accent2"
           variant="ghost"
           onClick={handleVisiedButton}
         >
