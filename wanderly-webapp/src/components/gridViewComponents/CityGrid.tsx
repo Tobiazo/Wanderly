@@ -35,7 +35,6 @@ const CityGrid = () => {
     applyFilter();
   }, [sortOrder, searchTerm]);
 
-
   const applyFilter = () => {
     if (continentFilter === 'none') {
       const query = `{cities (
@@ -111,9 +110,7 @@ const CityGrid = () => {
           ))}
         </div>
       )}
-      {cities.length === 0 && (
-        <div className="text-2xl mt-8">No cities found for the search "{searchTerm}" </div>
-      )}
+      {cities.length === 0 && <div className="text-2xl mt-8">No cities found for the search "{searchTerm}" </div>}
     </div>
   );
 };
