@@ -1,9 +1,9 @@
 import { useNavigate, useParams } from 'react-router-dom';
-import { getCities } from '@/dataAccess/getCities.tsx';
+import { getCities } from '@/dataAccess/getCities.ts';
 import { useState } from 'react';
 import { City } from '@/types/city.ts';
 import { Button } from '@/components/ui/button.tsx';
-import {Heart, ArrowLeft, Pin, Earth, Flag} from "lucide-react"
+import {Heart, ArrowLeft, Pin, Flag} from "lucide-react"
 
 const DestinationPage = () => {
   const { cityName } = useParams();

@@ -6,16 +6,18 @@ import {
   GraphQLInt,
   GraphQLFloat,
   GraphQLNonNull,
+  GraphQLBoolean,
 } from 'graphql';
 import { CityType } from './city';
 import { prisma } from '@/db';
 import { UserType } from './user';
 import { lucia } from '@/auth';
 import { verify, hash } from '@node-rs/argon2';
-import { Response } from 'express';
+import { Request, Response } from 'express';
 import { generateId } from 'lucia';
 import { ContinentType } from './continent';
 import { CountryType } from './country';
+import { Session } from '@prisma/client';
 
 export const RootQuery = new GraphQLObjectType({
   name: 'RootQueryType',
@@ -92,7 +94,7 @@ export const RootQuery = new GraphQLObjectType({
           ...(searchTerm && {
             OR: [
               { name: { contains: searchTerm } },
-              { description: { contains: searchTerm} },
+              { description: { contains: searchTerm } },
             ],
           }),
         };
@@ -102,7 +104,43 @@ export const RootQuery = new GraphQLObjectType({
           include: {
             country: true,
           },
-        });
+        };
+
+        if (orderBy === 'asc' || orderBy === 'desc') {
+          queryOptions.orderBy = {
+            name: orderBy, // Use the provided sortOrder
+          };
+        }
+
+        return await prisma.city.findMany(queryOptions);
+      },
+    },
+    user: {
+      type: UserType,
+      resolve: async (_, __, { res }) => {
+        const response = res as Response;
+        const session = response.locals.session as Session;
+        if (!session) {
+          throw new Error('No session available');
+        }
+        try {
+          const user = await prisma.user.findFirst({
+            where: {
+              sessions: {
+                some: {
+                  id: session.id,
+                },
+              },
+            },
+          });
+          return user;
+        } catch (error) {
+          if (error instanceof Error) {
+            throw new Error(error.message);
+          } else {
+            throw new Error('Something went wrong');
+          }
+        }
       },
     },
   },
@@ -163,7 +201,6 @@ export const Mutation = new GraphQLObjectType({
       },
       resolve: async (_, { username, password }, { res }) => {
         const response = res as Response;
-        console.log(username, password);
         if (!username) {
           throw new Error('Invalid credentials');
         }
@@ -203,9 +240,9 @@ export const Mutation = new GraphQLObjectType({
             sessionCookie.attributes
           );
           return user;
-        } catch (e) {
-          if (e instanceof Error) {
-            throw new Error(e.message);
+        } catch (error) {
+          if (error instanceof Error) {
+            throw new Error(error.message);
           } else {
             throw new Error('Something went wrong');
           }
@@ -213,13 +250,14 @@ export const Mutation = new GraphQLObjectType({
       },
     },
     logout: {
-      type: UserType,
-      resolve: async (_, __, { res }) => {
+      type: GraphQLBoolean,
+      resolve: async (_, __, { req, res }) => {
+        const request = req as Request;
         const response = res as Response;
-        if (!response.locals.session) {
+        if (!request.cookies.auth_session) {
           throw new Error('Not logged in');
         }
-        await lucia.invalidateSession(response.locals.session.id);
+        await lucia.invalidateSession(request.cookies.auth_session);
         const sessionCookie = lucia.createBlankSessionCookie();
         response.cookie(
           sessionCookie.name,
