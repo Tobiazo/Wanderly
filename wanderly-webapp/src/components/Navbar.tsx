@@ -26,7 +26,7 @@ const Navbar = ({ isBlack }: { isBlack?: boolean }) => {
     <nav
       className={cn(
         'py-4 transition-colors duration-200 ease-in-out',
-        isScrolled && 'bg-black/80 dark:bg-white/80',
+        isScrolled && 'bg-black',
         isBlack && 'bg-black dark:bg-white',
       )}
     >

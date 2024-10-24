@@ -6,6 +6,7 @@ import './index.css';
 import Layout from './layout.tsx';
 import GlobePage from './pages/globe/index.tsx';
 import NoMatch from './no-match.tsx';
+import DestinationPage from './pages/DestinationPage.tsx';
 import LoginPage from './pages/login/index.tsx';
 import SignupPage from './pages/signup/index.tsx';
 
@@ -21,6 +22,7 @@ const router = createBrowserRouter([
       { path: 'globe', element: <GlobePage /> },
     ],
   },
+  { path: '/project2/:cityName', element: <DestinationPage /> },
 ]);
 
 createRoot(document.getElementById('root')!).render(

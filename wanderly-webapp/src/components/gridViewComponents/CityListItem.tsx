@@ -1,4 +1,5 @@
 import '../../index.css';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '../ui/button';
 import { City } from '@/types/city';
 
@@ -7,8 +8,9 @@ interface CityListItemProps {
 }
 
 const CityListItem = ({ city }: CityListItemProps) => {
+  const navigate = useNavigate();
   const handleButtonClick = () => {
-    // Insert logic here
+    navigate(`/project2/${city.name}`);
   };
 
   return (

@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import '../../index.css';
 import { Button } from '../ui/button';
 
@@ -8,8 +9,9 @@ interface CityCardProps {
 }
 
 const CityCard = ({ cityName, countryName, cityImage }: CityCardProps) => {
+  const navigate = useNavigate();
   const handleButtonClick = () => {
-    // Insert logic here
+    navigate(`/project2/${cityName}`);
   };
 
   return (
@@ -28,7 +30,7 @@ const CityCard = ({ cityName, countryName, cityImage }: CityCardProps) => {
         <h3 className="text-lg ml-4">{countryName}</h3>
       </div>
 
-      <Button className="relative z-20 bg-white/80 text-black hover:bg-white/100" onClick={handleButtonClick}>
+      <Button className="relative z-20 bg-white/90 text-black hover:bg-white/100" onClick={handleButtonClick}>
         Explore
       </Button>
     </div>
