@@ -92,12 +92,12 @@ const GlobePage = () => {
           arcsData={arcsData}
           arcColor={(arc) => arc.color}
           arcStroke={0.7}
-          arcAltitudeAutoScale={0.7}
+          arcAltitudeAutoScale={0.25}
           arcDashLength={1}
           arcDashGap={0}
           arcDashInitialGap={0}
           arcDashAnimateTime={4000}
-          arcAltitude={0.25}
+          arcAltitude={0.1}
         />
       </div>
 
