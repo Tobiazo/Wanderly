@@ -48,15 +48,25 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
   setSearchTerm,
   applyFilter,
 }) => {
-
-  const debounceSearch = useMemo(() => debounce((value: string) => {
-    setSearchTerm(value);
-  }, 500), [setSearchTerm]);
+  const debounceSearch = useMemo(
+    () =>
+      debounce((value: string) => {
+        setSearchTerm(value);
+      }, 500),
+    [setSearchTerm],
+  );
 
   return (
     <div className={'flex items-center space-x-2 w-3/4'}>
       {/* Search */}
-      <Input type="query" placeholder="Search" className="w-full" onChange={(e) =>{debounceSearch(e.target.value)}} />
+      <Input
+        type="query"
+        placeholder="Search"
+        className="w-full"
+        onChange={(e) => {
+          debounceSearch(e.target.value);
+        }}
+      />
 
       {/* Filters */}
       <Dialog>
@@ -68,7 +78,6 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
             <DialogTitle>Filter Options</DialogTitle>
           </DialogHeader>
           <div className="mt-1 mb-3">
-
             {/* Continent Filter */}
             <Label className="p-1"> Continent </Label>
             <Select onValueChange={setContinentFilter}>
@@ -94,7 +103,6 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
               <Label> Population </Label>
             </div>
             <div className="my-8">
-
               {/* Population Filter */}
               <DualRangeSlider
                 className="w-5/6 m-auto"
@@ -132,7 +140,7 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
           </SelectGroup>
         </SelectContent>
       </Select>
-      
+
       {/* Change of View */}
       <Button className="m-2" onClick={() => setToggleView(!toggleView)}>
         Toggle View

@@ -1,9 +1,8 @@
 import { useRef, useState, useEffect } from 'react';
-import { debounce } from 'lodash'; // Import debounce from lodash
+import { debounce } from 'lodash';
 import Globe from 'react-globe.gl';
 import { Select, SelectTrigger, SelectContent, SelectItem } from '@/components/ui/select';
 import { allDestinations, haversineDistance, visitedDestinations } from './utils';
-import Navbar from '@/components/Navbar';
 import type { GlobeMethods } from 'react-globe.gl';
 
 type Country = {
@@ -79,10 +78,6 @@ const GlobePage = () => {
 
   return (
     <div className="flex flex-col h-screen w-full overflow-hidden relative">
-      <div className="relative z-50">
-        <Navbar isBlack />
-      </div>
-
       <div className="absolute inset-0 z-0 flex justify-center items-center">
         <Globe
           key={windowSize}
