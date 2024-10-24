@@ -1,6 +1,6 @@
 import { useNavigate, useParams } from 'react-router-dom';
 import { getCities } from '@/dataAccess/getCities.ts';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { City } from '@/types/city.ts';
 import { Button } from '@/components/ui/button.tsx';
 import { Heart, ArrowLeft, Pin, Flag } from 'lucide-react';
@@ -18,11 +18,14 @@ const DestinationPage = () => {
     //todo
   };
 
-  const handleVisiedButton = () => {
+  const handleVisitedButton = () => {
     //todo
   };
 
-  getCities(`{
+  useEffect(() => {
+    const fetchCityData = async () => {
+      try {
+        const fetchedCities = await getCities(`{
           cities (name:"${cityName}"){
             name
             latitude
@@ -32,14 +35,22 @@ const DestinationPage = () => {
             image
             country{name}
             continent{name}}
-        }`).then((fetchedcities) => {
-    console.log(fetchedcities);
-    setCity(fetchedcities[0]);
-  });
+        }`);
+        console.log(fetchedCities);
+        setCity(fetchedCities[0]);
+      } catch (error) {
+        console.error('Error fetching city data:', error);
+      }
+    };
+
+    if (cityName) {
+      fetchCityData();
+    }
+  }, [cityName]);
 
   return (
-    <article className=" min-h-screen relative bg-accent1 ">
-      <div className=" z-30 relative">
+    <article className="min-h-screen relative bg-black/85">
+      <div className="z-30 relative">
         <Button
           className="m-5 shadow-md relative z-30 bg-white/90 font-outfit cursor-pointer hover:bg-accent2"
           variant="ghost"
@@ -52,9 +63,9 @@ const DestinationPage = () => {
       </div>
 
       <img src={city?.image} alt={cityName} className="absolute top-0 left-0 z-20 w-full h-[300px] object-cover" />
-      <div className=" mt-[150px] mx-5 flex flex-row-reverse max-w-screen-md mx-auto ">
+      <div className="mt-[150px] mx-5 flex flex-row-reverse max-w-screen-md mx-auto">
         <Button
-          className="m-2 shadow-md relative z-30  bg-white/80 font-outfit cursor-pointer hover:bg-accent2"
+          className="m-2 shadow-md relative z-30 bg-white/80 font-outfit cursor-pointer hover:bg-accent2"
           variant="ghost"
           onClick={handleFavoriteButton}
         >
@@ -62,9 +73,9 @@ const DestinationPage = () => {
           Want to visit
         </Button>
         <Button
-          className="m-2 shadow-md relative z-30 bg-white/80  font-outfit cursor-pointer hover:bg-accent2"
+          className="m-2 shadow-md relative z-30 bg-white/80 font-outfit cursor-pointer hover:bg-accent2"
           variant="ghost"
-          onClick={handleVisiedButton}
+          onClick={handleVisitedButton}
         >
           <Flag className="mr-2" />
           Visited
@@ -77,7 +88,7 @@ const DestinationPage = () => {
           <div className="flex flex-row">
             <Pin className="mr-2 text-white" />
             <p className="text-lg font-outfit text-white">
-              Latitude: {city?.latitude} <br />{' '}
+              Latitude: {city?.latitude} <br />
             </p>
           </div>
           <div className="flex flex-row">
