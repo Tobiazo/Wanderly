@@ -7,19 +7,17 @@ import {
   GraphQLFloat,
   GraphQLNonNull,
   GraphQLBoolean,
-  GraphQLBoolean,
 } from 'graphql';
 import { CityType } from './city';
 import { prisma } from '@/db';
 import { UserType } from './user';
 import { lucia } from '@/auth';
 import { verify, hash } from '@node-rs/argon2';
-import { Request, Request, Response } from 'express';
+import { Request, Response } from 'express';
 import { Session } from '@prisma/client';
 import { generateId } from 'lucia';
 import { ContinentType } from './continent';
 import { CountryType } from './country';
-import { Session } from '@prisma/client';
 
 export const RootQuery = new GraphQLObjectType({
   name: 'RootQueryType',
