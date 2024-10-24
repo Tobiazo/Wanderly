@@ -1,7 +1,13 @@
 export const allDestinations = [
   { name: 'Oslo', lat: 59.9139, lng: 10.7522, size: 1.5, color: 'yellow' },
   { name: 'Tokyo', lat: 35.652832, lng: 139.839478, size: 1.5, color: 'red' },
-  { name: 'New York', lat: 40.712776, lng: -74.005974, size: 1.5, color: 'blue' },
+  {
+    name: 'New York',
+    lat: 40.712776,
+    lng: -74.005974,
+    size: 1.5,
+    color: 'blue',
+  },
   { name: 'Sydney', lat: -33.8688, lng: 151.2093, size: 1.5, color: 'green' },
   { name: 'Paris', lat: 48.8566, lng: 2.3522, size: 1.5, color: 'purple' },
   { name: 'Cairo', lat: 30.0444, lng: 31.2357, size: 1.5, color: 'orange' },
