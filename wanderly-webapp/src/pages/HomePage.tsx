@@ -1,8 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
 import CrossfadeImage from 'react-crossfade-image';
-import icelandImage from '../assets/iceland.jpg';
-import norwayImage from '@/../public/norway.jpg';
-import indiaImage from '@/../public/india.jpg';
 import { Button } from '../components/ui/button';
 import Typewriter from 'typewriter-effect';
 import { CityGrid } from '../components/gridViewComponents/CityGrid';
@@ -13,17 +10,17 @@ function App() {
   const containerRef = useRef(null);
   const { goto } = useScrollSnap({ ref: containerRef, duration: 100 });
 
-  const imageArray = [icelandImage, norwayImage, indiaImage];
+  const imageArray = ['/iceland.jpg', '/norway.jpg', '/india.jpg'];
   const textArray = ['Iceland', 'Norway', 'India'];
 
-  const [bgIndex, setBgIndex] = useState(0); // Track the current image index
+  const [bgIndex, setBgIndex] = useState(0);
 
   useEffect(() => {
     const cycleImages = setInterval(() => {
-      setBgIndex((prevIndex) => (prevIndex + 1) % imageArray.length); // Cycle through images every 5 seconds
-    }, 5200); // 5 seconds display + 200ms transition
+      setBgIndex((prevIndex) => (prevIndex + 1) % imageArray.length);
+    }, 5200);
 
-    return () => clearInterval(cycleImages); // Clear the interval on cleanup
+    return () => clearInterval(cycleImages);
   }, [imageArray.length]);
 
   return (
@@ -32,11 +29,11 @@ function App() {
         {/* Crossfade Image Component with Tailwind applied */}
         <CrossfadeImage
           src={imageArray[bgIndex]}
-          duration={200} // 200ms fade duration
-          timingFunction="ease-in-out" // Smooth crossfade effect
+          duration={200}
+          timingFunction="ease-in-out"
           alt={textArray[bgIndex]}
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }} // Ensure the image fills the screen
-          containerClass="absolute top-0 left-0 w-full h-full z-[-1]" // Use Tailwind classes for positioning
+          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          containerClass="absolute top-0 left-0 w-full h-full z-[-1]"
         />
 
         {/* Positioned text (absolute to avoid shifting content) */}
