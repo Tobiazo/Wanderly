@@ -2,8 +2,17 @@ import { CityCard } from './CityCard';
 import { CityListItem } from './CityListItem';
 import { CityGridHeader } from './CityGridHeader';
 import { getCities } from '../../dataAccess/getCities';
-import { useState, useEffect } from 'react';
+import { useEffect, useState} from 'react';
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination"
 import { City } from '@/types/city';
+
 
 const CityGrid = () => {
   const [toggleView, setToggleView] = useState(true);
@@ -12,68 +21,66 @@ const CityGrid = () => {
   const [continentFilter, setContinentFilter] = useState('none');
   const [sortOrder, setSortOrder] = useState('none');
   const [searchTerm, setSearchTerm] = useState('');
-  const [query, setQuery] = useState(`{
-          cities{
-            name
-            latitude
-            longitude
-            inhabitants
-            description
-            image
-            country{name}
-            continent{name}}
-        }`);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize] = useState(8);
+  const [morePages, setMorePages] = useState(true);
 
-  // Fetch cities on component mount
-  useEffect(() => {
-    getCities(query).then((fetchedCities) => {
-      setCities(fetchedCities); // Set the cities state with the fetched data
-    });
-  }, [query]);
-
-  useEffect(() => {
-    applyFilter();
-  }, [sortOrder, searchTerm]);
+  const fetchCities = async () => {
+    const skip = (currentPage - 1) * pageSize;
+    const query = `{cities(
+      skip: ${skip},
+      take: ${pageSize},
+      minInhabitants: ${populationRange[0]}, 
+      maxInhabitants: ${populationRange[1]}, 
+      orderBy: "${sortOrder || ''}", 
+      searchTerm: "${searchTerm || ''}"
+      ){
+          name
+          latitude
+          longitude
+          inhabitants
+          description
+          image
+          country{name}
+          continent{name}}
+      }`;
+      const fetchedCities = await getCities(query);
+      setMorePages(fetchedCities.length === pageSize);
+      setCities(fetchedCities);
+  }
 
   const applyFilter = () => {
-    if (continentFilter === 'none') {
-      const query = `{cities (
-        minInhabitants: ${populationRange[0]}, 
-        maxInhabitants: ${populationRange[1]}, 
-        orderBy: "${sortOrder || ''}", 
-        searchTerm: "${searchTerm || ''}"
-        ){
-            name
-            latitude
-            longitude
-            inhabitants
-            description
-            image
-            country{name}
-            continent{name}}
-        }`;
-      setQuery(query);
-      console.log(searchTerm);
-    } else {
-      const query = `{cities(
-        continentId: "${continentFilter}", 
-        minInhabitants: ${populationRange[0]}, 
-        maxInhabitants: ${populationRange[1]}, 
-        orderBy: "${sortOrder}",
-        searchTerm: "${searchTerm}"
-        ){
-            name
-            latitude
-            longitude
-            inhabitants
-            description
-            image
-            country{name}
-            continent{name}}
-        }`;
-      setQuery(query);
-    }
-  };
+    setCurrentPage(1);
+    fetchCities();
+  }
+
+  const handleNextPage = () => {
+    setCurrentPage((prev) => prev + 1)}
+    window.scrollTo(0, window.innerHeight);
+  const handlePreviousPage = () => {
+    setCurrentPage((prev) => prev - 1)};
+    window.scrollTo(0, window.innerHeight);
+
+    // Fetch cities on component mount
+    useEffect(() => {
+      fetchCities();
+    }, [currentPage, sortOrder, searchTerm, populationRange, continentFilter]);
+
+    const pagination = (
+        <Pagination className='my-2'>
+          <PaginationContent>
+            <PaginationItem>
+              <PaginationPrevious onClick={handlePreviousPage} className={currentPage <= 1 ? "invisible" : ""}/>
+            </PaginationItem>
+            <PaginationItem>
+              <PaginationLink> {currentPage} </PaginationLink>
+            </PaginationItem>
+            <PaginationItem>
+              <PaginationNext onClick={handleNextPage} className={!morePages ? "invisible" : ""} />
+            </PaginationItem>
+          </PaginationContent>
+        </Pagination>
+    )
 
   return (
     <div className="flex flex-col w-full items-center">
@@ -91,21 +98,26 @@ const CityGrid = () => {
           applyFilter={applyFilter}
         />
       </div>
-
+      
       {toggleView ? (
+      <div className='w-full'> 
+        {pagination}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
           {cities.map((city) => (
             <CityCard city={city} key={city.name} />
           ))}
         </div>
+        </div>
       ) : (
-        <div className="flex flex-col w-3/5">
+        <div className="flex flex-col w-4/5">
           {cities.map((city) => (
             <CityListItem city={city} key={city.name} />
           ))}
+          {pagination}
         </div>
       )}
       {cities.length === 0 && <div className="text-2xl mt-8">No cities found for the search "{searchTerm}" </div>}
+      
     </div>
   );
 };

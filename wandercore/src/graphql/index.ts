@@ -52,6 +52,8 @@ export const RootQuery = new GraphQLObjectType({
         continentId: { type: GraphQLString },
         orderBy: { type: GraphQLString },
         searchTerm: { type: GraphQLString },
+        skip: { type: GraphQLInt },
+        take: { type: GraphQLInt },
       },
       resolve: async (
         _,
@@ -67,6 +69,8 @@ export const RootQuery = new GraphQLObjectType({
           continentId,
           orderBy,
           searchTerm,
+          skip,
+          take,
         }
       ) => {
         const filter = {
@@ -104,11 +108,13 @@ export const RootQuery = new GraphQLObjectType({
           include: {
             country: true,
           },
+          skip: skip || 0,
+          take: take || 12,
         };
 
         if (orderBy === 'asc' || orderBy === 'desc') {
           queryOptions.orderBy = {
-            name: orderBy, // Use the provided sortOrder
+            name: orderBy,
           };
         }
 
