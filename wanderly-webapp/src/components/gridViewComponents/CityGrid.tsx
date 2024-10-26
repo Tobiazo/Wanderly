@@ -94,19 +94,14 @@ const CityGrid = () => {
 
       {toggleView ? (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
-          {cities.map((element) => (
-            <CityCard
-              key={element.name}
-              cityName={element.name}
-              countryName={element.country.name}
-              cityImage={element.image}
-            />
+          {cities.map((city) => (
+            <CityCard city={city} key={city.name} />
           ))}
         </div>
       ) : (
         <div className="flex flex-col w-3/5">
-          {cities.map((element) => (
-            <CityListItem city={element} key={element.name} />
+          {cities.map((city) => (
+            <CityListItem city={city} key={city.name} />
           ))}
         </div>
       )}
