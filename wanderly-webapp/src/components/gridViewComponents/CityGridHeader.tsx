@@ -1,6 +1,9 @@
+import { useEffect, useState } from 'react';
 import { CityGridHeaderDesktop } from './CityGridHeaderDesktop';
 import { CityGridHeaderMobile } from './CityGridHeaderMobile';
 import windowResizeThreshold from '@/lib/windowResizeThreshold';
+import { Continent } from '@/types/continent';
+import { getContinents } from '@/dataAccess/getContinents';
 
 interface CityGridHeaderProps {
   setSortOrder: (value: string) => void;
@@ -27,6 +30,20 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
   applyFilter,
 }) => {
   const isMobileSize = windowResizeThreshold(1000);
+  const [continents, setContinents] = useState<Continent[]>([]);
+
+  useEffect(() => {
+    const query = `{
+      continents {
+        name
+    }
+  }
+  `;
+    getContinents(query).then((fetchedContinents) => {
+      setContinents(fetchedContinents);
+    });
+    console.log('Continents:', continents);
+  }, []);
 
   return (
     <>
@@ -40,6 +57,7 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
           setPopulationRange={setPopulationRange}
           setSearchTerm={setSearchTerm}
           applyFilter={applyFilter}
+          continents={continents}
         />
       ) : (
         <CityGridHeaderDesktop
@@ -52,6 +70,7 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
           toggleView={toggleView}
           setSearchTerm={setSearchTerm}
           applyFilter={applyFilter}
+          continents={continents}
         />
       )}
     </>
