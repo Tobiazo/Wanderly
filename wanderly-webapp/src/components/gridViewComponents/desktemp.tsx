@@ -11,41 +11,47 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { DualRangeSlider } from '@/components/ui/slider';
 import { Separator } from '@/components/ui/separator';
+import { z } from 'zod';
+import { LoginSchema } from './CityGridHeader';
+import { useAppDispatch } from '@/redux/hooks';
+import { fetchCities } from '@/redux/features/city/citySlice';
 
 export const GridView = ({
   form,
-  onSubmit,
 }: {
   form: UseFormReturn<
     {
       continent: 'none' | 'Africa' | 'Asia' | 'Europe' | 'North America' | 'South America' | 'Oceania';
       sortOrder: 'asc' | 'desc';
-      term: string;
+      searchTerm: string;
       population: number[];
     },
     unknown,
     undefined
   >;
-  onSubmit: () => void;
 }) => {
+  const dispatch = useAppDispatch();
+  const onSubmit = ({ population, ...rest }: z.infer<typeof LoginSchema>) => {
+    console.log(rest);
+    dispatch(
+      fetchCities({
+        minInhabitants: population[0],
+        maxInhabitants: population[1],
+        ...rest,
+      }),
+    );
+  };
+
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="flex items-center justify-center gap-2">
         <FormField
           control={form.control}
-          name="term"
+          name="searchTerm"
           render={({ field }) => (
             <FormItem>
               <FormControl>
@@ -145,9 +151,7 @@ export const GridView = ({
             />
             <Separator className="m-1" />
             <DialogFooter className="sm:justify-start">
-              <DialogClose asChild>
-                <Button type="submit">Apply filters</Button>
-              </DialogClose>
+              <Button type="submit">Apply filters</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>

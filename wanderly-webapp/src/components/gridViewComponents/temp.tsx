@@ -26,31 +26,43 @@ import { FaFilter } from 'react-icons/fa6';
 import { Separator } from '@/components/ui/separator';
 import { Input } from '@/components/ui/input';
 import { DualRangeSlider } from '@/components/ui/slider';
+import { useAppDispatch } from '@/redux/hooks';
+import { fetchCities } from '@/redux/features/city/citySlice';
+import { LoginSchema } from './CityGridHeader';
+import { z } from 'zod';
 
 export const MobileGridView = ({
   form,
-  onSubmit,
 }: {
   form: UseFormReturn<
     {
       continent: 'none' | 'Africa' | 'Asia' | 'Europe' | 'North America' | 'South America' | 'Oceania';
       sortOrder: 'asc' | 'desc';
-      term: string;
+      searchTerm: string;
       population: number[];
     },
     unknown,
     undefined
   >;
-  onSubmit: () => void;
 }) => {
   const [open, setOpen] = useState(false);
+  const dispatch = useAppDispatch();
+  const onSubmit = ({ population, ...rest }: z.infer<typeof LoginSchema>) => {
+    dispatch(
+      fetchCities({
+        minInhabitants: population[0],
+        maxInhabitants: population[1],
+        ...rest,
+      }),
+    );
+  };
 
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="flex items-center justify-center gap-2">
         <FormField
           control={form.control}
-          name="term"
+          name="searchTerm"
           render={({ field }) => (
             <FormItem>
               <FormControl>
@@ -153,9 +165,7 @@ export const MobileGridView = ({
 
             <DrawerFooter className="pt-2">
               <DrawerClose asChild>
-                <Button type="submit" onClick={() => onSubmit()}>
-                  Apply filters
-                </Button>
+                <Button type="submit">Apply filters</Button>
               </DrawerClose>
             </DrawerFooter>
           </DrawerContent>

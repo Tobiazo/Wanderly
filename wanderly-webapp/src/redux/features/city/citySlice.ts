@@ -14,12 +14,14 @@ export const fetchCities = createAppAsyncThunk(
     searchTerm: string;
   }) => {
     const { continent, maxInhabitants, minInhabitants, searchTerm, sortOrder } = filters;
+    console.log('redux');
     return await getCities(continent, minInhabitants, maxInhabitants, sortOrder, searchTerm);
   },
   {
     condition(_, api) {
       const cityStatus = selectCityStatus(api.getState());
-      if (cityStatus !== 'idle') {
+      console.log(cityStatus);
+      if (cityStatus === 'failed' || cityStatus === 'pending') {
         return false;
       }
     },

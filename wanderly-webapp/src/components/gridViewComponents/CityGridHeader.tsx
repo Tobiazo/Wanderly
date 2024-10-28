@@ -1,5 +1,3 @@
-import { useAppDispatch } from '@/redux/hooks';
-import { fetchCities } from '@/redux/features/city/citySlice';
 import { MobileGridView } from './temp';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -11,34 +9,18 @@ interface CityGridHeaderProps {
   setToggleView: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-const FormSchema = z.object({
-  term: z.string(),
+export const LoginSchema = z.object({
+  searchTerm: z.string(),
   sortOrder: z.enum(['asc', 'desc']),
   continent: z.enum(['none', 'Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania']),
   population: z.number().array().min(0).max(50000000),
 });
 
 const CityGridHeader: React.FC<CityGridHeaderProps> = ({ setToggleView }) => {
-  const dispatch = useAppDispatch();
-
-  const onSubmit = () => {
-    console.log(form.getValues());
-    const { term, population, sortOrder, continent } = form.getValues();
-    dispatch(
-      fetchCities({
-        minInhabitants: population[0],
-        maxInhabitants: population[1],
-        sortOrder,
-        continent,
-        searchTerm: term,
-      }),
-    );
-  };
-
-  const form = useForm<z.infer<typeof FormSchema>>({
-    resolver: zodResolver(FormSchema),
+  const form = useForm<z.infer<typeof LoginSchema>>({
+    resolver: zodResolver(LoginSchema),
     defaultValues: {
-      term: '',
+      searchTerm: '',
       sortOrder: 'asc',
       continent: 'none',
       population: [0, 50000000],
@@ -48,10 +30,10 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({ setToggleView }) => {
   return (
     <>
       <section className="block md:hidden">
-        <MobileGridView form={form} onSubmit={() => onSubmit()} />
+        <MobileGridView form={form} />
       </section>
       <section className="hidden md:flex gap-4 items-center">
-        <GridView form={form} onSubmit={() => onSubmit()} />
+        <GridView form={form} />
         <Button
           onClick={() => {
             setToggleView((prev) => !prev);
