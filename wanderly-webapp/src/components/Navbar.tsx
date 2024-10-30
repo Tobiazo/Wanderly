@@ -32,14 +32,17 @@ const Navbar = ({ isBlack }: { isBlack?: boolean }) => {
     <nav
       className={cn(
         'py-4 transition-colors duration-200 ease-in-out',
-        isScrolled && 'bg-black/80 dark:bg-white/80',
+        isScrolled && 'bg-black',
         isBlack && 'bg-black dark:bg-white',
       )}
     >
       <div className="flex w-full justify-between container mx-auto">
-        <Link to={pathUrl('/')} className="text-white text-3xl font-outfit p-4">
-          Wanderly
-        </Link>
+        <div className="flex flex-row items-center">
+          <Link to={pathUrl('/')} className="flex items-center text-white text-3xl font-outfit p-4">
+            <Earth className="text-white mr-2" />
+            Wanderly
+          </Link>
+        </div>
         <div className="flex items-center">
           <Button asChild className="font-outfit text-2xl text-white mr-4 p-4" variant="link">
             <Link to={pathUrl('/globe')}>Globus</Link>

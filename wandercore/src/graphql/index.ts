@@ -7,6 +7,7 @@ import {
   GraphQLFloat,
   GraphQLNonNull,
   GraphQLBoolean,
+  GraphQLBoolean,
 } from 'graphql';
 import { CityType } from './city';
 import { prisma } from '@/db';

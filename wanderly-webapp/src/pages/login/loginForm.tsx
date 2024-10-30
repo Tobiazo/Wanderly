@@ -27,7 +27,7 @@ export function LoginForm() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       username: '',
-      password: '',
+      password: '12345678',
     },
   });
 
@@ -62,7 +62,7 @@ export function LoginForm() {
           control={form.control}
           name="password"
           render={({ field }) => (
-            <FormItem>
+            <FormItem className="hidden">
               <FormLabel>Password</FormLabel>
               <FormControl>
                 <Input placeholder="**********" type="password" {...field} />

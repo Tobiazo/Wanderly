@@ -51,21 +51,29 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
   // const [openFilters, setOpenFilters] = useState(false);
   const [open, setOpen] = useState(false);
 
-  const debounceSearch = useMemo(() => debounce((value: string) => {
-    setSearchTerm(value);
-  }, 500), [setSearchTerm]);
+  const debounceSearch = useMemo(
+    () =>
+      debounce((value: string) => {
+        setSearchTerm(value);
+      }, 500),
+    [setSearchTerm],
+  );
 
   return (
     <div className={'flex flex-row items-center space-x-2 w-3/4 my-2'}>
       {/* Search */}
-      {/*TODO: Search logic*/}
-      <Input type="query" placeholder="Search" onChange={(e) =>{debounceSearch(e.target.value)}} />
+      <Input
+        type="query"
+        placeholder="Search"
+        onChange={(e) => {
+          debounceSearch(e.target.value);
+        }}
+      />
 
       <Drawer open={open} onOpenChange={setOpen}>
         <DrawerTrigger asChild>
-          <Button>
-            {' '}
-            <FaFilter />{' '}
+          <Button aria-label="filter">
+            <FaFilter />
           </Button>
         </DrawerTrigger>
         <DrawerContent>
@@ -79,10 +87,8 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
             {/* Sorting */}
             <Select onValueChange={setSortOrder}>
               <SelectTrigger className="w-11/12 m-auto">
-                <SelectValue placeholder={
-                  sortOrder === "asc" ? "A to Z" 
-                  : sortOrder === "desc" ? "Z to A" 
-                  : "Sort By"}
+                <SelectValue
+                  placeholder={sortOrder === 'asc' ? 'A to Z' : sortOrder === 'desc' ? 'Z to A' : 'Sort By'}
                 ></SelectValue>
               </SelectTrigger>
               <SelectContent>

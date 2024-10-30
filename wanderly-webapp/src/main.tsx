@@ -23,6 +23,7 @@ const router = createBrowserRouter([
     ],
   },
   { path: '/project2/globe', element: <GlobePage /> },
+  { path: '/project2/:cityName', element: <DestinationPage /> },
 ]);
 
 createRoot(document.getElementById('root')!).render(

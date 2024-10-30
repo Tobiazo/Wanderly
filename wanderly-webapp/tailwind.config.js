@@ -10,6 +10,7 @@ export default {
         sm: 'calc(var(--radius) - 4px)',
       },
       colors: {
+        accent1: '#5D8AA8',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

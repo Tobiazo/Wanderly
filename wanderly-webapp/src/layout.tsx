@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 
 const Layout = () => {
   return (
@@ -7,10 +8,10 @@ const Layout = () => {
       <header className="fixed z-30 w-full">
         <Navbar />
       </header>
-      <main className="container mx-auto">
+      <main>
         <Outlet />
       </main>
-      <footer>{/* Footer should be added here */}</footer>
+      <Footer />
     </div>
   );
 };
