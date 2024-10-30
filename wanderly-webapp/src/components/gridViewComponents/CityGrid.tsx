@@ -8,7 +8,7 @@ import { fetchCities, filterCities, selectAllCities, selectCityStatus } from '@/
 const CityGrid = () => {
   const [toggleView, setToggleView] = useState(true);
   const [populationRange, setPopulationRange] = useState([0, 50000000]);
-  const [continentFilter, setContinentFilter] = useState('none');
+  const [continentFilter, setContinentFilter] = useState('');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -25,7 +25,7 @@ const CityGrid = () => {
   const applyFilter = () => {
     dispatch(
       filterCities({
-        continent: continentFilter,
+        continent: continentFilter === 'none' ? '' : continentFilter,
         minInhabitants: populationRange[0],
         maxInhabitants: populationRange[1],
         sortOrder,
