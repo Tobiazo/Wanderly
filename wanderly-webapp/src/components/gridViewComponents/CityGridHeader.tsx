@@ -1,12 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { CityGridHeaderDesktop } from './CityGridHeaderDesktop';
 import { CityGridHeaderMobile } from './CityGridHeaderMobile';
-import windowResizeThreshold from '@/lib/windowResizeThreshold';
-import { Continent } from '@/types/continent';
-import { getContinents } from '@/dataAccess/getContinents';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import {
+  fetchContinents,
+  selectAllContinents,
+  selectContinentStatus,
+} from '@/redux/features/continents/continentSlice';
 
 interface CityGridHeaderProps {
-  setSortOrder: (value: string) => void;
+  setSortOrder: (value: 'asc' | 'desc') => void;
   sortOrder: string;
   setToggleView: (value: boolean) => void;
   setContinentFilter: (value: string) => void;
@@ -29,50 +32,42 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
   setSearchTerm,
   applyFilter,
 }) => {
-  const isMobileSize = windowResizeThreshold(1000);
-  const [continents, setContinents] = useState<Continent[]>([]);
+  const dispatch = useAppDispatch();
+  const continentStatus = useAppSelector(selectContinentStatus);
+  const continents = useAppSelector(selectAllContinents);
 
   useEffect(() => {
-    const query = `{
-      continents {
-        name
+    if (continentStatus === 'idle') {
+      dispatch(fetchContinents());
     }
-  }
-  `;
-    getContinents(query).then((fetchedContinents) => {
-      setContinents(fetchedContinents);
-    });
-    console.log('Continents:', continents);
-  }, []);
+  }, [dispatch, continentStatus]);
 
   return (
     <>
-      {isMobileSize ? (
-        <CityGridHeaderMobile
-          setSortOrder={setSortOrder}
-          sortOrder={sortOrder}
-          setContinentFilter={setContinentFilter}
-          continentFilter={continentFilter}
-          populationRange={populationRange}
-          setPopulationRange={setPopulationRange}
-          setSearchTerm={setSearchTerm}
-          applyFilter={applyFilter}
-          continents={continents}
-        />
+      <CityGridHeaderMobile
+        setSortOrder={setSortOrder}
+        sortOrder={sortOrder}
+        setContinentFilter={setContinentFilter}
+        continentFilter={continentFilter}
+        populationRange={populationRange}
+        setPopulationRange={setPopulationRange}
+        setSearchTerm={setSearchTerm}
+        applyFilter={applyFilter}
+        continents={continents}
+      />
       ) : (
-        <CityGridHeaderDesktop
-          setSortOrder={setSortOrder}
-          setContinentFilter={setContinentFilter}
-          continentFilter={continentFilter}
-          populationRange={populationRange}
-          setPopulationRange={setPopulationRange}
-          setToggleView={setToggleView}
-          toggleView={toggleView}
-          setSearchTerm={setSearchTerm}
-          applyFilter={applyFilter}
-          continents={continents}
-        />
-      )}
+      <CityGridHeaderDesktop
+        setSortOrder={setSortOrder}
+        setContinentFilter={setContinentFilter}
+        continentFilter={continentFilter}
+        populationRange={populationRange}
+        setPopulationRange={setPopulationRange}
+        setToggleView={setToggleView}
+        toggleView={toggleView}
+        setSearchTerm={setSearchTerm}
+        applyFilter={applyFilter}
+        continents={continents}
+      />
     </>
   );
 };

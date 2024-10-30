@@ -27,7 +27,7 @@ import { useMemo } from 'react';
 import { Continent } from '@/types/continent';
 
 interface CityGridHeaderDesktopProps {
-  setSortOrder: (value: string) => void;
+  setSortOrder: (value: 'asc' | 'desc') => void;
   setToggleView: (value: boolean) => void;
   setContinentFilter: (value: string) => void;
   continentFilter: string;
@@ -60,7 +60,7 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
   );
 
   return (
-    <div className={'flex items-center space-x-2 w-3/4'}>
+    <div className="md:flex hidden items-center space-x-2 w-3/4">
       {/* Search */}
       <Input
         type="query"
