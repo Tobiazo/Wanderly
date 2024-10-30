@@ -60,7 +60,7 @@ function App() {
             // onClick={() => goto(1)}
           >
             <div className="flex items-center space-x-2">
-              <span className="font-bold">Explore</span>
+              <span>Explore</span>
               <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
             </div>
           </Button>
