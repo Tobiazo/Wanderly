@@ -7,7 +7,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
@@ -16,8 +16,8 @@ model City {
   latitude    Float
   longitude   Float
   inhabitants Int
-  description String
-  image       String?
+  description String  @db.Text
+  image       String? @db.Text
   countryId   String
   country     Country @relation(fields: [countryId], references: [name])
 }
