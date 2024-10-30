@@ -6,6 +6,7 @@ import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { selectCurrentUser, userLoggedOut } from '@/redux/features/auth/authSlice';
 import { Avatar, AvatarFallback } from './ui/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from './ui/dropdown-menu';
+import { Earth } from 'lucide-react';
 
 const Navbar = ({ isBlack }: { isBlack?: boolean }) => {
   const [isScrolled, setIsScrolled] = useState(false);
