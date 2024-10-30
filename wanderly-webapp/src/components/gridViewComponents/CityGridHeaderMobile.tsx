@@ -29,9 +29,9 @@ import { useMemo, useState } from 'react';
 
 interface CityGridHeaderMobileProps {
   setSortOrder: (value: 'asc' | 'desc') => void;
-  sortOrder: 'asc' | 'desc';
-  setContinentFilter: (value: string | null) => void;
-  continentFilter: string | null;
+  sortOrder: string;
+  setContinentFilter: (value: string) => void;
+  continentFilter: string;
   populationRange: number[];
   setPopulationRange: (value: number[]) => void;
   setSearchTerm: (value: string) => void;
@@ -60,9 +60,8 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
   );
 
   return (
-    <div className={'flex flex-row items-center space-x-2 w-3/4 my-2'}>
+    <div className="flex md:hidden flex-row items-center space-x-2 w-3/4 my-2">
       {/* Search */}
-      {/*TODO: Search logic*/}
       <Input
         type="query"
         placeholder="Search"
@@ -73,9 +72,8 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
 
       <Drawer open={open} onOpenChange={setOpen}>
         <DrawerTrigger asChild>
-          <Button>
-            {' '}
-            <FaFilter />{' '}
+          <Button aria-label="filter">
+            <FaFilter />
           </Button>
         </DrawerTrigger>
         <DrawerContent>

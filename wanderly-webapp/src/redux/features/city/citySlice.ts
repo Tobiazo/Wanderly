@@ -6,25 +6,35 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 export const fetchCities = createAppAsyncThunk(
   'cities/fetchCities',
+  async () => {
+    const cities = await getCities();
+    console.log(cities);
+    return cities;
+  },
+  {
+    condition(_, api) {
+      const cityStatus = selectCityStatus(api.getState());
+      if (cityStatus !== 'idle') {
+        return false;
+      }
+    },
+  },
+);
+
+export const filterCities = createAppAsyncThunk(
+  'cities/filterCities',
   async (filters: {
-    continent: string | null;
+    continent: string;
     minInhabitants: number;
     maxInhabitants: number;
     sortOrder: 'asc' | 'desc';
     searchTerm: string;
   }) => {
     const { continent, maxInhabitants, minInhabitants, searchTerm, sortOrder } = filters;
-    console.log('redux');
-    return await getCities(continent, minInhabitants, maxInhabitants, sortOrder, searchTerm);
-  },
-  {
-    condition(_, api) {
-      const cityStatus = selectCityStatus(api.getState());
-      console.log(cityStatus);
-      if (cityStatus === 'failed' || cityStatus === 'pending') {
-        return false;
-      }
-    },
+
+    const cities = await getCities(continent, minInhabitants, maxInhabitants, sortOrder, searchTerm);
+    console.log(cities);
+    return cities;
   },
 );
 
@@ -65,6 +75,17 @@ const citySlice = createSlice({
         state.cities.push(...(<[]>action.payload.data.cities));
       })
       .addCase(fetchCities.rejected, (state, action) => {
+        state.status = 'failed';
+        state.error = action.error.message ?? 'Something went wrong';
+      })
+      .addCase(filterCities.pending, (state) => {
+        state.status = 'pending';
+      })
+      .addCase(filterCities.fulfilled, (state, action) => {
+        state.status = 'success';
+        state.cities = <[]>action.payload.data.cities;
+      })
+      .addCase(filterCities.rejected, (state, action) => {
         state.status = 'failed';
         state.error = action.error.message ?? 'Something went wrong';
       });

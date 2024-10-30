@@ -1,47 +1,53 @@
-import { MobileGridView } from './temp';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import { GridView } from './desktemp';
-import { Button } from '@/components/ui/button';
+import { CityGridHeaderDesktop } from './CityGridHeaderDesktop';
+import { CityGridHeaderMobile } from './CityGridHeaderMobile';
 
 interface CityGridHeaderProps {
-  setToggleView: React.Dispatch<React.SetStateAction<boolean>>;
+  setSortOrder: (value: 'asc' | 'desc') => void;
+  sortOrder: string;
+  setToggleView: (value: boolean) => void;
+  setContinentFilter: (value: string) => void;
+  continentFilter: string;
+  populationRange: number[];
+  setPopulationRange: (value: number[]) => void;
+  toggleView: boolean;
+  setSearchTerm: (value: string) => void;
+  applyFilter: () => void;
 }
-
-export const LoginSchema = z.object({
-  searchTerm: z.string(),
-  sortOrder: z.enum(['asc', 'desc']),
-  continent: z.enum(['none', 'Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania']),
-  population: z.number().array().min(0).max(50000000),
-});
-
-const CityGridHeader: React.FC<CityGridHeaderProps> = ({ setToggleView }) => {
-  const form = useForm<z.infer<typeof LoginSchema>>({
-    resolver: zodResolver(LoginSchema),
-    defaultValues: {
-      searchTerm: '',
-      sortOrder: 'asc',
-      continent: 'none',
-      population: [0, 50000000],
-    },
-  });
-
+const CityGridHeader: React.FC<CityGridHeaderProps> = ({
+  setSortOrder,
+  sortOrder,
+  setContinentFilter,
+  continentFilter,
+  populationRange,
+  setPopulationRange,
+  setToggleView,
+  toggleView,
+  setSearchTerm,
+  applyFilter,
+}) => {
   return (
     <>
-      <section className="block md:hidden">
-        <MobileGridView form={form} />
-      </section>
-      <section className="hidden md:flex gap-4 items-center">
-        <GridView form={form} />
-        <Button
-          onClick={() => {
-            setToggleView((prev) => !prev);
-          }}
-        >
-          Toggle view
-        </Button>
-      </section>
+      <CityGridHeaderMobile
+        setSortOrder={setSortOrder}
+        sortOrder={sortOrder}
+        setContinentFilter={setContinentFilter}
+        continentFilter={continentFilter}
+        populationRange={populationRange}
+        setPopulationRange={setPopulationRange}
+        setSearchTerm={setSearchTerm}
+        applyFilter={applyFilter}
+      />
+      <CityGridHeaderDesktop
+        setSortOrder={setSortOrder}
+        setContinentFilter={setContinentFilter}
+        continentFilter={continentFilter}
+        populationRange={populationRange}
+        setPopulationRange={setPopulationRange}
+        setToggleView={setToggleView}
+        toggleView={toggleView}
+        setSearchTerm={setSearchTerm}
+        applyFilter={applyFilter}
+      />
     </>
   );
 };

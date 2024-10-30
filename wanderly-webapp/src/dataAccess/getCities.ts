@@ -10,9 +10,9 @@ interface GetCitiesResponse {
 }
 
 export async function getCities(
-  continent: string | null = '',
+  continent: string = '',
   minInhabitants = 0,
-  maxInhabitants = 9999999999,
+  maxInhabitants = 50000000,
   sortOrder: 'asc' | 'desc' = 'asc',
   searchTerm = '',
 ) {

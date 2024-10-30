@@ -28,8 +28,8 @@ import { useMemo } from 'react';
 interface CityGridHeaderDesktopProps {
   setSortOrder: (value: 'asc' | 'desc') => void;
   setToggleView: (value: boolean) => void;
-  setContinentFilter: (value: string | null) => void;
-  continentFilter: string | null;
+  setContinentFilter: (value: string) => void;
+  continentFilter: string;
   populationRange: number[];
   setPopulationRange: (value: number[]) => void;
   toggleView: boolean;
@@ -37,7 +37,7 @@ interface CityGridHeaderDesktopProps {
   applyFilter: () => void;
 }
 
-export const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
+const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
   setSortOrder,
   setContinentFilter,
   continentFilter,
@@ -57,7 +57,7 @@ export const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
   );
 
   return (
-    <div className={'flex items-center space-x-2 w-3/4'}>
+    <div className="md:flex hidden items-center space-x-2 w-3/4">
       {/* Search */}
       <Input
         type="query"
@@ -148,3 +148,4 @@ export const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
     </div>
   );
 };
+export { CityGridHeaderDesktop };

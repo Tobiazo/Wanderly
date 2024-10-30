@@ -3,53 +3,69 @@ import { CityListItem } from './CityListItem';
 import { CityGridHeader } from './CityGridHeader';
 import { useState, useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-import { fetchCities, selectAllCities, selectCityStatus } from '@/redux/features/city/citySlice';
+import { fetchCities, filterCities, selectAllCities, selectCityStatus } from '@/redux/features/city/citySlice';
 
-export const CityGrid = () => {
+const CityGrid = () => {
   const [toggleView, setToggleView] = useState(true);
-  const dispatch = useAppDispatch();
+  const [populationRange, setPopulationRange] = useState([0, 50000000]);
+  const [continentFilter, setContinentFilter] = useState('none');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
+  const [searchTerm, setSearchTerm] = useState('');
+
   const cities = useAppSelector(selectAllCities);
-  const status = useAppSelector(selectCityStatus);
+  const cityStatus = useAppSelector(selectCityStatus);
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
-    if (status === 'idle') {
-      dispatch(
-        fetchCities({
-          continent: '',
-          searchTerm: '',
-          sortOrder: 'asc',
-          minInhabitants: 0,
-          maxInhabitants: 50000000,
-        }),
-      );
+    if (cityStatus === 'idle') {
+      dispatch(fetchCities());
     }
-  }, [dispatch, status]);
+  }, [dispatch, cityStatus]);
+
+  const applyFilter = () => {
+    dispatch(
+      filterCities({
+        continent: continentFilter,
+        minInhabitants: populationRange[0],
+        maxInhabitants: populationRange[1],
+        sortOrder,
+        searchTerm,
+      }),
+    );
+  };
 
   return (
     <div className="flex flex-col w-full items-center">
       <div className="flex flex-col my-4 w-full items-center">
-        <CityGridHeader setToggleView={setToggleView} />
+        <CityGridHeader
+          setSortOrder={setSortOrder}
+          sortOrder={sortOrder}
+          setContinentFilter={setContinentFilter}
+          continentFilter={continentFilter}
+          populationRange={populationRange}
+          setPopulationRange={setPopulationRange}
+          toggleView={toggleView}
+          setToggleView={setToggleView}
+          setSearchTerm={setSearchTerm}
+          applyFilter={applyFilter}
+        />
       </div>
 
       {toggleView ? (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
-          {cities.map((element) => (
-            <CityCard
-              key={element.name}
-              cityName={element.name}
-              countryName={element.country.name}
-              cityImage={element.image}
-            />
+          {cities.map((city) => (
+            <CityCard city={city} key={city.name} />
           ))}
         </div>
       ) : (
         <div className="flex flex-col w-3/5">
-          {cities.map((element) => (
-            <CityListItem city={element} key={element.name} />
+          {cities.map((city) => (
+            <CityListItem city={city} key={city.name} />
           ))}
         </div>
       )}
-      {cities.length === 0 && <div className="text-2xl mt-8">No cities found</div>}
     </div>
   );
 };
+
+export { CityGrid };
