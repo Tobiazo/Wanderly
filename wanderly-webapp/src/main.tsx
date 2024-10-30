@@ -1,12 +1,13 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider, createBrowserRouter } from 'react-router-dom';
+import { Provider } from 'react-redux';
 import HomePage from '@/pages/HomePage.tsx';
 import './index.css';
 import Layout from './layout.tsx';
 import GlobePage from './pages/globe/index.tsx';
 import NoMatch from './no-match.tsx';
-import DestinationPage from './pages/DestinationPage.tsx';
+import { store } from './redux/store/index.ts';
 import LoginPage from './pages/login/index.tsx';
 import SignupPage from './pages/signup/index.tsx';
 
@@ -27,6 +28,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <Provider store={store}>
+      <RouterProvider router={router} />
+    </Provider>
   </StrictMode>,
 );
