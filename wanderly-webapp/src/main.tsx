@@ -10,6 +10,7 @@ import NoMatch from './no-match.tsx';
 import { store } from './redux/store/index.ts';
 import LoginPage from './pages/login/index.tsx';
 import SignupPage from './pages/signup/index.tsx';
+import DestinationPage from './pages/DestinationPage.tsx';
 
 const router = createBrowserRouter([
   {
