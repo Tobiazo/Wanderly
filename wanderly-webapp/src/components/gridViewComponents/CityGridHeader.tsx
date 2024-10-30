@@ -55,7 +55,6 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
         applyFilter={applyFilter}
         continents={continents}
       />
-      ) : (
       <CityGridHeaderDesktop
         setSortOrder={setSortOrder}
         setContinentFilter={setContinentFilter}
