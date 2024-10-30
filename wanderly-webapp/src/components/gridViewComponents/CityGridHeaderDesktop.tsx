@@ -24,6 +24,7 @@ import {
 } from '@/components/ui/dialog';
 import debounce from 'lodash.debounce';
 import { useMemo } from 'react';
+import { Continent } from '@/types/continent';
 
 interface CityGridHeaderDesktopProps {
   setSortOrder: (value: 'asc' | 'desc') => void;
@@ -35,6 +36,7 @@ interface CityGridHeaderDesktopProps {
   toggleView: boolean;
   setSearchTerm: (value: string) => void;
   applyFilter: () => void;
+  continents: Continent[];
 }
 
 const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
@@ -47,6 +49,7 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
   toggleView,
   setSearchTerm,
   applyFilter,
+  continents,
 }) => {
   const debounceSearch = useMemo(
     () =>
@@ -89,12 +92,11 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
               <SelectContent>
                 <SelectGroup>
                   <SelectItem value="none">All Continents</SelectItem>
-                  <SelectItem value="Africa">Africa</SelectItem>
-                  <SelectItem value="Asia">Asia</SelectItem>
-                  <SelectItem value="Europe">Europe</SelectItem>
-                  <SelectItem value="North America">North America</SelectItem>
-                  <SelectItem value="South America">South America</SelectItem>
-                  <SelectItem value="Oceania">Oceania</SelectItem>
+                  {continents.map((continent) => (
+                    <SelectItem key={continent.name} value={continent.name}>
+                      {continent.name}
+                    </SelectItem>
+                  ))}
                 </SelectGroup>
               </SelectContent>
             </Select>

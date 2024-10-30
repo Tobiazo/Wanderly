@@ -26,6 +26,7 @@ import {
   DrawerTrigger,
 } from '@/components/ui/drawer';
 import { useMemo, useState } from 'react';
+import { Continent } from '@/types/continent';
 
 interface CityGridHeaderMobileProps {
   setSortOrder: (value: 'asc' | 'desc') => void;
@@ -36,6 +37,7 @@ interface CityGridHeaderMobileProps {
   setPopulationRange: (value: number[]) => void;
   setSearchTerm: (value: string) => void;
   applyFilter: () => void;
+  continents: Continent[];
 }
 
 const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
@@ -47,6 +49,7 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
   setPopulationRange,
   setSearchTerm,
   applyFilter,
+  continents,
 }) => {
   // const [openFilters, setOpenFilters] = useState(false);
   const [open, setOpen] = useState(false);
@@ -114,12 +117,11 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
               <SelectContent>
                 <SelectGroup>
                   <SelectItem value="none">All Continents</SelectItem>
-                  <SelectItem value="Africa">Africa</SelectItem>
-                  <SelectItem value="Asia">Asia</SelectItem>
-                  <SelectItem value="Europe">Europe</SelectItem>
-                  <SelectItem value="North America">North America</SelectItem>
-                  <SelectItem value="South America">South America</SelectItem>
-                  <SelectItem value="Oceania">Oceania</SelectItem>
+                  {continents.map((continent) => (
+                    <SelectItem key={continent.name} value={continent.name}>
+                      {continent.name}
+                    </SelectItem>
+                  ))}
                 </SelectGroup>
               </SelectContent>
             </Select>

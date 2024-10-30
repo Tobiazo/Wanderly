@@ -1,5 +1,12 @@
+import { useEffect } from 'react';
 import { CityGridHeaderDesktop } from './CityGridHeaderDesktop';
 import { CityGridHeaderMobile } from './CityGridHeaderMobile';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import {
+  fetchContinents,
+  selectAllContinents,
+  selectContinentStatus,
+} from '@/redux/features/continents/continentSlice';
 
 interface CityGridHeaderProps {
   setSortOrder: (value: 'asc' | 'desc') => void;
@@ -25,6 +32,16 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
   setSearchTerm,
   applyFilter,
 }) => {
+  const dispatch = useAppDispatch();
+  const continentStatus = useAppSelector(selectContinentStatus);
+  const continents = useAppSelector(selectAllContinents);
+
+  useEffect(() => {
+    if (continentStatus === 'idle') {
+      dispatch(fetchContinents());
+    }
+  }, [dispatch, continentStatus]);
+
   return (
     <>
       <CityGridHeaderMobile
@@ -36,6 +53,7 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
         setPopulationRange={setPopulationRange}
         setSearchTerm={setSearchTerm}
         applyFilter={applyFilter}
+        continents={continents}
       />
       <CityGridHeaderDesktop
         setSortOrder={setSortOrder}
@@ -47,6 +65,7 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
         toggleView={toggleView}
         setSearchTerm={setSearchTerm}
         applyFilter={applyFilter}
+        continents={continents}
       />
     </>
   );
