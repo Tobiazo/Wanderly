@@ -91,7 +91,7 @@ export const RootQuery = new GraphQLObjectType({
           ...(continentId
             ? {
                 country: {
-                  continentId: continentId,
+                  continentId: continentId ?? undefined,
                 },
               }
             : {}),
