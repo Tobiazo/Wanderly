@@ -6,9 +6,8 @@ import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, For
 import { Input } from '@/components/ui/input';
 import { useNavigate } from 'react-router-dom';
 import { pathUrl } from '@/lib/utils';
-import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-import { selectAuthStatus, userLoggedIn } from '@/redux/features/auth/authSlice';
-import { useEffect } from 'react';
+import { useAppDispatch } from '@/redux/hooks';
+import { userLoggedIn } from '@/redux/features/auth/authSlice';
 
 const formSchema = z.object({
   username: z.string().min(2, {
@@ -21,7 +20,6 @@ const formSchema = z.object({
 
 export function LoginForm() {
   const dispatch = useAppDispatch();
-  const status = useAppSelector(selectAuthStatus);
   const navigate = useNavigate();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -33,13 +31,8 @@ export function LoginForm() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     dispatch(userLoggedIn(values));
+    navigate(pathUrl('/'));
   }
-
-  useEffect(() => {
-    if (status === 'success') {
-      navigate(pathUrl('/'));
-    }
-  }, [status, dispatch, navigate]);
 
   return (
     <Form {...form}>

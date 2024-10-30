@@ -1,78 +1,37 @@
 import { CityCard } from './CityCard';
 import { CityListItem } from './CityListItem';
 import { CityGridHeader } from './CityGridHeader';
-import { getCities } from '../../dataAccess/getCities';
 import { useState, useEffect } from 'react';
-import { City } from '@/types/city';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { fetchCities, filterCities, selectAllCities, selectCityStatus } from '@/redux/features/city/citySlice';
 
 const CityGrid = () => {
   const [toggleView, setToggleView] = useState(true);
-  const [cities, setCities] = useState<City[]>([]);
   const [populationRange, setPopulationRange] = useState([0, 50000000]);
-  const [continentFilter, setContinentFilter] = useState('none');
-  const [sortOrder, setSortOrder] = useState('none');
+  const [continentFilter, setContinentFilter] = useState('');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
   const [searchTerm, setSearchTerm] = useState('');
-  const [query, setQuery] = useState(`{
-          cities{
-            name
-            latitude
-            longitude
-            inhabitants
-            description
-            image
-            country{name}
-            continent{name}}
-        }`);
 
-  // Fetch cities on component mount
-  useEffect(() => {
-    getCities(query).then((fetchedCities) => {
-      setCities(fetchedCities); // Set the cities state with the fetched data
-    });
-  }, [query]);
+  const cities = useAppSelector(selectAllCities);
+  const cityStatus = useAppSelector(selectCityStatus);
+  const dispatch = useAppDispatch();
 
   useEffect(() => {
-    applyFilter();
-  }, [sortOrder, searchTerm]);
+    if (cityStatus === 'idle') {
+      dispatch(fetchCities());
+    }
+  }, [dispatch, cityStatus]);
 
   const applyFilter = () => {
-    if (continentFilter === 'none') {
-      const query = `{cities (
-        minInhabitants: ${populationRange[0]}, 
-        maxInhabitants: ${populationRange[1]}, 
-        orderBy: "${sortOrder || ''}", 
-        searchTerm: "${searchTerm || ''}"
-        ){
-            name
-            latitude
-            longitude
-            inhabitants
-            description
-            image
-            country{name}
-            continent{name}}
-        }`;
-      setQuery(query);
-      console.log(searchTerm);
-    } else {
-      const query = `{cities(
-        continentId: "${continentFilter}", 
-        minInhabitants: ${populationRange[0]}, 
-        maxInhabitants: ${populationRange[1]}, 
-        orderBy: "${sortOrder}",
-        searchTerm: "${searchTerm}"
-        ){
-            name
-            latitude
-            longitude
-            inhabitants
-            description
-            image
-            country{name}
-            continent{name}}
-        }`;
-      setQuery(query);
-    }
+    dispatch(
+      filterCities({
+        continent: continentFilter === 'none' ? '' : continentFilter,
+        minInhabitants: populationRange[0],
+        maxInhabitants: populationRange[1],
+        sortOrder,
+        searchTerm,
+      }),
+    );
   };
 
   return (
@@ -105,7 +64,6 @@ const CityGrid = () => {
           ))}
         </div>
       )}
-      {cities.length === 0 && <div className="text-2xl mt-8">No cities found for the search "{searchTerm}" </div>}
     </div>
   );
 };

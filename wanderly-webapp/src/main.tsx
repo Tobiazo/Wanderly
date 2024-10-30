@@ -8,9 +8,9 @@ import Layout from './layout.tsx';
 import GlobePage from './pages/globe/index.tsx';
 import NoMatch from './no-match.tsx';
 import { store } from './redux/store/index.ts';
+import DestinationPage from './pages/DestinationPage.tsx';
 import LoginPage from './pages/login/index.tsx';
 import SignupPage from './pages/signup/index.tsx';
-import DestinationPage from './pages/DestinationPage.tsx';
 
 const router = createBrowserRouter([
   {

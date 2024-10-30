@@ -1,9 +1,8 @@
 import { CityGridHeaderDesktop } from './CityGridHeaderDesktop';
 import { CityGridHeaderMobile } from './CityGridHeaderMobile';
-import windowResizeThreshold from '@/lib/windowResizeThreshold';
 
 interface CityGridHeaderProps {
-  setSortOrder: (value: string) => void;
+  setSortOrder: (value: 'asc' | 'desc') => void;
   sortOrder: string;
   setToggleView: (value: boolean) => void;
   setContinentFilter: (value: string) => void;
@@ -26,34 +25,29 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
   setSearchTerm,
   applyFilter,
 }) => {
-  const isMobileSize = windowResizeThreshold(1000);
-
   return (
     <>
-      {isMobileSize ? (
-        <CityGridHeaderMobile
-          setSortOrder={setSortOrder}
-          sortOrder={sortOrder}
-          setContinentFilter={setContinentFilter}
-          continentFilter={continentFilter}
-          populationRange={populationRange}
-          setPopulationRange={setPopulationRange}
-          setSearchTerm={setSearchTerm}
-          applyFilter={applyFilter}
-        />
-      ) : (
-        <CityGridHeaderDesktop
-          setSortOrder={setSortOrder}
-          setContinentFilter={setContinentFilter}
-          continentFilter={continentFilter}
-          populationRange={populationRange}
-          setPopulationRange={setPopulationRange}
-          setToggleView={setToggleView}
-          toggleView={toggleView}
-          setSearchTerm={setSearchTerm}
-          applyFilter={applyFilter}
-        />
-      )}
+      <CityGridHeaderMobile
+        setSortOrder={setSortOrder}
+        sortOrder={sortOrder}
+        setContinentFilter={setContinentFilter}
+        continentFilter={continentFilter}
+        populationRange={populationRange}
+        setPopulationRange={setPopulationRange}
+        setSearchTerm={setSearchTerm}
+        applyFilter={applyFilter}
+      />
+      <CityGridHeaderDesktop
+        setSortOrder={setSortOrder}
+        setContinentFilter={setContinentFilter}
+        continentFilter={continentFilter}
+        populationRange={populationRange}
+        setPopulationRange={setPopulationRange}
+        setToggleView={setToggleView}
+        toggleView={toggleView}
+        setSearchTerm={setSearchTerm}
+        applyFilter={applyFilter}
+      />
     </>
   );
 };

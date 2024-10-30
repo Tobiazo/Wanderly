@@ -28,7 +28,7 @@ import {
 import { useMemo, useState } from 'react';
 
 interface CityGridHeaderMobileProps {
-  setSortOrder: (value: string) => void;
+  setSortOrder: (value: 'asc' | 'desc') => void;
   sortOrder: string;
   setContinentFilter: (value: string) => void;
   continentFilter: string;
@@ -60,7 +60,7 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
   );
 
   return (
-    <div className={'flex flex-row items-center space-x-2 w-3/4 my-2'}>
+    <div className="flex md:hidden flex-row items-center space-x-2 w-3/4 my-2">
       {/* Search */}
       <Input
         type="query"
