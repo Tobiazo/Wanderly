@@ -1,6 +1,12 @@
 import { Continent } from '@/types/continent';
 
-export async function getContinents(query: string): Promise<Continent[]> {
+export async function getContinents(): Promise<Continent[]> {
+  const query = `{
+      continents {
+        name
+    }
+  }
+  `;
   const results = await fetch('http://localhost:4000/graphql', {
     method: 'POST',
     headers: {
