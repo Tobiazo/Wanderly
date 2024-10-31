@@ -20,6 +20,10 @@ export const updateWantToVisitCity = async (cityName: string) => {
         }
         visitedCity {
           name
+          country{
+          name
+          isocode
+        }
         }
       }
     }

@@ -64,6 +64,12 @@ const Navbar = ({ isBlack }: { isBlack?: boolean }) => {
                   Log out
                 </Button>
               </DropdownMenuContent>
+              <DropdownMenuContent>
+                <Button
+                >
+                  <Link to={pathUrl('/profile')}>profile</Link>
+                </Button>
+              </DropdownMenuContent>
             </DropdownMenu>
           ) : (
             <Button asChild className="font-outfit text-2xl text-white p-4" variant="link">

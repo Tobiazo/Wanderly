@@ -7,6 +7,7 @@ export type City = {
   image: string;
   country: {
     name: string;
+    isocode: string;
   };
   continent: {
     name: string;

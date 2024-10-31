@@ -44,6 +44,7 @@ export async function getCities(
           image
           country {
             name
+            isocode
             }
           continent {
             name
@@ -79,6 +80,7 @@ export async function getCity(name: string) {
           image
           country {
             name
+            isocode
             }
           continent {
             name
