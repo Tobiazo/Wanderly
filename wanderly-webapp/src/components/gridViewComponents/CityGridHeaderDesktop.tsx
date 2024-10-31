@@ -1,4 +1,3 @@
-import '../../index.css';
 import { Input } from '@/components/ui/input';
 import { DualRangeSlider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
@@ -22,9 +21,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import debounce from 'lodash.debounce';
-import { useMemo } from 'react';
 import { Continent } from '@/types/continent';
+import { useDebouncedCallback } from 'use-debounce';
 
 interface CityGridHeaderDesktopProps {
   setSortOrder: (value: 'asc' | 'desc') => void;
@@ -51,23 +49,19 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
   applyFilter,
   continents,
 }) => {
-  const debounceSearch = useMemo(
-    () =>
-      debounce((value: string) => {
-        setSearchTerm(value);
-      }, 500),
-    [setSearchTerm],
-  );
+  const debounce = useDebouncedCallback((value: string) => {
+    setSearchTerm(value);
+    applyFilter();
+  }, 200);
 
   return (
     <div className="md:flex hidden items-center space-x-2 w-3/4">
       {/* Search */}
       <Input
-        type="query"
         placeholder="Search"
         className="w-full"
         onChange={(e) => {
-          debounceSearch(e.target.value);
+          debounce(e.target.value);
         }}
       />
 
@@ -121,7 +115,7 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
           </div>
           <DialogFooter className="sm:justify-start">
             <DialogClose asChild>
-              <Button variant="default" onClick={applyFilter}>
+              <Button variant="default" onClick={() => applyFilter()}>
                 Apply filters
               </Button>
             </DialogClose>

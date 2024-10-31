@@ -40,7 +40,7 @@ export async function getCities(
     continentId: "${continent}",
     minInhabitants: ${minInhabitants},
     maxInhabitants: ${maxInhabitants},
-    orderBy: "${sortOrder || ''}",
+    orderBy: "${sortOrder}",
     searchTerm: "${searchTerm || ''}"
   ){
     name

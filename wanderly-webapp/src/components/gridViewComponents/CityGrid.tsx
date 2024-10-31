@@ -44,13 +44,13 @@ const CityGrid = () => {
           minInhabitants: populationRange[0],
           maxInhabitants: populationRange[1],
           sortOrder,
-          searchTerm,
+          searchTerm: '',
         }),
       );
 
       loadingRef.current = false;
     },
-    [dispatch, continentFilter, populationRange, sortOrder, searchTerm],
+    [dispatch, continentFilter, populationRange, sortOrder],
   );
 
   useEffect(() => {
