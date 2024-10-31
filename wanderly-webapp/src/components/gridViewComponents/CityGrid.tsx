@@ -4,6 +4,7 @@ import { CityGridHeader } from './CityGridHeader';
 import { useState, useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { fetchCities, filterCities, selectAllCities, selectCityStatus } from '@/redux/features/city/citySlice';
+import { City } from '@/types/city';
 
 const CityGrid = () => {
   const [toggleView, setToggleView] = useState(true);
@@ -11,8 +12,7 @@ const CityGrid = () => {
   const [continentFilter, setContinentFilter] = useState('');
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
   const [searchTerm, setSearchTerm] = useState('');
-
-  const cities = useAppSelector(selectAllCities);
+  const cities = useAppSelector(selectAllCities) as City[];
   const cityStatus = useAppSelector(selectCityStatus);
   const dispatch = useAppDispatch();
 

@@ -15,7 +15,7 @@ const CityCard = ({ city }: CityCardProps) => {
 
   return (
     <div
-      className={'relative w-7/8 h-72 p-3 m-1 rounded-xl font-outfit text-white'}
+      className={'relative w-7/8 h-64 p-3 m-1 rounded-xl font-outfit text-white'}
       style={{
         backgroundImage: `url('${city.image ?? '/pexels-pixabay-208745.jpg'}')`,
         backgroundSize: 'cover',
