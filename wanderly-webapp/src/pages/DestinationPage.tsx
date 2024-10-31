@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button.tsx';
-import { ArrowLeft, Pin, Flag, FlagOff,  Heart } from 'lucide-react';
+import { ArrowLeft, Pin, Flag, FlagOff, Heart } from 'lucide-react';
 import Footer from '@/components/Footer';
 import { updateWantToVisitCity } from '@/dataAccess/wantToVisitCities';
 import { updateVisitedCities } from '@/dataAccess/visitedCities';
@@ -38,61 +38,60 @@ const DestinationPage = () => {
       if (cityName) {
         dispatch(fetchCity(cityName));
       }
-      
     }
   }, [dispatch, cityStatus, cityName]);
 
   return (
     <>
-    <article className="min-h-screen relative bg-black/85">
-      <div className="z-30 relative">
-        <Button
-          className="m-5 shadow-md relative z-30 bg-white/90 font-outfit cursor-pointer hover:bg-accent2"
-          variant="ghost"
-          onClick={handleButtonClick}
-        >
-          <ArrowLeft className="mr-2" />
-          Back to homepage
-        </Button>
-      </div>
-      <img src={city?.image} alt={cityName} className="absolute top-0 left-0 z-20 w-full h-[300px] object-cover" />
-      <div className="mt-[250px] flex flex-row items-center max-w-screen-md mx-auto border-b border-white pb-1">
-      <p className="mr-80 font-outfit font-bold text-3xl text-white ">{cityName}</p>
+      <article className="min-h-screen relative bg-black/85">
+        <div className="z-30 relative">
+          <Button
+            className="m-5 shadow-md relative z-30 bg-white/90 font-outfit cursor-pointer hover:bg-accent2"
+            variant="ghost"
+            onClick={handleButtonClick}
+          >
+            <ArrowLeft className="mr-2" />
+            Back to homepage
+          </Button>
+        </div>
+        <img src={city?.image} alt={cityName} className="absolute top-0 left-0 z-20 w-full h-[300px] object-cover" />
+        <div className="mt-[250px] flex flex-row items-center max-w-screen-md mx-auto border-b border-white pb-1">
+          <p className="mr-80 font-outfit font-bold text-3xl text-white ">{cityName}</p>
 
-      <div className=" flex flex-row ">
-        <Button
-          className="m-2 shadow-md relative z-30 bg-white/80 font-outfit cursor-pointer hover:bg-accent2"
-          variant="ghost"
-          onClick={handleVisitedButton}
-        >
-          {visited ? <FlagOff className="mr-2" /> : <Flag className="mr-2" />}
-          Visited
-        </Button>
-        <Button
-          className="m-2 shadow-md relative z-30 bg-white/80 font-outfit cursor-pointer hover:bg-accent2"
-          variant="ghost"
-          onClick={handleWantToVisitButton}
-        >
-        <Heart className={cn("mr-4", wantsToVisit && "fill-black")}/>
-          Want to visit
-        </Button>
-      </div>
-      </div>
-      <div className="mt-5 max-w-screen-md mx-auto">
-        <section className="flex flex-col space-y-5 ">
-          <p className="text-xl font-outfit font-bold text-white border-b border-white pb-1 w-max">Facts:</p>
-          <div className="flex flex-row">
-            <Pin className="mr-2 text-white" />
-            <p className="text-lg font-outfit text-white">
-              Latitude: {city?.latitude} <br />
-            </p>
+          <div className=" flex flex-row ">
+            <Button
+              className="m-2 shadow-md relative z-30 bg-white/80 font-outfit cursor-pointer hover:bg-accent2"
+              variant="ghost"
+              onClick={handleVisitedButton}
+            >
+              {visited ? <FlagOff className="mr-2" /> : <Flag className="mr-2" />}
+              Visited
+            </Button>
+            <Button
+              className="m-2 shadow-md relative z-30 bg-white/80 font-outfit cursor-pointer hover:bg-accent2"
+              variant="ghost"
+              onClick={handleWantToVisitButton}
+            >
+              <Heart className={cn('mr-4', wantsToVisit && 'fill-black')} />
+              Want to visit
+            </Button>
           </div>
-          <div className="flex flex-row">
-            <Pin className="mr-2 text-white" />
-            <p className="text-lg font-outfit text-white">
-              Longitude: {city?.longitude} <br />
-            </p>
-          </div>
+        </div>
+        <div className="mt-5 max-w-screen-md mx-auto">
+          <section className="flex flex-col space-y-5 ">
+            <p className="text-xl font-outfit font-bold text-white border-b border-white pb-1 w-max">Facts:</p>
+            <div className="flex flex-row">
+              <Pin className="mr-2 text-white" />
+              <p className="text-lg font-outfit text-white">
+                Latitude: {city?.latitude} <br />
+              </p>
+            </div>
+            <div className="flex flex-row">
+              <Pin className="mr-2 text-white" />
+              <p className="text-lg font-outfit text-white">
+                Longitude: {city?.longitude} <br />
+              </p>
+            </div>
 
             <p className="text-xl font-outfit font-bold ">About {cityName}:</p>
             <p className="text-lg font-outfit ">{city?.description}</p>

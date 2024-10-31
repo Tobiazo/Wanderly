@@ -1,6 +1,8 @@
+import { User } from '@/types/user';
+
 interface UpdateResponse {
   data: {
-    updateSuccess: boolean;
+    user: User;
   };
   errors?: {
     message: string;
@@ -10,7 +12,16 @@ interface UpdateResponse {
 export const updateVisitedCities = async (cityName: string) => {
   const query = `
     mutation {
-      updateVisitedCity(visitedCityName: "${cityName}")
+      user: updateVisitedCity(visitedCityName: "${cityName}") {
+        id
+        username
+        wantToVisitCity {
+          name
+        }
+        visitedCity {
+          name
+        }
+      }
     }
   `;
 

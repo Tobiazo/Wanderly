@@ -1,6 +1,8 @@
+import { User } from '@/types/user';
+
 interface UpdateResponse {
   data: {
-    updateSuccess: boolean;
+    user: User;
   };
   errors?: {
     message: string;
@@ -9,10 +11,19 @@ interface UpdateResponse {
 
 export const updateWantToVisitCity = async (cityName: string) => {
   const query = `
-        mutation {
-        updateWantToVisitCity(wantToVisitCityName: "${cityName}")
+    mutation {
+      user: updateWantToVisitCity(wantToVisitCityName: "${cityName}") {
+        id
+        username
+        wantToVisitCity {
+          name
         }
-    `;
+        visitedCity {
+          name
+        }
+      }
+    }
+  `;
 
   const response = await fetch('http://localhost:4000/graphql', {
     method: 'POST',

@@ -35,7 +35,11 @@ const mockCities = [
 describe('CityGrid', () => {
   it('renders the grid layout and city cards', async () => {
     (getCities as Mock).mockResolvedValue(mockCities);
-    render(<BrowserRouter><CityGrid /></BrowserRouter>);
+    render(
+      <BrowserRouter>
+        <CityGrid />
+      </BrowserRouter>,
+    );
     await waitFor(() => {
       mockCities.forEach((city) => {
         expect(screen.getByText(new RegExp(city.name, 'i'))).toBeInTheDocument();
@@ -46,7 +50,11 @@ describe('CityGrid', () => {
 
   it('renders the city list components when toggleView is false', async () => {
     (getCities as Mock).mockResolvedValue(mockCities);
-    render(<BrowserRouter><CityGrid /></BrowserRouter>);
+    render(
+      <BrowserRouter>
+        <CityGrid />
+      </BrowserRouter>,
+    );
     await waitFor(() => {
       expect(screen.getByText(/oslo/i)).toBeInTheDocument();
     });
