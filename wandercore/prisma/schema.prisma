@@ -20,10 +20,14 @@ model City {
   image       String? @db.Text
   countryId   String
   country     Country @relation(fields: [countryId], references: [name])
+
+  usersVisitedCity User[] @relation("visitedCity")
+  usersWantToVisit User[] @relation("wantToVisitCity")
 }
 
 model Country {
   name        String    @id @unique
+  isocode     String
   cities      City[]
   continentId String
   continent   Continent @relation(fields: [continentId], references: [name])
@@ -39,6 +43,8 @@ model User {
   username      String    @unique
   password_hash String
   sessions      Session[]
+  visitedCity   City[]  @relation("visitedCity")
+  wantToVisitCity City[]  @relation("wantToVisitCity")
 }
 
 model Session {
