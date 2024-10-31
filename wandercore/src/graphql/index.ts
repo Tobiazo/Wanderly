@@ -115,6 +115,26 @@ export const RootQuery = new GraphQLObjectType({
         return await prisma.city.findMany(queryOptions);
       },
     },
+    city: {
+      type: CityType,
+      args: {
+        name: { type: new GraphQLNonNull(GraphQLString) },
+      },
+      resolve: async (_, { name }) => {
+        const city = await prisma.city.findUnique({
+          where: { name },
+          include: {
+            country: true,
+          },
+        });
+
+        if (!city) {
+          throw new Error("City not found");
+        }
+
+        return city;
+      },
+    },
     user: {
       type: UserType,
       resolve: async (_, __, context) => {
