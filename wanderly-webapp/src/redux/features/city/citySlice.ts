@@ -2,13 +2,37 @@ import { getCities, getCity } from '@/dataAccess/getCities';
 import { RootState } from '@/redux/store';
 import { createAppAsyncThunk, ThunkState } from '@/redux/thunk';
 import { City } from '@/types/city';
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
+
+function timeout(delay: number) {
+  return new Promise((res) => setTimeout(res, delay));
+}
 
 export const fetchCities = createAppAsyncThunk(
   'cities/fetchCities',
-  async () => {
-    const cities = await getCities();
-    return cities;
+  async (filters: {
+    currentPage: number;
+    pageSize: number;
+    continent: string;
+    minInhabitants: number;
+    maxInhabitants: number;
+    sortOrder: 'asc' | 'desc';
+    searchTerm: string;
+  }) => {
+    const { currentPage, pageSize, continent, maxInhabitants, minInhabitants, searchTerm, sortOrder } = filters;
+
+    const cities = await getCities(
+      currentPage,
+      pageSize,
+      continent,
+      minInhabitants,
+      maxInhabitants,
+      sortOrder,
+      searchTerm,
+    );
+    await timeout(1000);
+    console.log(cities);
+    return { cities, morePages: cities.data.cities?.length === pageSize };
   },
   {
     condition(_, api) {
@@ -39,25 +63,38 @@ export const fetchCity = createAppAsyncThunk(
 export const filterCities = createAppAsyncThunk(
   'cities/filterCities',
   async (filters: {
+    currentPage: number;
+    pageSize: number;
     continent: string;
     minInhabitants: number;
     maxInhabitants: number;
     sortOrder: 'asc' | 'desc';
     searchTerm: string;
   }) => {
-    const { continent, maxInhabitants, minInhabitants, searchTerm, sortOrder } = filters;
+    const { currentPage, pageSize, continent, maxInhabitants, minInhabitants, searchTerm, sortOrder } = filters;
 
-    const cities = await getCities(continent, minInhabitants, maxInhabitants, sortOrder, searchTerm);
-    return cities;
+    const cities = await getCities(
+      currentPage,
+      pageSize,
+      continent,
+      minInhabitants,
+      maxInhabitants,
+      sortOrder,
+      searchTerm,
+    );
+    console.log(cities);
+    return { cities, morePages: cities.data.cities?.length === pageSize };
   },
 );
 
 interface CityState extends ThunkState {
   cities: City[];
+  morePages: boolean;
 }
 
 const initialState: CityState = {
   cities: [],
+  morePages: true,
   status: 'idle',
   error: null,
 };
@@ -65,28 +102,16 @@ const initialState: CityState = {
 const citySlice = createSlice({
   name: 'cities',
   initialState,
-  reducers: {
-    cityAdded: {
-      reducer(state, action: PayloadAction<City>) {
-        state.cities.push(action.payload);
-      },
-      prepare(city: City) {
-        return {
-          payload: {
-            ...city,
-          },
-        };
-      },
-    },
-  },
+  reducers: {},
   extraReducers: (builder) => {
     builder
       .addCase(fetchCities.pending, (state) => {
         state.status = 'pending';
       })
       .addCase(fetchCities.fulfilled, (state, action) => {
-        state.status = 'success';
-        state.cities.push(...(<[]>action.payload.data.cities));
+        state.status = 'idle';
+        state.morePages = action.payload.morePages;
+        state.cities.push(...(<[]>action.payload.cities.data.cities));
       })
       .addCase(fetchCities.rejected, (state, action) => {
         state.status = 'failed';
@@ -96,8 +121,9 @@ const citySlice = createSlice({
         state.status = 'pending';
       })
       .addCase(filterCities.fulfilled, (state, action) => {
-        state.status = 'success';
-        state.cities = <[]>action.payload.data.cities;
+        state.status = 'idle';
+        state.morePages = action.payload.morePages;
+        state.cities = <[]>action.payload.cities.data.cities;
       })
       .addCase(filterCities.rejected, (state, action) => {
         state.status = 'failed';
@@ -116,8 +142,6 @@ const citySlice = createSlice({
   },
 });
 
-export const { cityAdded } = citySlice.actions;
-
 export default citySlice.reducer;
 
 export const selectAllCities = (state: RootState) => state.cities.cities;
@@ -127,3 +151,4 @@ export const selectCityByName = (state: RootState, cityName: string) =>
 
 export const selectCityStatus = (state: RootState) => state.cities.status;
 export const selectCityError = (state: RootState) => state.cities.error;
+export const selectMoreCityPages = (state: RootState) => state.cities.morePages;
