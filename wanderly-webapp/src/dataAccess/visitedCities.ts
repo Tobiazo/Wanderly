@@ -9,7 +9,7 @@ interface UpdateResponse {
   }[];
 }
 
-export const updateVisitedCities = async (cityName: string) => {
+export const updateVisitedCity = async (cityName: string) => {
   const query = `
     mutation {
       user: updateVisitedCity(visitedCityName: "${cityName}") {
