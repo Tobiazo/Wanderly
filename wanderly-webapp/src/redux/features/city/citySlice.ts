@@ -113,9 +113,10 @@ const citySlice = createSlice({
         const city = action.payload.data.city;
         state.status = 'success';
         if (city) {
-          state.cities = [city];}
-      })
-    }
+          state.cities = [city];
+        }
+      });
+  },
 });
 
 export const { cityAdded } = citySlice.actions;

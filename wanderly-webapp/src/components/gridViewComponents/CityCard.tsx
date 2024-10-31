@@ -29,7 +29,11 @@ const CityCard = ({ city }: CityCardProps) => {
         <h3 className="text-lg ml-4">{city.country.name}</h3>
       </div>
 
-      <Button className="relative z-20 bg-white/90 text-black hover:bg-white/100" onClick={handleButtonClick} data-cy={city.name}>
+      <Button
+        className="relative z-20 bg-white/90 text-black hover:bg-white/100"
+        onClick={handleButtonClick}
+        data-cy={city.name}
+      >
         Explore
       </Button>
     </div>

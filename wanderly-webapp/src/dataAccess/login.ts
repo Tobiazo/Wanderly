@@ -15,6 +15,12 @@ export const login = async ({ username, password }: { username: string; password
       login(username: "${username}", password: "${password}") {
         id
         username
+        wantToVisitCity {
+        name
+        }
+        visitedCity{
+        name
+        }
       }
     }
   `;

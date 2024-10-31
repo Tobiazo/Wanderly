@@ -18,7 +18,6 @@ interface GetCityResponse {
   }[];
 }
 
-
 export async function getCities(
   continent: string = '',
   minInhabitants = 0,
@@ -64,7 +63,7 @@ export async function getCities(
   return (await response.json()) as GetCitiesResponse;
 }
 
-export async function getCity(name : string) {
+export async function getCity(name: string) {
   const query = `
     query {
       city
@@ -97,5 +96,4 @@ export async function getCity(name : string) {
   });
 
   return (await response.json()) as GetCityResponse;
-
 }
