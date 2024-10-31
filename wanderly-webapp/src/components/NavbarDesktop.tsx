@@ -2,10 +2,9 @@ import { useEffect, useState } from 'react';
 import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
 import { cn, pathUrl } from '@/lib/utils';
-import { useAppDispatch } from '@/redux/hooks';
-import { userLoggedOut } from '@/redux/features/auth/authSlice';
-import { Avatar, AvatarFallback } from './ui/avatar';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from './ui/dropdown-menu';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { selectCurrentUser, userLoggedOut } from '@/redux/features/auth/authSlice';
+
 import { Earth } from 'lucide-react';
 import { useSession } from '@/lib/hooks/useSession';
 
@@ -49,23 +48,16 @@ export default function NavbarDesktop({ isBlack }: { isBlack?: boolean }) {
           <Button asChild className="font-outfit text-2xl text-white mr-4 p-4" variant="link">
             <Link to={pathUrl('/globe')}>Globus</Link>
           </Button>
-          {user ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger>
-                <Avatar>
-                  <AvatarFallback>{user.username.match(/\b\w/g)?.slice(0, 2)}</AvatarFallback>
-                </Avatar>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <Button
-                  onClick={async () => {
-                    dispatch(userLoggedOut());
-                  }}
-                >
-                  Log out
-                </Button>
-              </DropdownMenuContent>
-            </DropdownMenu>
+          {user ? (<div>
+            <Button asChild className="font-outfit text-2xl text-white p-4" variant="link">
+              <Link to={pathUrl('/profile')}>Profile</Link>
+            </Button>
+
+            <Button asChild className="font-outfit text-2xl text-white p-4" variant="link"
+            onClick={async () => {dispatch(userLoggedOut());}}>
+              <Link to={pathUrl('/')}>Logout</Link>
+            </Button>
+          </div> 
           ) : (
             <Button asChild className="font-outfit text-2xl text-white p-4" variant="link">
               <Link to={pathUrl('/login')}>Login</Link>
@@ -76,3 +68,6 @@ export default function NavbarDesktop({ isBlack }: { isBlack?: boolean }) {
     </nav>
   );
 }
+
+// <Button asChild className="font-outfit text-2xl text-white p-4" variant="link" onClick={async () => {
+//   dispatch(userLoggedOut());)}>

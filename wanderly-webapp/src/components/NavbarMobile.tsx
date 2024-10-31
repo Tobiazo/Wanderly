@@ -2,12 +2,11 @@ import { useEffect, useState } from 'react';
 import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
 import { cn, pathUrl } from '@/lib/utils';
-import { useAppDispatch } from '@/redux/hooks';
-import { userLoggedOut } from '@/redux/features/auth/authSlice';
-import { Earth } from 'lucide-react';
-import { Menu } from 'lucide-react';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { useSession } from '@/lib/hooks/useSession';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { selectCurrentUser, userLoggedOut } from '@/redux/features/auth/authSlice';
+import { Earth, Menu } from 'lucide-react';
+
+import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 
 export default function NavbarMobile({ isBlack }: { isBlack?: boolean }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -60,7 +59,7 @@ export default function NavbarMobile({ isBlack }: { isBlack?: boolean }) {
             <SheetHeader>
               <SheetTitle className="text-2xl"> Navigate To </SheetTitle>
             </SheetHeader>
-
+            <SheetClose className="w-full">
             <ul className="mt-8">
               {links
                 .filter((link) => {
@@ -68,7 +67,7 @@ export default function NavbarMobile({ isBlack }: { isBlack?: boolean }) {
                   return link.name !== 'Profile' && link.name !== 'Logout';
                 })
                 .map((link) => (
-                  <li key={link.url} className="h-[60px] p-2 border-b first:border-t flex items-center text-xl">
+                  <li key={link.url} className="h-[60px] p-2 border-b first:border-t flex items-center text-xl text-left">
                     <Link to={pathUrl(link.url)} className="w-full">
                       {link.name}
                     </Link>
@@ -86,6 +85,7 @@ export default function NavbarMobile({ isBlack }: { isBlack?: boolean }) {
                 </Button>
               ) : null}
             </ul>
+            </SheetClose>
           </SheetContent>
         </Sheet>
       </div>
