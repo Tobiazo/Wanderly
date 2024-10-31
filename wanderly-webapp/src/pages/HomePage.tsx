@@ -8,7 +8,7 @@ import useScrollSnap from 'react-use-scroll-snap';
 
 function App() {
   const containerRef = useRef(null);
-  const { goto } = useScrollSnap({ ref: containerRef, duration: 100 });
+  // const { goto } = useScrollSnap({ ref: containerRef, duration: 100 });
 
   const imageArray = ['/iceland.jpg', '/norway.jpg', '/india.jpg'];
   const textArray = ['Iceland', 'Norway', 'India'];
@@ -57,7 +57,7 @@ function App() {
             asChild
             variant="ghost"
             className="bg-white/90  text-3xl px-12 py-8 text-black font-outfit cursor-pointer"
-            onClick={() => goto(1)}
+            // onClick={() => goto(1)}
           >
             <div className="flex items-center space-x-2">
               <span>Explore</span>

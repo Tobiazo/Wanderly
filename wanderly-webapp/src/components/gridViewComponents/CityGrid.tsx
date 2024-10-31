@@ -1,97 +1,82 @@
 import { CityCard } from './CityCard';
 import { CityListItem } from './CityListItem';
 import { CityGridHeader } from './CityGridHeader';
-import { getCities } from '../../dataAccess/getCities';
-import { useEffect, useState } from 'react';
-import { City } from '@/types/city';
-import BeatLoader from "react-spinners/BeatLoader";
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import {
+  fetchCities,
+  filterCities,
+  selectAllCities,
+  selectCityStatus,
+  selectMoreCityPages,
+} from '@/redux/features/city/citySlice';
+import BeatLoader from 'react-spinners/BeatLoader';
+
+const PAGE_SIZE = 8;
 
 const CityGrid = () => {
-  const [cities, setCities] = useState<City[]>([]);
   const [populationRange, setPopulationRange] = useState([0, 50000000]);
   const [continentFilter, setContinentFilter] = useState('');
-  const [sortOrder, setSortOrder] = useState('none');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
   const [searchTerm, setSearchTerm] = useState('');
-  const [currentPage, setCurrentPage] = useState(1);
-  const [pageSize] = useState(8);
-  const [morePages, setMorePages] = useState(true);
-  const [loading, setLoading] = useState(false);
+  const [, setCurrentPage] = useState(0);
   const [toggleView, setToggleView] = useState(true);
 
-  function timeout(delay : number) {
-    return new Promise((res) => setTimeout(res, delay));
-  }
+  const morePages = useAppSelector(selectMoreCityPages);
+  const cities = useAppSelector(selectAllCities);
+  const cityStatus = useAppSelector(selectCityStatus);
+  const dispatch = useAppDispatch();
 
-  const fetchCities = async (page = 1) => {
-    if (!morePages && page !== 1) return;
+  const loadingRef = useRef(false);
 
-    setLoading(true);
-    if (page !== 1 && searchTerm === "") await timeout(1000); // Simulate loading time
+  const loading = cityStatus === 'pending';
 
-    const skip = (page - 1) * pageSize;
-    const query = `{cities(
-      skip: ${skip},
-      take: ${pageSize},
-      continentId: "${continentFilter}",
-      minInhabitants: ${populationRange[0]}, 
-      maxInhabitants: ${populationRange[1]}, 
-      orderBy: "${sortOrder || ''}", 
-      searchTerm: "${searchTerm || ''}"
-    ){
-      name
-      latitude
-      longitude
-      inhabitants
-      description
-      image
-      country { name }
-      continent { name }
-    }}`;
+  const loadCities = useCallback(
+    async (page: number) => {
+      if (loadingRef.current) return;
+      loadingRef.current = true;
 
-    const fetchedCities = await getCities(query);
+      await dispatch(
+        fetchCities({
+          pageSize: PAGE_SIZE,
+          currentPage: page,
+        }),
+      );
 
-    if (page === 1) {
-      setCities(fetchedCities);
-    } else {
-      setCities((prevCities) => [...prevCities, ...fetchedCities]);
-    }
+      loadingRef.current = false;
+    },
+    [dispatch],
+  );
 
-    setMorePages(fetchedCities.length === pageSize);
-    setLoading(false);
-  };
-
-  const applyFilter = () => {
-    setCities([]);
-    setCurrentPage(1);
-    setMorePages(true);
-    fetchCities(1); // Fetch cities with updated filters
-  };
-
-  // Infinite scroll detector
   useEffect(() => {
     const handleScroll = () => {
       const scrollHeight = document.documentElement.scrollHeight;
       const currentHeight = document.documentElement.scrollTop + window.innerHeight;
 
-      if (currentHeight >= scrollHeight - 10 && morePages && !loading) {
-        setCurrentPage((prev) => prev + 1);
+      if (currentHeight >= scrollHeight - 10 && morePages && !loadingRef.current) {
+        setCurrentPage((prev) => {
+          const nextPage = prev + 1;
+          loadCities(nextPage);
+          return nextPage;
+        });
       }
     };
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [morePages, loading]);
+  }, [morePages, loadCities]);
 
-  // Fetch cities when currentPage changes
-  useEffect(() => {
-    fetchCities(currentPage);
-  }, [currentPage]);
-
-  // Apply filter when sortOrder, searchTerm, or populationRange changes
-  useEffect(() => {
-    applyFilter();
-  }, [sortOrder, searchTerm]);
-
+  const applyFilter = () => {
+    dispatch(
+      filterCities({
+        continent: continentFilter === 'none' ? '' : continentFilter,
+        minInhabitants: populationRange[0],
+        maxInhabitants: populationRange[1],
+        sortOrder,
+        searchTerm,
+      }),
+    );
+  };
   return (
     <div className="flex flex-col w-full items-center">
       <div className="flex flex-col my-4 w-full items-center">
@@ -108,7 +93,7 @@ const CityGrid = () => {
           applyFilter={applyFilter}
         />
       </div>
-      
+
       {toggleView ? (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
           {cities.map((city) => (
@@ -126,14 +111,13 @@ const CityGrid = () => {
         <div className="text-2xl mt-8">No cities found for the search "{searchTerm}"</div>
       )}
       {loading && (
-        <div className='my-4'>
+        <div className="my-4">
           <BeatLoader color="#000000" />
         </div>
       )}
-      {!morePages && !loading && cities.length > 0 && <div className="text-2xl mt-8">No more cities to show</div>}
+      {!loading && cities.length > 0 && <div className="text-2xl mt-8">No more cities to show</div>}
     </div>
   );
 };
 
 export { CityGrid };
-

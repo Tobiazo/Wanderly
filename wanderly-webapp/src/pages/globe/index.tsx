@@ -4,6 +4,7 @@ import Globe from 'react-globe.gl';
 import { Select, SelectTrigger, SelectContent, SelectItem } from '@/components/ui/select';
 import { allDestinations, haversineDistance, visitedDestinations } from './utils';
 import type { GlobeMethods } from 'react-globe.gl';
+import Navbar from '@/components/Navbar';
 
 type Country = {
   name: string;
@@ -78,6 +79,9 @@ const GlobePage = () => {
 
   return (
     <div className="flex flex-col h-screen w-full overflow-hidden relative">
+      <div className="relative z-50">
+        <Navbar isBlack />
+      </div>
       <div className="absolute inset-0 z-0 flex justify-center items-center">
         <Globe
           key={windowSize}

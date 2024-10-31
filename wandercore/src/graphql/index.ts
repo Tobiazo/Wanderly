@@ -7,6 +7,7 @@ import {
   GraphQLFloat,
   GraphQLNonNull,
   GraphQLBoolean,
+  GraphQLBoolean,
 } from 'graphql';
 import { CityType } from './city';
 import { prisma } from '@/db';
@@ -171,24 +172,51 @@ export const Mutation = new GraphQLObjectType({
           where: { username },
         });
 
-        if (!existingUser) {
-          throw new Error('User do not exist');
-        }
+        let user;
 
-        const validPassword = await verify(
-          existingUser.password_hash,
-          password,
-          {
+        if (!existingUser) {
+          const passwordHash = await hash(password, {
+            // recommended minimum parameters
             memoryCost: 19456,
             timeCost: 2,
             outputLen: 32,
             parallelism: 1,
+          });
+          const userId = generateId(15);
+
+          try {
+            user = await prisma.user.create({
+              data: {
+                id: userId,
+                username: username,
+                password_hash: passwordHash,
+              },
+            });
+          } catch (error) {
+            if (error instanceof Error) {
+              throw new Error(error.message);
+            } else {
+              throw new Error('Something went wrong');
+            }
           }
-        );
-        if (!validPassword) {
-          throw new Error('Inavlid credentials');
+        } else {
+          const validPassword = await verify(
+            existingUser.password_hash,
+            password,
+            {
+              memoryCost: 19456,
+              timeCost: 2,
+              outputLen: 32,
+              parallelism: 1,
+            }
+          );
+          if (!validPassword) {
+            throw new Error('Inavlid credentials');
+          }
+          user = existingUser;
         }
-        const session = await lucia.createSession(existingUser.id, {});
+
+        const session = await lucia.createSession(user.id, {});
         const sessionCookie = lucia.createSessionCookie(session.id);
         response.cookie(
           sessionCookie.name,
@@ -196,7 +224,7 @@ export const Mutation = new GraphQLObjectType({
           sessionCookie.attributes
         );
 
-        return existingUser;
+        return user;
       },
     },
     signup: {

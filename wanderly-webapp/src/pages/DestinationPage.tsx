@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { City } from '@/types/city.ts';
 import { Button } from '@/components/ui/button.tsx';
 import { Heart, ArrowLeft, Pin, Flag } from 'lucide-react';
+import Footer from '@/components/Footer';
 
 const DestinationPage = () => {
   const { cityName } = useParams();
@@ -49,6 +50,7 @@ const DestinationPage = () => {
   }, [cityName]);
 
   return (
+    <>
     <article className="min-h-screen relative bg-black/85">
       <div className="z-30 relative">
         <Button
@@ -98,11 +100,14 @@ const DestinationPage = () => {
             </p>
           </div>
 
-          <p className="text-xl font-outfit font-bold text-white">About {cityName}:</p>
-          <p className="text-lg font-outfit text-white">{city?.description}</p>
-        </section>
-      </div>
-    </article>
+            <p className="text-xl font-outfit font-bold ">About {cityName}:</p>
+            <p className="text-lg font-outfit ">{city?.description}</p>
+          </section>
+        </div>
+      </article>
+
+      <Footer className="bg-slate-200 text-black"></Footer>
+    </>
   );
 };
 
