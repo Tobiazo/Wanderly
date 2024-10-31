@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { RouterProvider, createBrowserRouter } from 'react-router-dom';
+import { Navigate, RouterProvider, createBrowserRouter } from 'react-router-dom';
 import { Provider } from 'react-redux';
 import HomePage from '@/pages/HomePage.tsx';
 import './index.css';
@@ -14,6 +14,10 @@ import SignupPage from './pages/signup/index.tsx';
 import Profile from './pages/profile/index.tsx';
 
 const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <Navigate to="/project2" replace />, // Redirect from root to /project2
+  },
   {
     path: '/project2/*',
     element: <Layout />,

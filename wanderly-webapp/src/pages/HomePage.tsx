@@ -53,20 +53,20 @@ function App() {
             variant="ghost"
             className="bg-white/90  text-3xl px-12 py-8 text-black font-outfit cursor-pointer"
           >
-            <div className="flex items-center space-x-2">
-              <ScrollLink
-                activeClass="active"
-                to="city-grid"
-                spy={true}
-                smooth={true}
-                offset={-115}
-                duration={500}
-                className="group inline-flex items-center"
-              >
+            <ScrollLink
+              activeClass="active"
+              to="city-grid"
+              spy={true}
+              smooth={true}
+              offset={-115}
+              duration={500}
+              className="group inline-flex items-center"
+            >
+              <div className="flex items-center space-x-2">
                 <span>Explore</span>
                 <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
-              </ScrollLink>
-            </div>
+              </div>
+            </ScrollLink>
           </Button>
         </div>
       </section>

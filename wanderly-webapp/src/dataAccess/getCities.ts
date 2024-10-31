@@ -36,7 +36,6 @@ export async function getCities(
   sortOrder: 'asc' | 'desc' = 'asc',
   searchTerm = '',
 ) {
-
   const query = `
     query {
       cities
