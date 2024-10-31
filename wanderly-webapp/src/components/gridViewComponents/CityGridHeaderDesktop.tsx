@@ -1,4 +1,3 @@
-import '../../index.css';
 import { Input } from '@/components/ui/input';
 import { DualRangeSlider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
@@ -22,12 +21,13 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import debounce from 'lodash.debounce';
-import { useMemo } from 'react';
 import { Continent } from '@/types/continent';
+import { useDebouncedCallback } from 'use-debounce';
+import { useEffect, useState } from 'react';
 
 interface CityGridHeaderDesktopProps {
   setSortOrder: (value: 'asc' | 'desc') => void;
+  sortOrder: 'asc' | 'desc';
   setToggleView: (value: boolean) => void;
   setContinentFilter: (value: string) => void;
   continentFilter: string;
@@ -41,6 +41,7 @@ interface CityGridHeaderDesktopProps {
 
 const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
   setSortOrder,
+  sortOrder,
   setContinentFilter,
   continentFilter,
   populationRange,
@@ -51,30 +52,32 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
   applyFilter,
   continents,
 }) => {
-  const debounceSearch = useMemo(
-    () =>
-      debounce((value: string) => {
-        setSearchTerm(value);
-      }, 500),
-    [setSearchTerm],
-  );
+  const [open, setOpen] = useState(false);
+  const debounce = useDebouncedCallback((value: string) => {
+    setSearchTerm(value);
+    applyFilter();
+  }, 200);
+
+  useEffect(() => {
+    if (open) return;
+    applyFilter();
+  }, [sortOrder, applyFilter, open]);
 
   return (
     <div className="md:flex hidden items-center space-x-2 w-3/4">
       {/* Search */}
       <Input
-        type="query"
         placeholder="Search"
         className="w-full"
         onChange={(e) => {
-          debounceSearch(e.target.value);
+          debounce(e.target.value);
         }}
       />
 
       {/* Filters */}
-      <Dialog>
+      <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>
-          <Button variant="outline"> Filters </Button>
+          <Button variant="outline">Filters</Button>
         </DialogTrigger>
         <DialogContent className=" m-1 sm:max-w-md">
           <DialogHeader>
@@ -121,7 +124,7 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
           </div>
           <DialogFooter className="sm:justify-start">
             <DialogClose asChild>
-              <Button variant="default" onClick={applyFilter}>
+              <Button variant="default" onClick={() => applyFilter()}>
                 Apply filters
               </Button>
             </DialogClose>
@@ -132,7 +135,7 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
       {/* Sorting */}
       <Select onValueChange={setSortOrder}>
         <SelectTrigger className="m-2 max-w-24">
-          <SelectValue placeholder={'Sort By'}></SelectValue>
+          <SelectValue placeholder={'Sort By'} />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
