@@ -1,4 +1,4 @@
-import { City } from '@/types/city';
+import { City, MinimalCity } from '@/types/city';
 
 interface GetCitiesResponse {
   data: {
@@ -12,6 +12,15 @@ interface GetCitiesResponse {
 interface GetCityResponse {
   data: {
     city: City | null;
+  };
+  errors?: {
+    message: string;
+  }[];
+}
+
+interface GetAllCitiesResponse {
+  data: {
+    cities: MinimalCity[] | null;
   };
   errors?: {
     message: string;
@@ -101,4 +110,22 @@ export async function getCity(name: string) {
   });
 
   return (await response.json()) as GetCityResponse;
+}
+
+export async function getAllCities() {
+  const query = `query{cities {
+    name
+    latitude
+    longitude
+  }}`;
+
+  const response = await fetch('http://localhost:4000/graphql', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ query }),
+  });
+
+  return (await response.json()) as GetAllCitiesResponse;
 }

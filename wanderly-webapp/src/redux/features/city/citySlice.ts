@@ -1,4 +1,4 @@
-import { getCities, getCity } from '@/dataAccess/getCities';
+import { getAllCities, getCities, getCity } from '@/dataAccess/getCities';
 import { RootState } from '@/redux/store';
 import { createAppAsyncThunk, ThunkState } from '@/redux/thunk';
 import { City } from '@/types/city';
@@ -33,6 +33,22 @@ export const fetchCities = createAppAsyncThunk(
     await timeout(1000);
     console.log(cities);
     return { cities, morePages: cities.data.cities?.length === pageSize };
+  },
+  {
+    condition(_, api) {
+      const cityStatus = selectCityStatus(api.getState());
+      if (cityStatus !== 'idle') {
+        return false;
+      }
+    },
+  },
+);
+
+export const fetchAllCities = createAppAsyncThunk(
+  'cities/fetchAllCities',
+  async () => {
+    const cities = await getAllCities();
+    return cities;
   },
   {
     condition(_, api) {
@@ -82,7 +98,6 @@ export const filterCities = createAppAsyncThunk(
       sortOrder,
       searchTerm,
     );
-    console.log(cities);
     return { cities, morePages: cities.data.cities?.length === pageSize };
   },
 );
@@ -138,6 +153,17 @@ const citySlice = createSlice({
         if (city) {
           state.cities = [city];
         }
+      })
+      .addCase(fetchAllCities.pending, (state) => {
+        state.status = 'pending';
+      })
+      .addCase(fetchAllCities.fulfilled, (state, action) => {
+        state.status = 'idle';
+        state.cities.push(...(<[]>action.payload.data.cities));
+      })
+      .addCase(fetchAllCities.rejected, (state, action) => {
+        state.status = 'failed';
+        state.error = action.error.message ?? 'Something went wrong';
       });
   },
 });

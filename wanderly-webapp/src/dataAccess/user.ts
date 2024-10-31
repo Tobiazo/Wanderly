@@ -16,9 +16,13 @@ export const verifyUser = async () => {
         id
         username
         wantToVisitCity {
+        latitude
+        longitude
         name
         }
         visitedCity{
+        latitude
+        longitude
         name
         }
       }

@@ -1,6 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
 import authReducer from '@/redux/features/auth/authSlice';
 import cityReducer from '@/redux/features/city/citySlice';
+import countryReducer from '@/redux/features/countries/countrySlice';
 import continentReducer from '@/redux/features/continents/continentSlice';
 
 export const store = configureStore({
@@ -8,6 +9,7 @@ export const store = configureStore({
     auth: authReducer,
     cities: cityReducer,
     continents: continentReducer,
+    countries: countryReducer,
   },
 });
 

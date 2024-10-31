@@ -13,3 +13,9 @@ export type City = {
     name: string;
   };
 };
+
+export type MinimalCity = {
+  name: string;
+  latitude: number;
+  longitude: number;
+};
