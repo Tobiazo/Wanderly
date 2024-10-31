@@ -12,7 +12,7 @@ import {
 } from '@/redux/features/city/citySlice';
 import BeatLoader from 'react-spinners/BeatLoader';
 
-const PAGE_SIZE = 8;
+const PAGE_SIZE = 4;
 
 const CityGrid = () => {
   const [populationRange, setPopulationRange] = useState([0, 50000000]);
@@ -40,12 +40,17 @@ const CityGrid = () => {
         fetchCities({
           pageSize: PAGE_SIZE,
           currentPage: page,
+          continent: continentFilter === 'none' ? '' : continentFilter,
+          minInhabitants: populationRange[0],
+          maxInhabitants: populationRange[1],
+          sortOrder,
+          searchTerm,
         }),
       );
 
       loadingRef.current = false;
     },
-    [dispatch],
+    [dispatch, continentFilter, populationRange, sortOrder, searchTerm],
   );
 
   useEffect(() => {
@@ -67,8 +72,11 @@ const CityGrid = () => {
   }, [morePages, loadCities]);
 
   const applyFilter = () => {
+    setCurrentPage(1);
     dispatch(
       filterCities({
+        pageSize: PAGE_SIZE,
+        currentPage: 1,
         continent: continentFilter === 'none' ? '' : continentFilter,
         minInhabitants: populationRange[0],
         maxInhabitants: populationRange[1],

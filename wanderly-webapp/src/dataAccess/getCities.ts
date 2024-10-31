@@ -19,7 +19,7 @@ export async function getCities(
   searchTerm = '',
 ) {
   const skip = currentPage && pageSize && (currentPage - 1) * pageSize;
-  const query = `{cities(
+  const query = `query{cities(
     ${
       currentPage && pageSize
         ? `
