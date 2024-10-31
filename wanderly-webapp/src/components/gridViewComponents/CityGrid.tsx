@@ -12,7 +12,7 @@ import {
 } from '@/redux/features/city/citySlice';
 import BeatLoader from 'react-spinners/BeatLoader';
 
-const PAGE_SIZE = 4;
+const PAGE_SIZE = 8;
 
 const CityGrid = () => {
   const [populationRange, setPopulationRange] = useState([0, 50000000]);
