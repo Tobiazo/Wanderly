@@ -71,7 +71,7 @@ const CityGrid = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [morePages, loadCities]);
 
-  const applyFilter = () => {
+  const applyFilter = useCallback(() => {
     setCurrentPage(1);
     dispatch(
       filterCities({
@@ -84,7 +84,8 @@ const CityGrid = () => {
         searchTerm,
       }),
     );
-  };
+  }, [continentFilter, dispatch, populationRange, searchTerm, sortOrder]);
+
   return (
     <div className="flex flex-col w-full items-center">
       <div className="flex flex-col my-4 w-full items-center">

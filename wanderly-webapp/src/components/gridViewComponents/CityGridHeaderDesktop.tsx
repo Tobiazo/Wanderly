@@ -23,9 +23,11 @@ import {
 } from '@/components/ui/dialog';
 import { Continent } from '@/types/continent';
 import { useDebouncedCallback } from 'use-debounce';
+import { useEffect, useState } from 'react';
 
 interface CityGridHeaderDesktopProps {
   setSortOrder: (value: 'asc' | 'desc') => void;
+  sortOrder: 'asc' | 'desc';
   setToggleView: (value: boolean) => void;
   setContinentFilter: (value: string) => void;
   continentFilter: string;
@@ -39,6 +41,7 @@ interface CityGridHeaderDesktopProps {
 
 const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
   setSortOrder,
+  sortOrder,
   setContinentFilter,
   continentFilter,
   populationRange,
@@ -49,10 +52,16 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
   applyFilter,
   continents,
 }) => {
+  const [open, setOpen] = useState(false);
   const debounce = useDebouncedCallback((value: string) => {
     setSearchTerm(value);
     applyFilter();
   }, 200);
+
+  useEffect(() => {
+    if (open) return;
+    applyFilter();
+  }, [sortOrder, applyFilter, open]);
 
   return (
     <div className="md:flex hidden items-center space-x-2 w-3/4">
@@ -66,9 +75,9 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
       />
 
       {/* Filters */}
-      <Dialog>
+      <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>
-          <Button variant="outline"> Filters </Button>
+          <Button variant="outline">Filters</Button>
         </DialogTrigger>
         <DialogContent className=" m-1 sm:max-w-md">
           <DialogHeader>
