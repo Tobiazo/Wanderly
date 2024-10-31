@@ -17,6 +17,8 @@ export const updateWantToVisitCity = async (cityName: string) => {
         username
         wantToVisitCity {
           name
+          latitude
+          longitude
         }
         visitedCity {
           name
@@ -24,6 +26,8 @@ export const updateWantToVisitCity = async (cityName: string) => {
           name
           isocode
         }
+          latitude
+          longitude
         }
       }
     }
