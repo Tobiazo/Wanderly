@@ -4,7 +4,7 @@ import CrossfadeImage from 'react-crossfade-image';
 import { Button } from '../components/ui/button';
 import Typewriter from 'typewriter-effect';
 import { useEffect, useState } from 'react';
-import { Element } from 'react-scroll';
+import { Element, Link as ScrollLink } from 'react-scroll';
 
 function App() {
   const imageArray = ['/iceland.jpg', '/norway.jpg', '/india.jpg'];
@@ -51,11 +51,21 @@ function App() {
           <Button
             asChild
             variant="ghost"
-            className="bg-white/90 text-3xl px-12 py-8 text-black font-outfit cursor-pointer"
+            className="bg-white/90  text-3xl px-12 py-8 text-black font-outfit cursor-pointer"
           >
             <div className="flex items-center space-x-2">
-              <span>Explore</span>
-              <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
+              <ScrollLink
+                activeClass="active"
+                to="city-grid"
+                spy={true}
+                smooth={true}
+                offset={-115}
+                duration={500}
+                className="group inline-flex items-center"
+              >
+                <span>Explore</span>
+                <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
+              </ScrollLink>
             </div>
           </Button>
         </div>
