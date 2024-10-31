@@ -27,31 +27,34 @@ export async function getCities(
   sortOrder: 'asc' | 'desc' = 'asc',
   searchTerm = '',
 ) {
-  const skip = currentPage && pageSize && (currentPage - 1) * pageSize;
-  const query = `query{cities(
-    ${
-      currentPage && pageSize
-        ? `
-    skip: ${skip},
-    take: ${pageSize},
-    `
-        : ''
-    }
-    continentId: "${continent}",
-    minInhabitants: ${minInhabitants},
-    maxInhabitants: ${maxInhabitants},
-    orderBy: "${sortOrder}",
-    searchTerm: "${searchTerm || ''}"
-  ){
-    name
-    latitude
-    longitude
-    inhabitants
-    description
-    image
-    country { name }
-    continent { name }
-  }}`;
+
+  const query = `
+    query {
+      cities
+      (
+        continentId: "${continent}",
+        minInhabitants: ${minInhabitants},
+        maxInhabitants: ${maxInhabitants},
+        orderBy: "${sortOrder}",
+        ${searchTerm === '' && `searchTerm: "${searchTerm}"`}
+        )
+        {
+          name
+          latitude
+          longitude
+          inhabitants
+          description
+          image
+          country {
+            name
+            isocode
+            }
+          continent {
+            name
+            }
+          }
+        }
+        `;
 
   const response = await fetch('http://localhost:4000/graphql', {
     method: 'POST',
@@ -80,6 +83,7 @@ export async function getCity(name: string) {
           image
           country {
             name
+            isocode
             }
           continent {
             name

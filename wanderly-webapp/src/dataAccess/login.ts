@@ -11,18 +11,26 @@ interface LoginResponse {
 
 export const login = async ({ username, password }: { username: string; password: string }) => {
   const query = `
-    mutation {
-      login(username: "${username}", password: "${password}") {
+    mutation Login($username: String!, $password: String!) {
+      login(username: $username, password: $password) {
         id
         username
         wantToVisitCity {
-        name
+          name
+          country {
+            name
+            isocode
+          }
         }
-        visitedCity{
-        name
+        visitedCity {
+          name
+            country {
+            name
+            isocode
+          }
         }
       }
-    }
+    } 
   `;
 
   const response = await fetch('http://localhost:4000/graphql', {
@@ -31,7 +39,10 @@ export const login = async ({ username, password }: { username: string; password
       'Content-Type': 'application/json',
     },
     credentials: 'include',
-    body: JSON.stringify({ query }),
+    body: JSON.stringify({
+      query,
+      variables: { username, password },
+    }),
   });
 
   return (await response.json()) as LoginResponse;

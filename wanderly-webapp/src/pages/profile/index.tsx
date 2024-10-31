@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import Navbar from '@/components/Navbar';
 import ProfileMap from '@/components/profileMap/ProfileMap';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'; // Adjust the import as per your actual path
+import { selectCurrentUser } from '@/redux/features/auth/authSlice';
+import { useAppSelector } from '@/redux/hooks';
 
 interface Country {
   isocode: string;
@@ -9,12 +11,12 @@ interface Country {
   continent: string;
 }
 
-const Profile: React.FC = () => {
-  const countriesVisited: Country[] = [
-    { isocode: 'cn', name: 'China', continent: 'Asia' },
-    { isocode: 'no', name: 'Norway', continent: 'Europe' },
-  ];
+export interface DisplayCountry {
+  country: string;
+  value: number;
+}
 
+const Profile: React.FC = () => {
   // State to track the calculated stats
   const [stats, setStats] = useState({
     total: 0,
@@ -22,9 +24,25 @@ const Profile: React.FC = () => {
     percentage: 0,
   });
 
+  const user = useAppSelector(selectCurrentUser);
+
+  const visitedCities = user?.visitedCity;
+  //Find countries visited:
+  const countriesVisited = user?.visitedCity.map((city) => city.country); // Extract the country from each city
+  console.log(visitedCities);
+
+  const displayVisited: DisplayCountry[] = countriesVisited?.map((element) => {
+    return { country: element.isocode, value: ' - Visited' };
+  });
+
+  console.log(displayVisited);
+
   useEffect(() => {
+    if (!user) return;
+    if (!visitedCities) return;
+
     // Calculate the total number of countries visited
-    const total = countriesVisited.length;
+    const total = displayVisited.length;
 
     // Calculate number of countries visited per continent
     const byContinent = countriesVisited.reduce((acc: Record<string, number>, country: Country) => {
@@ -42,44 +60,39 @@ const Profile: React.FC = () => {
       byContinent,
       percentage: parseFloat(percentage),
     });
-  }, [countriesVisited]);
+  }, [user]);
 
   return (
-    <div className="flex flex-col items-center justify-center w-full text-center">
-      <div className="w-full">
-        <Navbar isBlack />
+    <div className="min-h-screen relative text-center mx-auto ">
+      <Navbar isBlack />
+
+      <h1 className="mt-10 font-bold text-xl font-outfit">Welcome back, {user?.username}!</h1>
+
+      {/* Stats Card */}
+      <div className="justify-center text-center px-20 pt-10">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg font-bold"> Your Statistics</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p>Total Countries Visited: {stats.total}</p>
+
+            <p className="mt-2">Percentage of Countries Visited: {stats.percentage}%</p>
+          </CardContent>
+        </Card>
       </div>
-      <h1>Welcome back, User</h1>
-
-      <section className="flex flex-col lg:flex-row align-center justify-center w-full mt-4">
-        {/* Profile Map */}
-        <div className="w-full lg:w-3/4 p-4">
-          <ProfileMap countries={countriesVisited} />
+      {/* Profile Map */}
+      <div className="flex flex-col lg:flex-row align-center justify-center mt-4">
+        <div className="overflow-x-auto w-full flex justify-center">
+          {' '}
+          {/* Allow horizontal scrolling */}
+          <div className="whitespace-nowrap w-screen lg:w-auto">
+            {' '}
+            {/* Prevent wrapping */}
+            {<ProfileMap countries={displayVisited} />}
+          </div>
         </div>
-
-        {/* Stats Card */}
-        <div className="w-full lg:w-1/4 p-4">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg font-bold">Statistics</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p>Total Visited: {stats.total}</p>
-              <div className="mt-2">
-                <p>Visited by Continent:</p>
-                <ul>
-                  {Object.entries(stats.byContinent).map(([continent, count]) => (
-                    <li key={continent}>
-                      {continent}: {count}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <p className="mt-2">Percentage Visited: {stats.percentage}%</p>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
+      </div>
     </div>
   );
 };
