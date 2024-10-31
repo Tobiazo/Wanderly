@@ -4,7 +4,7 @@ import { Button } from '../ui/button';
 import { City } from '@/types/city';
 
 interface CityCardProps {
-  city: City
+  city: City;
 }
 
 const CityCard = ({ city }: CityCardProps) => {
