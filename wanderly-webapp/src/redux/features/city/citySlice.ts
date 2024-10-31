@@ -8,7 +8,6 @@ export const fetchCities = createAppAsyncThunk(
   'cities/fetchCities',
   async () => {
     const cities = await getCities();
-    console.log(cities);
     return cities;
   },
   {
@@ -25,7 +24,6 @@ export const fetchCity = createAppAsyncThunk(
   'cities/fetchCity',
   async (name: string) => {
     const city = await getCity(name);
-    console.log(city);
     return city;
   },
   {
@@ -50,7 +48,6 @@ export const filterCities = createAppAsyncThunk(
     const { continent, maxInhabitants, minInhabitants, searchTerm, sortOrder } = filters;
 
     const cities = await getCities(continent, minInhabitants, maxInhabitants, sortOrder, searchTerm);
-    console.log(cities);
     return cities;
   },
 );
