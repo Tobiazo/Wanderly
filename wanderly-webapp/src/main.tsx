@@ -11,6 +11,7 @@ import { store } from './redux/store/index.ts';
 import DestinationPage from './pages/DestinationPage.tsx';
 import LoginPage from './pages/login/index.tsx';
 import SignupPage from './pages/signup/index.tsx';
+import Profile from './pages/profile/index.tsx';
 
 const router = createBrowserRouter([
   {
@@ -21,9 +22,12 @@ const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: 'login', element: <LoginPage /> },
       { path: 'signup', element: <SignupPage /> },
+      { path: 'globe', element: <GlobePage /> },
     ],
   },
   { path: '/project2/globe', element: <GlobePage /> },
+  { path: '/project2/profile', element: <Profile /> },
+
   { path: '/project2/:cityName', element: <DestinationPage /> },
 ]);
 

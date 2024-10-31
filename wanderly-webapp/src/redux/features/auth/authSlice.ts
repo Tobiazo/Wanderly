@@ -1,5 +1,7 @@
 import { login } from '@/dataAccess/login';
 import { logout } from '@/dataAccess/logout';
+import { updateVisitedCity } from '@/dataAccess/visitedCities';
+import { updateWantToVisitCity } from '@/dataAccess/wantToVisitCities';
 import { RootState } from '@/redux/store';
 import { createAppAsyncThunk, ThunkState } from '@/redux/thunk';
 import { User } from '@/types/user';
@@ -15,6 +17,14 @@ export const userLoggedIn = createAppAsyncThunk(
 
 export const userLoggedOut = createAppAsyncThunk('auth/userLoggedOut', async () => {
   return await logout();
+});
+
+export const userUpdateWantToVisit = createAppAsyncThunk('auth/userUpdateWantToVisit', async (cityName: string) => {
+  return await updateWantToVisitCity(cityName);
+});
+
+export const userUpdateVisited = createAppAsyncThunk('auth/userUpdateVisited', async (cityName: string) => {
+  return await updateVisitedCity(cityName);
 });
 
 interface AuthState extends ThunkState {
@@ -54,6 +64,14 @@ const authSlice = createSlice({
       .addCase(userLoggedOut.rejected, (state, action) => {
         state.status = 'failed';
         state.error = action.error.message ?? 'Something went wrong';
+      })
+      .addCase(userUpdateVisited.fulfilled, (state, action) => {
+        state.status = 'success';
+        state.user = action.payload.data.user;
+      })
+      .addCase(userUpdateWantToVisit.fulfilled, (state, action) => {
+        state.status = 'success';
+        state.user = action.payload.data.user;
       });
   },
 });

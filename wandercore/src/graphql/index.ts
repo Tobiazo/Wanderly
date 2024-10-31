@@ -7,21 +7,20 @@ import {
   GraphQLFloat,
   GraphQLNonNull,
   GraphQLBoolean,
-  GraphQLBoolean,
-} from 'graphql';
-import { CityType } from './city';
-import { prisma } from '@/db';
-import { UserType } from './user';
-import { lucia } from '@/auth';
-import { verify, hash } from '@node-rs/argon2';
-import { Request, Response } from 'express';
-import { Session } from '@prisma/client';
-import { generateId } from 'lucia';
-import { ContinentType } from './continent';
-import { CountryType } from './country';
+} from "graphql";
+import { CityType } from "./city";
+import { prisma } from "@/db";
+import { UserType } from "./user";
+import { lucia } from "@/auth";
+import { verify, hash } from "@node-rs/argon2";
+import { Request, Response } from "express";
+import { Session } from "@prisma/client";
+import { generateId } from "lucia";
+import { ContinentType } from "./continent";
+import { CountryType } from "./country";
 
 export const RootQuery = new GraphQLObjectType({
-  name: 'RootQueryType',
+  name: "RootQueryType",
   fields: {
     continents: {
       type: new GraphQLList(ContinentType),
@@ -113,7 +112,7 @@ export const RootQuery = new GraphQLObjectType({
           take: take || 12,
         };
 
-        if (orderBy === 'asc' || orderBy === 'desc') {
+        if (orderBy === "asc" || orderBy === "desc") {
           queryOptions.orderBy = {
             name: orderBy,
           };
@@ -122,13 +121,33 @@ export const RootQuery = new GraphQLObjectType({
         return await prisma.city.findMany(queryOptions);
       },
     },
+    city: {
+      type: CityType,
+      args: {
+        name: { type: new GraphQLNonNull(GraphQLString) },
+      },
+      resolve: async (_, { name }) => {
+        const city = await prisma.city.findUnique({
+          where: { name },
+          include: {
+            country: true,
+          },
+        });
+
+        if (!city) {
+          throw new Error("City not found");
+        }
+
+        return city;
+      },
+    },
     user: {
       type: UserType,
-      resolve: async (_, __, { res }) => {
-        const response = res as Response;
-        const session = response.locals.session as Session;
+      resolve: async (_, __, context) => {
+        const { res } = context as { res: Response };
+        const session = res.locals.session as Session;
         if (!session) {
-          throw new Error('No session available');
+          throw new Error("No session available");
         }
         try {
           const user = await prisma.user.findFirst({
@@ -139,14 +158,16 @@ export const RootQuery = new GraphQLObjectType({
                 },
               },
             },
+            include: {
+              wantToVisitCity: true, // Include wantToVisit relation
+              visitedCity: true, // Include visited relation
+            },
           });
           return user;
         } catch (error) {
-          if (error instanceof Error) {
-            throw new Error(error.message);
-          } else {
-            throw new Error('Something went wrong');
-          }
+          throw new Error(
+            error instanceof Error ? error.message : "Something went wrong"
+          );
         }
       },
     },
@@ -154,7 +175,7 @@ export const RootQuery = new GraphQLObjectType({
 });
 
 export const Mutation = new GraphQLObjectType({
-  name: 'Mutation',
+  name: "Mutation",
   fields: {
     login: {
       type: UserType,
@@ -162,21 +183,23 @@ export const Mutation = new GraphQLObjectType({
         username: { type: new GraphQLNonNull(GraphQLString) },
         password: { type: new GraphQLNonNull(GraphQLString) },
       },
-      resolve: async (_, { username, password }, { res }) => {
-        const response = res as Response;
+      resolve: async (_, { username, password }, context) => {
+        const { res } = context as { res: Response };
+
         if (!username || !password) {
-          throw new Error('Invalid credentials');
+          throw new Error("Invalid credentials");
         }
 
-        const existingUser = await prisma.user.findUnique({
+        let user = await prisma.user.findUnique({
           where: { username },
+          include: {
+            wantToVisitCity: true, // Include wantToVisit relation
+            visitedCity: true, // Include visited relation
+          },
         });
 
-        let user;
-
-        if (!existingUser) {
+        if (!user) {
           const passwordHash = await hash(password, {
-            // recommended minimum parameters
             memoryCost: 19456,
             timeCost: 2,
             outputLen: 32,
@@ -185,40 +208,43 @@ export const Mutation = new GraphQLObjectType({
           const userId = generateId(15);
 
           try {
-            user = await prisma.user.create({
+            await prisma.user.create({
               data: {
                 id: userId,
                 username: username,
                 password_hash: passwordHash,
               },
             });
+
+            // Refetch the user with relations included
+            user = await prisma.user.findUnique({
+              where: { id: userId },
+              include: {
+                wantToVisitCity: true, // Include wantToVisit relation
+                visitedCity: true, // Include visited relation
+              },
+            });
           } catch (error) {
-            if (error instanceof Error) {
-              throw new Error(error.message);
-            } else {
-              throw new Error('Something went wrong');
-            }
+            throw new Error(
+              error instanceof Error ? error.message : "Something went wrong"
+            );
           }
         } else {
-          const validPassword = await verify(
-            existingUser.password_hash,
-            password,
-            {
-              memoryCost: 19456,
-              timeCost: 2,
-              outputLen: 32,
-              parallelism: 1,
-            }
-          );
+          const validPassword = await verify(user.password_hash, password, {
+            memoryCost: 19456,
+            timeCost: 2,
+            outputLen: 32,
+            parallelism: 1,
+          });
+
           if (!validPassword) {
-            throw new Error('Inavlid credentials');
+            throw new Error("Invalid credentials");
           }
-          user = existingUser;
         }
 
         const session = await lucia.createSession(user.id, {});
         const sessionCookie = lucia.createSessionCookie(session.id);
-        response.cookie(
+        res.cookie(
           sessionCookie.name,
           sessionCookie.value,
           sessionCookie.attributes
@@ -236,19 +262,19 @@ export const Mutation = new GraphQLObjectType({
       resolve: async (_, { username, password }, { res }) => {
         const response = res as Response;
         if (!username) {
-          throw new Error('Invalid credentials');
+          throw new Error("Invalid credentials");
         }
         if (!password) {
-          throw new Error('Invalid credentials');
+          throw new Error("Invalid credentials");
         }
 
         const passwordHash = await hash(password, {
-          // recommended minimum parameters
           memoryCost: 19456,
           timeCost: 2,
           outputLen: 32,
           parallelism: 1,
         });
+
         const userId = generateId(15);
 
         try {
@@ -256,8 +282,9 @@ export const Mutation = new GraphQLObjectType({
             where: { username },
           });
           if (existingUser) {
-            throw new Error('User already exist');
+            throw new Error("User already exists");
           }
+
           const user = await prisma.user.create({
             data: {
               id: userId,
@@ -268,37 +295,165 @@ export const Mutation = new GraphQLObjectType({
 
           const session = await lucia.createSession(userId, {});
           const sessionCookie = lucia.createSessionCookie(session.id);
-          response.cookie(
+          res.cookie(
             sessionCookie.name,
             sessionCookie.value,
             sessionCookie.attributes
           );
+
           return user;
         } catch (error) {
-          if (error instanceof Error) {
-            throw new Error(error.message);
-          } else {
-            throw new Error('Something went wrong');
-          }
+          throw new Error(
+            error instanceof Error ? error.message : "Something went wrong"
+          );
         }
       },
     },
+
     logout: {
       type: GraphQLBoolean,
-      resolve: async (_, __, { req, res }) => {
-        const request = req as Request;
-        const response = res as Response;
-        if (!request.cookies.auth_session) {
-          throw new Error('Not logged in');
+      resolve: async (_, __, context) => {
+        const { req, res } = context as { req: Request; res: Response };
+
+        if (!req.cookies.auth_session) {
+          throw new Error("Not logged in");
         }
-        await lucia.invalidateSession(request.cookies.auth_session);
+
+        await lucia.invalidateSession(req.cookies.auth_session);
         const sessionCookie = lucia.createBlankSessionCookie();
-        response.cookie(
+        res.cookie(
           sessionCookie.name,
           sessionCookie.value,
           sessionCookie.attributes
         );
+
         return true;
+      },
+    },
+
+    updateVisitedCity: {
+      type: UserType,
+      args: {
+        visitedCityName: { type: new GraphQLNonNull(GraphQLString) },
+      },
+      resolve: async (_, { visitedCityName }, context) => {
+        const { req, res } = context as { req: Request; res: Response };
+
+        if (!req.cookies.auth_session) {
+          throw new Error(
+            "Cannot change preference when you are not logged in"
+          );
+        }
+
+        let user = await prisma.user.findFirst({
+          where: {
+            sessions: {
+              some: {
+                id: req.cookies.auth_session,
+              },
+            },
+          },
+          include: {
+            wantToVisitCity: true,
+            visitedCity: true,
+          },
+        });
+
+        if (!user) {
+          throw new Error("User not found or not authenticated");
+        }
+
+        const userWithCity = await prisma.user.findUnique({
+          where: { id: user.id },
+          select: {
+            visitedCity: {
+              where: { name: visitedCityName },
+              select: { name: true },
+            },
+          },
+        });
+
+        if (!userWithCity) {
+          throw new Error("User not found or the city does not exist");
+        }
+
+        user = await prisma.user.update({
+          where: { id: user.id },
+          include: {
+            wantToVisitCity: true,
+            visitedCity: true,
+          },
+          data: {
+            visitedCity: userWithCity.visitedCity.length
+              ? { disconnect: { name: visitedCityName } }
+              : { connect: { name: visitedCityName } },
+          },
+        });
+
+        return user;
+      },
+    },
+
+    updateWantToVisitCity: {
+      type: UserType,
+      args: {
+        wantToVisitCityName: { type: new GraphQLNonNull(GraphQLString) },
+      },
+      resolve: async (_, { wantToVisitCityName }, context) => {
+        const { req, res } = context as { req: Request; res: Response };
+
+        if (!req.cookies.auth_session) {
+          throw new Error(
+            "Cannot change preference when you are not logged in"
+          );
+        }
+
+        let user = await prisma.user.findFirst({
+          where: {
+            sessions: {
+              some: {
+                id: req.cookies.auth_session,
+              },
+            },
+          },
+          include: {
+            wantToVisitCity: true,
+            visitedCity: true,
+          },
+        });
+
+        if (!user) {
+          throw new Error("User not found or not authenticated");
+        }
+
+        const userWithCity = await prisma.user.findUnique({
+          where: { id: user.id },
+          select: {
+            wantToVisitCity: {
+              where: { name: wantToVisitCityName },
+              select: { name: true },
+            },
+          },
+        });
+
+        if (!userWithCity) {
+          throw new Error("User not found or the city does not exist");
+        }
+
+        user = await prisma.user.update({
+          where: { id: user.id },
+          include: {
+            wantToVisitCity: true,
+            visitedCity: true,
+          },
+          data: {
+            wantToVisitCity: userWithCity.wantToVisitCity.length
+              ? { disconnect: { name: wantToVisitCityName } }
+              : { connect: { name: wantToVisitCityName } },
+          },
+        });
+
+        return user;
       },
     },
   },

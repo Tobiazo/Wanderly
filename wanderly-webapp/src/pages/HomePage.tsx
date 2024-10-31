@@ -1,15 +1,11 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import CrossfadeImage from 'react-crossfade-image';
 import { Button } from '../components/ui/button';
 import Typewriter from 'typewriter-effect';
 import { CityGrid } from '../components/gridViewComponents/CityGrid';
 import { FaArrowRight } from 'react-icons/fa6';
-import useScrollSnap from 'react-use-scroll-snap';
-
+import { Element, Link as ScrollLink } from 'react-scroll';
 function App() {
-  const containerRef = useRef(null);
-  // const { goto } = useScrollSnap({ ref: containerRef, duration: 100 });
-
   const imageArray = ['/iceland.jpg', '/norway.jpg', '/india.jpg'];
   const textArray = ['Iceland', 'Norway', 'India'];
 
@@ -24,7 +20,7 @@ function App() {
   }, [imageArray.length]);
 
   return (
-    <div className="flex flex-col w-full" ref={containerRef}>
+    <div className="flex flex-col w-full">
       <section className="relative w-full h-screen">
         {/* Crossfade Image Component with Tailwind applied */}
         <CrossfadeImage
@@ -57,18 +53,29 @@ function App() {
             asChild
             variant="ghost"
             className="bg-white/90  text-3xl px-12 py-8 text-black font-outfit cursor-pointer"
-            // onClick={() => goto(1)}
           >
             <div className="flex items-center space-x-2">
-              <span>Explore</span>
-              <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
+              <ScrollLink
+                activeClass="active"
+                to="city-grid"
+                spy={true}
+                smooth={true}
+                offset={-115}
+                duration={500}
+                className="group inline-flex items-center"
+              >
+                <span>Explore</span>
+                <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
+              </ScrollLink>
             </div>
           </Button>
         </div>
       </section>
 
       <section className="flex-grow flex justify-center items-start p-4 container mx-auto pt-28">
-        <CityGrid />
+        <Element name="city-grid" className="w-full flex flex-grow items-start">
+          <CityGrid />
+        </Element>
       </section>
     </div>
   );
