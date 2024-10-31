@@ -2,16 +2,17 @@ import { useEffect, useState } from 'react';
 import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
 import { cn, pathUrl } from '@/lib/utils';
-import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-import { selectCurrentUser, userLoggedOut } from '@/redux/features/auth/authSlice';
+import { useAppDispatch } from '@/redux/hooks';
+import { userLoggedOut } from '@/redux/features/auth/authSlice';
 import { Earth } from 'lucide-react';
 import { Menu } from 'lucide-react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { useSession } from '@/lib/hooks/useSession';
 
 export default function NavbarMobile({ isBlack }: { isBlack?: boolean }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const dispatch = useAppDispatch();
-  const user = useAppSelector(selectCurrentUser);
+  const { user } = useSession();
   const links = [
     { name: 'Profile', url: '/profile' },
     { name: 'Login', url: '/login' },

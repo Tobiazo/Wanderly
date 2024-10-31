@@ -2,16 +2,17 @@ import { useEffect, useState } from 'react';
 import { Button } from '../components/ui/button';
 import { Link } from 'react-router-dom';
 import { cn, pathUrl } from '@/lib/utils';
-import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-import { selectCurrentUser, userLoggedOut } from '@/redux/features/auth/authSlice';
+import { useAppDispatch } from '@/redux/hooks';
+import { userLoggedOut } from '@/redux/features/auth/authSlice';
 import { Avatar, AvatarFallback } from './ui/avatar';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from './ui/dropdown-menu';
 import { Earth } from 'lucide-react';
+import { useSession } from '@/lib/hooks/useSession';
 
 export default function NavbarDesktop({ isBlack }: { isBlack?: boolean }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const dispatch = useAppDispatch();
-  const user = useAppSelector(selectCurrentUser);
+  const { user } = useSession();
 
   const handleScroll = () => {
     const top = window.scrollY || document.documentElement.scrollTop;

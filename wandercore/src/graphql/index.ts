@@ -144,29 +144,35 @@ export const RootQuery = new GraphQLObjectType({
     user: {
       type: UserType,
       resolve: async (_, __, context) => {
-        const { res } = context as { res: Response };
-        const session = res.locals.session as Session;
-        if (!session) {
-          throw new Error("No session available");
+        const { req, res } = context as { req: Request; res: Response };
+        const sessionId = req.cookies.auth_session;
+        if (!sessionId) {
+          throw new Error("No session available, please log in.");
         }
+
         try {
           const user = await prisma.user.findFirst({
             where: {
               sessions: {
                 some: {
-                  id: session.id,
+                  id: sessionId,
                 },
               },
             },
             include: {
-              wantToVisitCity: true, // Include wantToVisit relation
-              visitedCity: true, // Include visited relation
+              wantToVisitCity: true,
+              visitedCity: true,
             },
           });
+
+          if (!user) {
+            throw new Error("User not found or session is invalid.");
+          }
+
           return user;
         } catch (error) {
           throw new Error(
-            error instanceof Error ? error.message : "Something went wrong"
+            error instanceof Error ? error.message : "Something went wrong."
           );
         }
       },
