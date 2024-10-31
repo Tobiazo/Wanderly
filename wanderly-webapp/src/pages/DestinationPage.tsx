@@ -3,16 +3,17 @@ import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button.tsx';
 import { ArrowLeft, Pin, Flag, FlagOff, Heart } from 'lucide-react';
 import Footer from '@/components/Footer';
-import { updateWantToVisitCity } from '@/dataAccess/wantToVisitCities';
-import { updateVisitedCities } from '@/dataAccess/visitedCities';
 import { cn } from '@/lib/utils';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { selectCityStatus, fetchCity, selectAllCities } from '@/redux/features/city/citySlice';
+import { selectCurrentUser, userUpdateVisited, userUpdateWantToVisit } from '@/redux/features/auth/authSlice';
 
 const DestinationPage = () => {
+  const user = useAppSelector(selectCurrentUser);
+
   const { cityName } = useParams();
-  const [visited, setVisited] = useState(false);
-  const [wantsToVisit, setWantsToVisit] = useState(false);
+  const [visited, setVisited] = useState(user?.visitedCity.some((city) => city.name === cityName));
+  const [wantsToVisit, setWantsToVisit] = useState(user?.wantToVisitCity.some((city) => city.name === cityName));
 
   const cityStatus = useAppSelector(selectCityStatus);
   const dispatch = useAppDispatch();
@@ -24,12 +25,14 @@ const DestinationPage = () => {
   };
 
   const handleWantToVisitButton = () => {
-    updateWantToVisitCity(cityName ?? '');
+    dispatch(userUpdateWantToVisit(cityName ?? ''));
+
     setWantsToVisit((prev) => !prev);
   };
 
   const handleVisitedButton = () => {
-    updateVisitedCities(cityName ?? '');
+    dispatch(userUpdateVisited(cityName ?? ''));
+
     setVisited((prev) => !prev);
   };
 
