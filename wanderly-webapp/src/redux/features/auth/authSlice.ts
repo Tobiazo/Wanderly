@@ -1,5 +1,6 @@
 import { login } from '@/dataAccess/login';
 import { logout } from '@/dataAccess/logout';
+import { verifyUser } from '@/dataAccess/user';
 import { updateVisitedCity } from '@/dataAccess/visitedCities';
 import { updateWantToVisitCity } from '@/dataAccess/wantToVisitCities';
 import { RootState } from '@/redux/store';
@@ -25,6 +26,10 @@ export const userUpdateWantToVisit = createAppAsyncThunk('auth/userUpdateWantToV
 
 export const userUpdateVisited = createAppAsyncThunk('auth/userUpdateVisited', async (cityName: string) => {
   return await updateVisitedCity(cityName);
+});
+
+export const userVerifySession = createAppAsyncThunk('auth/userVerifySession', async () => {
+  return await verifyUser();
 });
 
 interface AuthState extends ThunkState {
@@ -70,6 +75,10 @@ const authSlice = createSlice({
         state.user = action.payload.data.user;
       })
       .addCase(userUpdateWantToVisit.fulfilled, (state, action) => {
+        state.status = 'success';
+        state.user = action.payload.data.user;
+      })
+      .addCase(userVerifySession.fulfilled, (state, action) => {
         state.status = 'success';
         state.user = action.payload.data.user;
       });
