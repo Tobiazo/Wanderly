@@ -1,10 +1,10 @@
 import { useRef, useState, useEffect } from 'react';
-import { debounce } from 'lodash';
 import Globe from 'react-globe.gl';
 import { Select, SelectTrigger, SelectContent, SelectItem } from '@/components/ui/select';
 import { allDestinations, haversineDistance, visitedDestinations } from './utils';
 import type { GlobeMethods } from 'react-globe.gl';
 import Navbar from '@/components/Navbar';
+import { useDebouncedCallback } from 'use-debounce';
 
 type Country = {
   name: string;
@@ -20,7 +20,7 @@ const GlobePage = () => {
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const [windowSize, setWindowSize] = useState<number>(window.innerWidth);
 
-  const handleResize = debounce(() => {
+  const handleResize = useDebouncedCallback(() => {
     setWindowSize(window.innerWidth);
     setIsMobile(window.innerWidth < 768);
   }, 300);

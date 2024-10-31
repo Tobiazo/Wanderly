@@ -19,12 +19,15 @@ interface GetCityResponse {
 }
 
 export async function getCities(
+  currentPage: number | null = null,
+  pageSize: number | null = null,
   continent: string = '',
   minInhabitants = 0,
   maxInhabitants = 50000000,
   sortOrder: 'asc' | 'desc' = 'asc',
   searchTerm = '',
 ) {
+
   const query = `
     query {
       cities

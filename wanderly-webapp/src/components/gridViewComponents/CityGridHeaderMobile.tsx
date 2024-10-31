@@ -5,7 +5,6 @@ import { FaFilter } from 'react-icons/fa6';
 import { Separator } from '@/components/ui/separator';
 import { Label } from '@/components/ui/label';
 import { DualRangeSlider } from '@/components/ui/slider';
-import debounce from 'lodash.debounce';
 import {
   Select,
   SelectContent,
@@ -25,8 +24,9 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/ui/drawer';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Continent } from '@/types/continent';
+import { useDebouncedCallback } from 'use-debounce';
 
 interface CityGridHeaderMobileProps {
   setSortOrder: (value: 'asc' | 'desc') => void;
@@ -51,16 +51,12 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
   applyFilter,
   continents,
 }) => {
-  // const [openFilters, setOpenFilters] = useState(false);
   const [open, setOpen] = useState(false);
 
-  const debounceSearch = useMemo(
-    () =>
-      debounce((value: string) => {
-        setSearchTerm(value);
-      }, 500),
-    [setSearchTerm],
-  );
+  const debounce = useDebouncedCallback((value: string) => {
+    setSearchTerm(value);
+    applyFilter();
+  }, 200);
 
   return (
     <div className="flex md:hidden flex-row items-center space-x-2 w-3/4 my-2">
@@ -69,7 +65,7 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
         type="query"
         placeholder="Search"
         onChange={(e) => {
-          debounceSearch(e.target.value);
+          debounce(e.target.value);
         }}
       />
 
@@ -149,7 +145,7 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
 
           <DrawerFooter className="pt-2">
             <DrawerClose asChild>
-              <Button onClick={applyFilter} className="m-4">
+              <Button onClick={() => applyFilter()} className="m-4">
                 Apply Filters
               </Button>
             </DrawerClose>

@@ -52,6 +52,8 @@ export const RootQuery = new GraphQLObjectType({
         continentId: { type: GraphQLString },
         orderBy: { type: GraphQLString },
         searchTerm: { type: GraphQLString },
+        skip: { type: GraphQLInt },
+        take: { type: GraphQLInt },
       },
       resolve: async (
         _,
@@ -67,6 +69,8 @@ export const RootQuery = new GraphQLObjectType({
           continentId,
           orderBy,
           searchTerm,
+          skip,
+          take,
         }
       ) => {
         const filter = {
@@ -87,7 +91,7 @@ export const RootQuery = new GraphQLObjectType({
           ...(continentId
             ? {
                 country: {
-                  continentId: continentId,
+                  continentId: continentId ?? undefined,
                 },
               }
             : {}),
@@ -104,6 +108,8 @@ export const RootQuery = new GraphQLObjectType({
           include: {
             country: true,
           },
+          skip: skip || 0,
+          take: take || 12,
         };
 
         if (orderBy === "asc" || orderBy === "desc") {
@@ -115,32 +121,58 @@ export const RootQuery = new GraphQLObjectType({
         return await prisma.city.findMany(queryOptions);
       },
     },
+    city: {
+      type: CityType,
+      args: {
+        name: { type: new GraphQLNonNull(GraphQLString) },
+      },
+      resolve: async (_, { name }) => {
+        const city = await prisma.city.findUnique({
+          where: { name },
+          include: {
+            country: true,
+          },
+        });
+
+        if (!city) {
+          throw new Error("City not found");
+        }
+
+        return city;
+      },
+    },
     user: {
       type: UserType,
       resolve: async (_, __, context) => {
-        const { res } = context as { res: Response };
-        const session = res.locals.session as Session;
-        if (!session) {
-          throw new Error("No session available");
+        const { req, res } = context as { req: Request; res: Response };
+        const sessionId = req.cookies.auth_session;
+        if (!sessionId) {
+          throw new Error("No session available, please log in.");
         }
+
         try {
           const user = await prisma.user.findFirst({
             where: {
               sessions: {
                 some: {
-                  id: session.id,
+                  id: sessionId,
                 },
               },
             },
             include: {
-              wantToVisitCity: true, // Include wantToVisit relation
-              visitedCity: true, // Include visited relation
+              wantToVisitCity: true,
+              visitedCity: true,
             },
           });
+
+          if (!user) {
+            throw new Error("User not found or session is invalid.");
+          }
+
           return user;
         } catch (error) {
           throw new Error(
-            error instanceof Error ? error.message : "Something went wrong"
+            error instanceof Error ? error.message : "Something went wrong."
           );
         }
       },

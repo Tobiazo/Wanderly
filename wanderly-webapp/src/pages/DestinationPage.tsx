@@ -5,11 +5,12 @@ import { ArrowLeft, Pin, Flag, FlagOff, Heart } from 'lucide-react';
 import Footer from '@/components/Footer';
 import { cn } from '@/lib/utils';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
-import { selectCityStatus, fetchCity, selectAllCities } from '@/redux/features/city/citySlice';
-import { selectCurrentUser, userUpdateVisited, userUpdateWantToVisit } from '@/redux/features/auth/authSlice';
+import { selectCityStatus, fetchCity, selectCityByName } from '@/redux/features/city/citySlice';
+import { userUpdateVisited, userUpdateWantToVisit } from '@/redux/features/auth/authSlice';
+import { useSession } from '@/lib/hooks/useSession';
 
 const DestinationPage = () => {
-  const user = useAppSelector(selectCurrentUser);
+  const { user } = useSession();
 
   const { cityName } = useParams();
   const [visited, setVisited] = useState(user?.visitedCity.some((city) => city.name === cityName));
@@ -17,7 +18,7 @@ const DestinationPage = () => {
 
   const cityStatus = useAppSelector(selectCityStatus);
   const dispatch = useAppDispatch();
-  const city = useAppSelector(selectAllCities)[0];
+  const city = useAppSelector((state) => selectCityByName(state, cityName ?? ''));
 
   const navigate = useNavigate();
   const handleButtonClick = () => {
