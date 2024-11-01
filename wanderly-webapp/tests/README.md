@@ -1,4 +1,5 @@
 # Tests
+As of now we have implemented some component and end to end tests
 
 ## Component Tests
 We are using [Testing Library](https://testing-library.com/docs/react-testing-library/intro/) and [Vitest](https://vitest.dev/) to write our component tests. These tools allow us to test components in isolation, ensuring that they behave as expected.

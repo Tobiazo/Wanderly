@@ -58,3 +58,6 @@ We have chosen to use Redux as our state management tool. Redux is a state manag
 ## Improvements
 
 For our next iteration we want to focus on perfecting what we already have, instead of creating new cool features. Firstly we want to improve the Globus page so that it is more responsive and is filtered on "Visited" and "WantToVisit". Secondly we want to add more interesting information and polish the profile page for user. 
+
+## Testing
+see [Test Documentation](/wanderly-webapp/tests/README.md)
