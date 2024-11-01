@@ -45,7 +45,7 @@ describe('CityGrid', () => {
         <BrowserRouter>
           <CityGrid />
         </BrowserRouter>
-      </Provider>
+      </Provider>,
     );
 
   it('renders the grid layout and displays city cards', async () => {
@@ -87,4 +87,3 @@ describe('CityGrid', () => {
     });
   });
 });
-

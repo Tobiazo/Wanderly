@@ -1,8 +1,6 @@
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { LoginForm } from '@/components/login/loginForm';
-import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { pathUrl } from '@/lib/utils';
 
 const LoginPage = () => {
   return (
@@ -17,7 +15,7 @@ const LoginPage = () => {
         <Card className=" bg-white bg-opacity-90">
           <CardHeader>
             <CardTitle>Log in</CardTitle>
-            <CardDescription>Log in to Wanderly</CardDescription>
+            <CardDescription>Log in to Wanderly!</CardDescription>
           </CardHeader>
           <CardContent>
             <LoginForm />
@@ -25,7 +23,7 @@ const LoginPage = () => {
           <CardFooter className="flex justify-center">
             Don’t have an account?{' '}
             <Button asChild variant="link" className="text-md">
-              <Link to={pathUrl('/signup')}>Sign up here</Link>
+              <p>Sign up here</p>
             </Button>
           </CardFooter>
         </Card>
