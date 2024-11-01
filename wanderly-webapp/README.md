@@ -67,3 +67,8 @@ As per request of the teachergroup (fagstab) at ED we have tried to implement a 
 Furthermore, the signup link is purposely disabled, as it is not necessary with this build. However if you go to **/signup** you will find a signup form hitting a different mutation creating a user or throwing an error when a user already exists.
 
 We wanted to create a real authentication flow, making it as close as possible to a real production.
+For our next iteration we want to focus on perfecting what we already have, instead of creating new cool features. Firstly we want to improve the Globus page so that it is more responsive and is filtered on "Visited" and "WantToVisit". Secondly we want to add more interesting information and polish the profile page for user.
+
+## Testing
+
+See [Test Documentation](/wanderly-webapp/tests/README.md)
