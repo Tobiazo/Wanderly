@@ -3,7 +3,6 @@ import userEvent from '@testing-library/user-event';
 import { CityGridHeaderDesktop } from '@/components/gridViewComponents/CityGridHeaderDesktop';
 import { describe, it, vi, expect } from 'vitest';
 import '@testing-library/jest-dom';
-import { MockPointerEvent } from 'vitest/setup';
 
 function setup(tsx: React.ReactElement) {
   return {

@@ -6,7 +6,7 @@ import { store } from '@/redux/store';
 
 const mockProps = {
   setSortOrder: () => {},
-  sortOrder: 'asc',
+  sortOrder: 'asc' as 'asc' | 'desc',
   setToggleView: () => {},
   setContinentFilter: () => {},
   continentFilter: 'Europe',

@@ -31,18 +31,19 @@ describe('Homepage Test', () => {
     //Click Discover button
     cy.contains('Discover').click();
   });
-  it('Search for tokyo and press Explore on Tokyo', () => {
-    // Extend test with Cypress Studio
+  it('Search for Tokyo and press Explore on Tokyo', () => {
     cy.visit('http://localhost:5173/project2/');
-    /* ==== Generated with Cypress Studio ==== */
-    cy.get('.inline-flex > span').click();
-    cy.get('.flex-row > .flex').type('Tokyo');
-    cy.contains('Tokyo');
-    cy.contains('Japan');
-    cy.contains('Explore Tokyo');
+    cy.contains('Explore').click();
+    cy.get('[data-testid="desktop-header"] > .file\\:border-0').type('tokyo');
+    cy.contains('Tokyo')
+    cy.contains('Japan')
     cy.get('[data-cy="Tokyo"]').click();
-    cy.url().should('include', '/Tokyo');
-    cy.contains('Back to homepage').click();
-    /* ==== End Cypress Studio ==== */
+    cy.contains('Tokyo')
+    cy.contains('Facts')
+    cy.contains('Latitude: 35.')
+    cy.contains('Longitude: 139.')
+    cy.contains('About Tokyo')
+    cy.contains('Tokyo, the bustling capital of Japan, is known for its blend of modernity and tradition. It hosts famous landmarks such as the Tokyo Tower, Senso-ji Temple, and the Imperial Palace. Tokyo is also a global financial center and renowned for its world-class cuisine, vibrant fashion scene, and advanced technology')
+    cy.get('div.z-30 > .inline-flex').click();
   });
 });
