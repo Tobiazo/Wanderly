@@ -64,7 +64,8 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
   }, [sortOrder, applyFilter, open]);
 
   return (
-    <div className="md:flex hidden items-center space-x-2 w-3/4">
+    <div className="md:flex hidden items-center space-x-2 w-3/4" data-testid="desktop-header">
+      {/* Search */}
       <Input
         placeholder="Search"
         className="w-full"

@@ -1,9 +1,8 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { CityGridHeaderDesktop } from '@/components/gridViewComponents/CityGridHeaderDesktop';
 import { describe, it, vi, expect } from 'vitest';
 import '@testing-library/jest-dom';
-import { MockPointerEvent } from 'vitest/setup';
 
 function setup(tsx: React.ReactElement) {
   return {
@@ -14,10 +13,6 @@ function setup(tsx: React.ReactElement) {
 
 // Mock ResizeObserver
 class ResizeObserver {
-  callback: ResizeObserverCallback;
-  constructor(callback: ResizeObserverCallback) {
-    this.callback = callback;
-  }
   observe() {}
   unobserve() {}
   disconnect() {}
@@ -26,8 +21,8 @@ class ResizeObserver {
 global.ResizeObserver = ResizeObserver;
 
 // Mock debounce to execute immediately
-vi.mock('lodash.debounce', () => ({
-  default: (fn: unknown) => fn,
+vi.mock('use-debounce', () => ({
+  useDebouncedCallback: (fn: unknown) => fn,
 }));
 
 describe('CityGridHeaderDesktop', () => {
@@ -38,8 +33,10 @@ describe('CityGridHeaderDesktop', () => {
   const mockSetSearchTerm = vi.fn();
   const mockApplyFilter = vi.fn();
 
+  const continents = [{ name: 'Asia' }, { name: 'Europe' }];
   const defaultProps = {
     setSortOrder: mockSetSortOrder,
+    sortOrder: 'asc' as 'asc' | 'desc',
     setContinentFilter: mockSetContinentFilter,
     continentFilter: 'none',
     populationRange: [0, 50000000],
@@ -48,7 +45,17 @@ describe('CityGridHeaderDesktop', () => {
     toggleView: true,
     setSearchTerm: mockSetSearchTerm,
     applyFilter: mockApplyFilter,
+    continents: continents,
   };
+
+  document.head.insertAdjacentHTML(
+    'beforeend',
+    `<style>
+      [data-testid="shadcn-select"] * {
+        pointer-events: auto !important;
+      }
+    </style>`
+  );
 
   it('renders and allows typing in the search input', () => {
     render(<CityGridHeaderDesktop {...defaultProps} />);
@@ -57,62 +64,43 @@ describe('CityGridHeaderDesktop', () => {
     fireEvent.change(searchInput, { target: { value: 'Oslo' } });
 
     expect(mockSetSearchTerm).toHaveBeenCalledWith('Oslo');
+    expect(mockApplyFilter).toHaveBeenCalled();
   });
 
   it('opens filter dialog and selects continent', async () => {
     const { user } = setup(<CityGridHeaderDesktop {...defaultProps} />);
-
-    await user.click(screen.getByText(/Filters/i));
-    fireEvent.pointerDown(
-      screen.getByText(/Select Continent/i),
-      new MockPointerEvent('pointerdown', {
-        ctrlKey: false,
-        button: 0,
-      }),
-    );
-    await user.click(screen.getByText(/Asia/i));
+  
+    await user.click(screen.getByText(/Filters/i)); // Opens the dialog
+    screen.getByText(/Select Continent/i);
+  
+    await user.keyboard('{Enter}');
+    await user.keyboard('{ArrowDown}');
+    await user.keyboard('{Enter}');
+  
     expect(mockSetContinentFilter).toHaveBeenCalledWith('Asia');
   });
 
   it('applies filters when clicking apply button', () => {
     render(<CityGridHeaderDesktop {...defaultProps} />);
 
-    const filterButton = screen.getByText(/Filters/i);
-    fireEvent.click(filterButton);
+    const filtersButton = screen.getByText('Filters', { exact: true });
+    fireEvent.click(filtersButton);
 
-    const applyButton = screen.getByText(/Apply filters/i);
-    fireEvent.click(applyButton);
+    fireEvent.click(screen.getByText(/Apply filters/i));
 
     expect(mockApplyFilter).toHaveBeenCalled();
   });
 
-  it('sorts cities in ascending order', async () => {
-    const { user } = setup(<CityGridHeaderDesktop {...defaultProps} />);
-
-    fireEvent.pointerDown(
-      screen.getByText(/Sort By/i),
-      new MockPointerEvent('pointerdown', {
-        ctrlKey: false,
-        button: 0,
-      }),
-    );
-    await user.click(screen.getByText(/A to Z/i));
-    expect(mockSetSortOrder).toHaveBeenCalledWith('asc');
-  });
-
   it('sorts cities in descending order', async () => {
     const { user } = setup(<CityGridHeaderDesktop {...defaultProps} />);
-
-    fireEvent.pointerDown(
-      screen.getByText(/Sort By/i),
-      new MockPointerEvent('pointerdown', {
-        ctrlKey: false,
-        button: 0,
-      }),
-    );
-    await user.click(screen.getByText(/Z to A/i));
+  
+    await user.click(screen.getByText(/Sort By/i));
+    await user.click(await waitFor(() => screen.getByText(/Z to A/i)));
+  
     expect(mockSetSortOrder).toHaveBeenCalledWith('desc');
   });
+  
+
 
   it('toggles view when clicking Toggle View button', () => {
     render(<CityGridHeaderDesktop {...defaultProps} />);

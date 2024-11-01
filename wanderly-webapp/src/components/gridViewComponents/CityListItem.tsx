@@ -2,11 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '../ui/button';
 import { City } from '@/types/city';
 
-interface CityListItemProps {
-  city: City;
-}
-
-const CityListItem = ({ city }: CityListItemProps) => {
+const CityListItem = ({ city }: {city: City;}) => {
   const navigate = useNavigate();
   const handleButtonClick = () => {
     navigate(`/project2/${city.name}`);
