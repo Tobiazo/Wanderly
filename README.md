@@ -1,6 +1,7 @@
 # Wanderly
-[Link to project](http://it2810-01.idi.ntnu.no/project2/) 
-http://it2810-01.idi.ntnu.no/project2/
+
+[Link to project:](http://it2810-01.idi.ntnu.no/project2/)
+<http://it2810-01.idi.ntnu.no/project2/>
 
 ![App frontpage](frontpage.png)
 
@@ -31,7 +32,7 @@ To begin working with the webapp, follow these steps:
    cd wanderly-webapp
    ```
 
-2. Check Node version: make sure you are using Node^20 
+2. Check Node version: make sure you are using Node^20
 
    ```bash
    nvm use 20
@@ -73,7 +74,8 @@ To set up the core backend:
    ```bash
    cd wandercore
    ```
-2. Check Node version: make sure you are using Node^20 
+
+2. Check Node version: make sure you are using Node^20
 
    ```bash
    nvm use 20
@@ -87,9 +89,11 @@ To set up the core backend:
    ```
 
 4. Start the database:
+
    ```bash
    docker compose up -d
    ```
+
 5. Migrate the database:
 
    ```bash
@@ -132,13 +136,13 @@ We held weekly meetings for collaboration and alignment, adding extra sessions a
 
 ### Challenges and improvements
 
-For our next iteration we want to focus on improving our existing work and thoroughly test our application. Also we want to be more proactive on reviewing and merging pull requests to avoid large merge conflict. 
+For our next iteration we want to focus on improving our existing work and thoroughly test our application. Also we want to be more proactive on reviewing and merging pull requests to avoid large merge conflict.
 
 ### Reflection
 
 Overall, we're proud of our progress. For the next sprint, we’ll focus on cleaning up our code base, implementing more testing, and work on our received feedback. Most importantly we want to make sure that what we have made so far, is "perfect" instead of implementing a bunch of new features.
 
-### Roadmap:
+### Roadmap
 
 &check; Frontpage with typewriter effect
 
@@ -164,10 +168,14 @@ Overall, we're proud of our progress. For the next sprint, we’ll focus on clea
 
 &cross; (Tests)
 
-## Further Reading:
+## Further Reading
 
 You can read more about the modules in the README.md file in each module. For documentaions about tech choices and justifications see the backend (wandercore) and frontend(wanderly-webapp) READMEs.
 
 - wandercore documentation: [README.md](/wandercore/README.md)
 
 - wanderly-webapp documentation: [README.md](/wanderly-webapp/README.md)
+
+## Sustainabilty
+
+We are using Redux as a state management tool, wich lets us do less requests, and store the data we are fetching.

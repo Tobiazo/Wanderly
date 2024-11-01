@@ -1,6 +1,6 @@
 # Wandercore
 
-**Docker** is provided to run the database. Ensure you have docker and docker-compose installed: https://docs.docker.com/engine/install/
+**Docker** is provided to run the database. Ensure you have docker and docker-compose [installed](https://docs.docker.com/engine/install/) <https://docs.docker.com/engine/install/>
 
 Alternatively you can install mariadb in some other way. If you choose this alternative, make sure to change the enviroment variables appropriately
 
@@ -8,7 +8,7 @@ The provided docker-compose file is only to be used in development enviroments. 
 
 ---
 
-### Core Setup
+## Core Setup
 
 To set up the core backend:
 
@@ -32,9 +32,11 @@ To set up the core backend:
    ```
 
 4. Start the database:
+
    ```bash
    docker compose up -d
    ```
+
 5. Migrate the database:
 
    ```bash
@@ -77,14 +79,14 @@ GraphQL was a requirement for our project. It's integration with express is well
 
 ### Lucia Auth
 
-We are using Lucia Auth as a helper library for user authentication. We are using database sessions rather than JSON Web Tokens as this gives more control over the authenticated users, mainly due to the fact that we are able to invalidate sessions immediately rather than having a token that is valid for a set amount of time. 
+We are using Lucia Auth as a helper library for user authentication. We are using database sessions rather than JSON Web Tokens as this gives more control over the authenticated users, mainly due to the fact that we are able to invalidate sessions immediately rather than having a token that is valid for a set amount of time.
 
 ## GraphQL Query Specification
 
 GraphQL only uses one endpoint, /graphql.
 Queries are submitted to the server using the POST method.
 
-### Root Queries:
+### Root Queries
 
 ### `user`
 
@@ -118,27 +120,27 @@ query {
 
 ```json
 {
-	"data": {
-		"user": {
-			"username": "johndoe",
-			"visitedCity": [
-				{
-					"name": "Paris",
-					"country": {
-						"name": "France"
-					}
-				}
-			],
-			"wantToVisitCity": [
-				{
-					"name": "Tokyo",
-					"country": {
-						"name": "Japan"
-					}
-				}
-			]
-		}
-	}
+  "data": {
+    "user": {
+      "username": "johndoe",
+      "visitedCity": [
+        {
+          "name": "Paris",
+          "country": {
+            "name": "France"
+          }
+        }
+      ],
+      "wantToVisitCity": [
+        {
+          "name": "Tokyo",
+          "country": {
+            "name": "Japan"
+          }
+        }
+      ]
+    }
+  }
 }
 ```
 
@@ -150,11 +152,11 @@ Returns `CityType`
 
 Fetches details of a specific city based on its name. This query is useful for retrieving detailed information on one city by name.
 
-#### Arguments
+#### Argument
 
 - `name` (String, required): The name of the city to retrieve.
 
-#### Example Query
+#### Example Query with argument
 
 ```json
 query {
@@ -175,26 +177,26 @@ query {
 }
 ```
 
-#### Example Response
+#### Example Response of Query with argument
 
 ```json
 {
-	"data": {
-		"city": {
-			"name": "Tokyo",
-			"latitude": 35.6895,
-			"longitude": 139.6917,
-			"inhabitants": 13929286,
-			"description": "Capital of Japan",
-			"country": {
-				"name": "Japan",
-				"isocode": "JP"
-			},
-			"continent": {
-				"name": "Asia"
-			}
-		}
-	}
+  "data": {
+    "city": {
+      "name": "Tokyo",
+      "latitude": 35.6895,
+      "longitude": 139.6917,
+      "inhabitants": 13929286,
+      "description": "Capital of Japan",
+      "country": {
+        "name": "Japan",
+        "isocode": "JP"
+      },
+      "continent": {
+        "name": "Asia"
+      }
+    }
+  }
 }
 ```
 
@@ -216,7 +218,7 @@ The `cities` query allows you to retrieve a list of cities with optional filteri
 - `countryId` (String): Optional. Filter cities by the country they belong to.
 - `continentId` (String): Optional. Filter cities by the continent they are located in (via country relationship).
 
-#### Example Query
+#### Example Query With Arguments
 
 ```json
 query {
@@ -241,28 +243,28 @@ query {
 }
 ```
 
-#### Example Response:
+#### Example Response With Arguments
 
 ```json
 {
-	"data": {
-		"cities": [
-			{
-				"name": "Paris",
-				"latitude": 48.8566,
-				"longitude": 2.3522,
-				"inhabitants": 2148000,
-				"description": "Capital of France",
-				"country": {
-					"name": "France",
-					"isocode": "fr"
-				},
-				"continent": {
-					"name": "Europe"
-				}
-			}
-		]
-	}
+  "data": {
+    "cities": [
+      {
+        "name": "Paris",
+        "latitude": 48.8566,
+        "longitude": 2.3522,
+        "inhabitants": 2148000,
+        "description": "Capital of France",
+        "country": {
+          "name": "France",
+          "isocode": "fr"
+        },
+        "continent": {
+          "name": "Europe"
+        }
+      }
+    ]
+  }
 }
 ```
 
@@ -274,7 +276,7 @@ Returns CountryType [ ]
 
 Retrieves a list of all countries.
 
-#### Example Query:
+#### Example Query of Countries
 
 ```json
 query {
@@ -289,28 +291,28 @@ query {
 
 ```
 
-#### Example Response:
+#### Example Response of Countries
 
 ```json
 {
-	"data": {
-		"countries": [
-			{
-				"name": "France",
-				"isocode": "FR",
-				"continent": {
-					"name": "Europe"
-				}
-			},
-			{
-				"name": "Japan",
-				"isocode": "JP",
-				"continent": {
-					"name": "Asia"
-				}
-			}
-		]
-	}
+  "data": {
+    "countries": [
+      {
+        "name": "France",
+        "isocode": "FR",
+        "continent": {
+          "name": "Europe"
+        }
+      },
+      {
+        "name": "Japan",
+        "isocode": "JP",
+        "continent": {
+          "name": "Asia"
+        }
+      }
+    ]
+  }
 }
 ```
 
@@ -320,7 +322,7 @@ query {
 
 Returns ContinentsType [ ]
 
-#### Example Query:
+#### Example Query of Continents
 
 ```json
 query{
@@ -334,28 +336,28 @@ query{
 }
 ```
 
-#### Example Response:
+#### Example Response of Continents
 
 ```json
 {
-	"data": {
-		"continents": [
-			{
-				"name": "Europe",
-				"countries": [
-					{ "name": "France", "isocode": "FR" },
-					{ "name": "Germany", "isocode": "DE" }
-				]
-			},
-			{
-				"name": "Asia",
-				"countries": [
-					{ "name": "China", "isocode": "CN" },
-					{ "name": "Japan", "isocode": "JP" }
-				]
-			}
-		]
-	}
+  "data": {
+    "continents": [
+      {
+        "name": "Europe",
+        "countries": [
+          { "name": "France", "isocode": "FR" },
+          { "name": "Germany", "isocode": "DE" }
+        ]
+      },
+      {
+        "name": "Asia",
+        "countries": [
+          { "name": "China", "isocode": "CN" },
+          { "name": "Japan", "isocode": "JP" }
+        ]
+      }
+    ]
+  }
 }
 ```
 
@@ -393,6 +395,7 @@ The `ContinentType` defines the structure of a Continent object in the GraphQL s
 - `countries` ([CountryType]): A list of countries within the continent. This is resolved by fetching countries where the continentId matches the name of the continent.
 
 ---
+
 ### CountryType
 
 The `CountryType` defines the structure of a `Country` object in the GraphQL schema.
@@ -406,25 +409,30 @@ The `CountryType` defines the structure of a `Country` object in the GraphQL sch
 - `cities` ([CityType]): A list of cities that are within the country. Resolved by matching the countryId of each city to the name of the country.
 
 ---
+
 ### SessionType
 
 The `SessionType` defines the structure of a `Session` object in the GraphQL schema, representing a user's login session.
 
 #### Fields on SessionType
+
 - `id` (String): The unique identifier for the session.
 - `userId` (String): The ID of the user associated with the session.
 - `expiresAt` (String): The timestamp when the session expires.
 - `user` (UserType): The user associated with the session, resolved via userId.
 
 ---
+
 ### UserType
 
 The `UserType` defines the structure of a `User` object in the GraphQL schema, representing a user with details about their cities and sessions.
 
 #### Fields on UserType
+
 - `username` (String): The username of the user.
 - `id` (String): The unique identifier for the user.
 - `visitedCity` ([CityType]): A list of cities that the user has visited.
 - `wantToVisitCity` ([CityType]): A list of cities that the user wants to visit.
 - `session` ([SessionType]): A list of sessions associated with the user.
+
 ---
