@@ -4,7 +4,7 @@ import Footer from './components/Footer';
 
 const Layout = () => {
   return (
-    <div className="min-h-screen font-sans antialiased">
+    <div className="min-h-screen antialiased font-outfit">
       <header className="fixed z-30 w-full">
         <Navbar />
       </header>

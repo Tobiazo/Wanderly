@@ -13,14 +13,11 @@ const Profile = () => {
   });
 
   const countriesVisited = user?.visitedCity.map((city) => city.country);
-  const displayVisited = countriesVisited?.map((element) => {
-    return { country: element.isocode, value: ' - Visited' };
-  });
 
   useEffect(() => {
-    if (!user || !countriesVisited || !displayVisited) return;
+    if (!user || !countriesVisited) return;
 
-    const total = displayVisited.length;
+    const total = countriesVisited.length;
 
     const byContinent = countriesVisited.reduce(
       (acc, country) => {
@@ -39,9 +36,9 @@ const Profile = () => {
       byContinent,
       percentage: parseFloat(percentage),
     });
-  }, [user, countriesVisited, displayVisited]);
+  }, [user, countriesVisited]);
 
-  if (!user) return <>You are not logged in</>;
+  // if (!user) return <>You are not logged in</>;
   return (
     <div className="min-h-screen relative text-center mx-auto ">
       <Navbar isBlack />
@@ -49,7 +46,7 @@ const Profile = () => {
       <div className="justify-center text-center px-20 pt-10">
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg font-bold"> Your Statistics</CardTitle>
+            <CardTitle className="text-lg font-bold">Your Statistics</CardTitle>
           </CardHeader>
           <CardContent>
             <p>Total Countries Visited: {stats.total}</p>
@@ -60,7 +57,7 @@ const Profile = () => {
       <div className="flex flex-col lg:flex-row align-center justify-center mt-4">
         <div className="overflow-x-auto w-full flex justify-center">
           <div className="whitespace-nowrap w-screen lg:w-auto">
-            <ProfileMap countries={displayVisited} />
+            <ProfileMap countries={countriesVisited} />
           </div>
         </div>
       </div>

@@ -21,7 +21,6 @@ function App() {
   return (
     <div className="flex flex-col w-full">
       <section className="relative w-full h-screen">
-        {/* Crossfade Image Component with Tailwind applied */}
         <CrossfadeImage
           src={imageArray[bgIndex]}
           duration={200}
@@ -31,7 +30,6 @@ function App() {
           containerClass="absolute top-0 left-0 w-full h-full z-[-1]"
         />
 
-        {/* Positioned text (absolute to avoid shifting content) */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-6xl text-white font-outfit z-10 md:top-auto md:bottom-72 md:left-24 md:translate-x-0 md:translate-y-0">
           <div className="flex flex-col md:flex-row items-center">
             <p className="mr-2">Discover</p>
@@ -46,7 +44,6 @@ function App() {
           </div>
         </div>
 
-        {/* Positioned button */}
         <div className="absolute top-2/3 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 md:top-auto md:bottom-48 md:left-24 md:translate-x-0 md:translate-y-0">
           <Button
             asChild
