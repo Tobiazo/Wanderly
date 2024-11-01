@@ -18,7 +18,7 @@ const CityListItem = ({ city }: CityListItemProps) => {
       <div
         className="top-0 left-0 w-1/4 h-full bg-cover rounded-xl rounded-tr-none rounded-br-none"
         style={{
-          backgroundImage: `url('${city.image || '/goldenGateBridge.jpg'}')`,
+          backgroundImage: `url('${city.image || '/project2/goldenGateBridge.jpg'}')`,
         }}
       ></div>
       <div className="w-3/4 p-3 flex flex-col">

@@ -8,8 +8,8 @@ const SignupPage = () => {
   return (
     <article className="overflow-hidden h-screen">
       <img
-        alt="City nightscape"
-        src={'/login_bg.jpg'}
+        alt="Landscape"
+        src={'/project2/login_bg.jpg'}
         className="absolute top-0 left-0 w-auto min-w-full h-full object-cover opacity-80 scale-115 -z-10"
       />
       <div className="flex h-screen items-center justify-center w-full">
