@@ -122,7 +122,7 @@ const GlobePage = () => {
         <Globe
           key={windowSize}
           ref={globeRef}
-          globeImageUrl={'/earth-blue-marble.jpg'}
+          globeImageUrl={'/project2/earth-blue-marble.jpg'}
           labelsData={destinations}
           labelText="name"
           labelSize={1.5}
@@ -162,10 +162,10 @@ const GlobePage = () => {
           }}
         >
           <SelectTrigger className="bg-black text-white px-4 py-2 rounded-md shadow-md w-full">
-            {selectedCountry?.name || (isLoggedIn ? 'Your wishlist' : 'Select Destination')}
+            {selectedCountry?.name || (isLoggedIn ? 'Your Want To Visit' : 'Select Destination')}
           </SelectTrigger>
           <SelectContent className="bg-black text-white">
-            <SelectItem value="reset">{isLoggedIn ? 'Your Wishlist' : 'Select Destination'}</SelectItem>
+            <SelectItem value="reset">{isLoggedIn ? 'Your Want To Visit' : 'Select Destination'}</SelectItem>
             {destinations.map((city) => (
               <SelectItem key={city.name} value={city.name}>
                 {city.name}
