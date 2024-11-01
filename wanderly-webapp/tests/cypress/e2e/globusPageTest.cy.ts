@@ -5,6 +5,6 @@ describe('Globus Test', () => {
     cy.visit('http://localhost:5173/project2/globe');
     cy.contains('Globus').click();
     cy.url().should('include', '/globe');
-    cy.contains('Your wishlist');
+    cy.contains('Select Destination');
   });
 });

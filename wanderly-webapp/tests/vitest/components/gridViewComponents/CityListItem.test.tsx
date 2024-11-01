@@ -12,7 +12,7 @@ describe('CityListItem', () => {
     longitude: 10.7522,
     description: 'A beautiful city in Norway.',
     innhabitants: 600000,
-    country: { name: 'Norway' },
+    country: { name: 'Norway', isocode: 'NO', continentId: 'EU' },
     continent: { name: 'Europe' },
     image:
       'https://nationalparks-15bc7.kxcdn.com/images/parks/beijing-great-wall/20210207172418-China%27s%20Great%20Wall%20national%20park%20area.jpg?width=1170&height=360',
