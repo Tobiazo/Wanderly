@@ -58,7 +58,8 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
   }, 200);
 
   return (
-    <div className="flex md:hidden flex-row items-center space-x-2 w-3/4 my-2">
+    <div className="flex md:hidden flex-row items-center space-x-2 w-3/4 my-2" data-testid="mobile-header">
+      {/* Search */}
       <Input
         type="query"
         placeholder="Search"

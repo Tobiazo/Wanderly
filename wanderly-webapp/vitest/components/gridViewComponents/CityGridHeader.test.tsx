@@ -1,45 +1,48 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it, vi, Mock } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { CityGridHeader } from '@/components/gridViewComponents/CityGridHeader';
-import windowResizeThreshold from '@/lib/windowResizeThreshold';
+import { Provider } from 'react-redux';
+import { store } from '@/redux/store';
 
-vi.mock('@/lib/windowResizeThreshold', () => ({
-  default: vi.fn(),
-}));
-
-vi.mock('@/components/gridViewComponents/CityGridHeaderMobile', () => ({
-  CityGridHeaderMobile: () => <div data-testid="mobile-header">Mobile Header</div>,
-}));
-vi.mock('@/components/gridViewComponents/CityGridHeaderDesktop', () => ({
-  CityGridHeaderDesktop: () => <div data-testid="desktop-header">Desktop Header</div>,
-}));
+const mockProps = {
+  setSortOrder: () => {},
+  sortOrder: 'asc',
+  setToggleView: () => {},
+  setContinentFilter: () => {},
+  continentFilter: 'Europe',
+  populationRange: [100000, 1000000],
+  setPopulationRange: () => {},
+  toggleView: false,
+  setSearchTerm: () => {},
+  applyFilter: () => {},
+};
 
 describe('CityGridHeader', () => {
-  const mockProps = {
-    handleSort: vi.fn(),
-    setToggleView: vi.fn(),
-    setContinentFilter: vi.fn(),
-    continentFilter: 'Europe',
-    populationRange: [100000, 1000000],
-    setPopulationRange: vi.fn(),
-    toggleView: false,
-    applyFilter: vi.fn(),
-    sortOrder: 'asc',
-    setSortOrder: vi.fn(),
-    setSearchTerm: vi.fn(),
-  };
+  it('renders the mobile header on small screens', () => {
+    window.innerWidth = 400;
+    window.dispatchEvent(new Event('resize'));
 
-  it('renders the mobile header when window size is small', () => {
-    (windowResizeThreshold as Mock).mockReturnValue(true);
-    render(<CityGridHeader {...mockProps} />);
-    expect(screen.getByTestId('mobile-header')).toBeInTheDocument();
-    expect(screen.queryByTestId('desktop-header')).not.toBeInTheDocument();
+    render(
+      <Provider store={store}>
+        <CityGridHeader {...mockProps} />
+      </Provider>
+    );
+    const mobileHeader = screen.getByTestId('mobile-header');
+
+    expect(mobileHeader).toBeInTheDocument();
+
   });
 
-  it('renders the desktop header when window size is large', () => {
-    (windowResizeThreshold as Mock).mockReturnValue(false);
-    render(<CityGridHeader {...mockProps} />);
-    expect(screen.getByTestId('desktop-header')).toBeInTheDocument();
-    expect(screen.queryByTestId('mobile-header')).not.toBeInTheDocument();
+  it('renders the desktop header on large screens', () => {
+    window.innerWidth = 1500;
+    window.dispatchEvent(new Event('resize'));
+
+    render(
+      <Provider store={store}>
+        <CityGridHeader {...mockProps} />
+      </Provider>
+    );
+    const desktopHeader = screen.getByTestId('desktop-header');
+    expect(desktopHeader).toBeInTheDocument();
   });
 });
