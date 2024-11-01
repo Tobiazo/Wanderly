@@ -65,7 +65,6 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
 
   return (
     <div className="md:flex hidden items-center space-x-2 w-3/4">
-      {/* Search */}
       <Input
         placeholder="Search"
         className="w-full"
@@ -73,8 +72,6 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
           debounce(e.target.value);
         }}
       />
-
-      {/* Filters */}
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>
           <Button variant="outline">Filters</Button>
@@ -84,7 +81,6 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
             <DialogTitle>Filter Options</DialogTitle>
           </DialogHeader>
           <div className="mt-1 mb-3">
-            {/* Continent Filter */}
             <Label className="p-1"> Continent </Label>
             <Select onValueChange={setContinentFilter}>
               <SelectTrigger className="mb-4 mt-2">
@@ -108,7 +104,6 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
               <Label> Population </Label>
             </div>
             <div className="my-8">
-              {/* Population Filter */}
               <DualRangeSlider
                 className="w-5/6 m-auto"
                 label={(value) => value}
@@ -131,8 +126,6 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
           </DialogFooter>
         </DialogContent>
       </Dialog>
-
-      {/* Sorting */}
       <Select onValueChange={setSortOrder}>
         <SelectTrigger className="m-2 max-w-24">
           <SelectValue placeholder={'Sort By'} />
@@ -145,8 +138,6 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
           </SelectGroup>
         </SelectContent>
       </Select>
-
-      {/* Change of View */}
       <Button className="m-2" onClick={() => setToggleView(!toggleView)}>
         Toggle View
       </Button>

@@ -8,9 +8,9 @@ export type City = {
   country: {
     name: string;
     isocode: string;
-  };
-  continent: {
-    name: string;
+    continent: {
+      name: string;
+    };
   };
 };
 

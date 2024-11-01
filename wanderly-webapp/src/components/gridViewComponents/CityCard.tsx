@@ -1,5 +1,4 @@
 import { useNavigate } from 'react-router-dom';
-import '../../index.css';
 import { Button } from '../ui/button';
 import { City } from '@/types/city';
 

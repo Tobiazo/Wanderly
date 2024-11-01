@@ -1,5 +1,5 @@
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { LoginForm } from './loginForm';
+import { LoginForm } from '@/components/login/loginForm';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { pathUrl } from '@/lib/utils';

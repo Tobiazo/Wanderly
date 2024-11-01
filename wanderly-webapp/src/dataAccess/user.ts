@@ -20,6 +20,7 @@ export const verifyUser = async () => {
         longitude
         name
         country {
+        continent
         name
         isocode
         }
