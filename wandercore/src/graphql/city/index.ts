@@ -27,22 +27,5 @@ export const CityType: GraphQLObjectType = new GraphQLObjectType({
         });
       },
     },
-    continent: {
-      type: ContinentType,
-      resolve: async (city) => {
-        const country = await prisma.country.findUnique({
-          where: { name: city.countryId },
-          select: { continentId: true },
-        });
-
-        if (country?.continentId) {
-          return await prisma.continent.findUnique({
-            where: { name: country.continentId },
-          });
-        }
-
-        return null;
-      },
-    },
   }),
 });

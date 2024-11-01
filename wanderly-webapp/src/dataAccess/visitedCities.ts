@@ -25,6 +25,7 @@ export const updateVisitedCity = async (cityName: string) => {
           country{
           name
           isocode
+          continentId
         }
           latitude
           longitude
