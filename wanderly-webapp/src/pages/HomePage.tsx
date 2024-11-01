@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 import { Element, Link as ScrollLink } from 'react-scroll';
 
 function App() {
-  const imageArray = ['/iceland.jpg', '/norway.jpg', '/india.jpg'];
+  const imageArray = ['/project2/iceland.jpg', '/project2/norway.jpg', '/project2/india.jpg'];
   const textArray = ['Iceland', 'Norway', 'India'];
   const [bgIndex, setBgIndex] = useState(0);
 
