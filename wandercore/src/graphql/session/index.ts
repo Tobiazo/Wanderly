@@ -1,9 +1,9 @@
-import { GraphQLObjectType, GraphQLString } from 'graphql';
-import { prisma } from '@/db';
-import { UserType } from '../user';
+import { GraphQLObjectType, GraphQLString } from "graphql";
+import { prisma } from "@/db";
+import { UserType } from "../user";
 
 export const SessionType: GraphQLObjectType = new GraphQLObjectType({
-  name: 'Session',
+  name: "Session",
   fields: () => ({
     id: { type: GraphQLString },
     userId: { type: GraphQLString },

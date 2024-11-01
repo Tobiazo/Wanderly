@@ -24,7 +24,7 @@ export const UserType: GraphQLObjectType = new GraphQLObjectType({
       resolve: (user) => {
         if (!user || !user.id) {
           throw new Error(
-            "User ID is required to fetch cities the user wants to visit."
+            "User ID is required to fetch cities the user wants to visit.",
           );
         }
         return prisma.city.findMany({

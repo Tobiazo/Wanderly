@@ -1,15 +1,15 @@
-import { PrismaAdapter } from '@lucia-auth/adapter-prisma';
-import { Lucia, Session, User as LuciaUser } from 'lucia';
-import { prisma as db } from '@/db';
-import { User } from '@prisma/client';
-import { Request, Response } from 'express';
+import { PrismaAdapter } from "@lucia-auth/adapter-prisma";
+import { Lucia, Session, User as LuciaUser } from "lucia";
+import { prisma as db } from "@/db";
+import { User } from "@prisma/client";
+import { Request, Response } from "express";
 
 const adapter = new PrismaAdapter(db.session, db.user);
 
 export const lucia = new Lucia(adapter, {
   sessionCookie: {
     attributes: {
-      secure: process.env.NODE_ENV === 'production',
+      secure: process.env.NODE_ENV === "production",
     },
   },
   getUserAttributes: (attributes) => {
@@ -21,7 +21,7 @@ export const lucia = new Lucia(adapter, {
 
 const auth = async (
   req: Request,
-  res: Response
+  res: Response,
 ): Promise<
   { user: LuciaUser; session: Session } | { user: null; session: null }
 > => {
@@ -40,7 +40,7 @@ const auth = async (
     res.cookie(
       sessionCookie.name,
       sessionCookie.value,
-      sessionCookie.attributes
+      sessionCookie.attributes,
     );
   }
   if (!result.session) {
@@ -48,16 +48,16 @@ const auth = async (
     res.cookie(
       sessionCookie.name,
       sessionCookie.value,
-      sessionCookie.attributes
+      sessionCookie.attributes,
     );
   }
 
   return result;
 };
 
-declare module 'lucia' {
+declare module "lucia" {
   interface Register {
     Lucia: typeof lucia;
-    DatabaseUserAttributes: Omit<User, 'id'>;
+    DatabaseUserAttributes: Omit<User, "id">;
   }
 }
