@@ -1,43 +1,28 @@
 # Wanderly
 
-![App frontpage](app.png)
+[Link to project:](http://it2810-01.idi.ntnu.no/project2/)
+<http://it2810-01.idi.ntnu.no/project2/>
+
+![App frontpage](frontpage.png)
 
 Wanderly is an app designed to help people discover new locations, and collect visited ones.
 
 The front-end is written in react/typescript with vite, and the backend is built using express, typescript, prisma, and serves a graphQL api.
-
-## Roadmap:
-
-&check; Frontpage with typewriter effect
-
-&check; Grid display of locations
-
-&check; Interactive globe with markers and trajectories
-
-&cross; Mobile adaptive CSS
-
-&cross; Login
-
-&cross; Detail page about cities
-
-&cross; Comments and reviews
-
-&cross; "Your" page with favorite locations
-
-&cross; (Tests)
 
 ## Getting Started - Requirements
 
 **Node Version**: `22`  
 **Package Manager**: `npm`
 
-**Docker** is provided to run the database. Ensure you have docker and docker-compose installed: https://docs.docker.com/engine/install/
+**Docker** is provided to run the database. Ensure you have docker and docker-compose [installed](https://docs.docker.com/engine/install/).
 
 Alternatively you can install mariadb in some other way. If you choose this alternative, make sure to change the enviroment variables appropriately
 
 The provided docker-compose file is only to be used in development enviroments. Make sure to create your own enviroment file if you are deploying to a production enviroment.
 
-### Webapp Setup
+---
+
+### WebApp Setup
 
 To begin working with the webapp, follow these steps:
 
@@ -47,13 +32,20 @@ To begin working with the webapp, follow these steps:
    cd wanderly-webapp
    ```
 
-2. Install the necessary packages:
+2. Check Node version: make sure you are using Node^20
+
+   ```bash
+   nvm use 20
+   or equivalent
+   ```
+
+3. Install the necessary packages:
 
    ```bash
    npm install
    ```
 
-3. Start the development server:
+4. Start the development server:
 
    ```bash
    npm run dev
@@ -65,7 +57,7 @@ To begin working with the webapp, follow these steps:
    npm run build
    ```
 
-4. To ensure code quality, run **eslint** and **prettier** with:
+5. To ensure code quality, run **eslint** and **prettier** with:
 
    ```bash
    npm run lint
@@ -83,29 +75,38 @@ To set up the core backend:
    cd wandercore
    ```
 
-2. Install the necessary packages:
+2. Check Node version: make sure you are using Node^20
+
+   ```bash
+   nvm use 20
+   or equivalent
+   ```
+
+3. Install the necessary packages:
 
    ```bash
    npm install
    ```
 
-3. Start the database:
+4. Start the database:
+
    ```bash
    docker compose up -d
    ```
-4. Migrate the database:
+
+5. Migrate the database:
 
    ```bash
    npm run prisma:migrate
    ```
 
-5. Seed the database with dummy data:
+6. Seed the database with dummy data:
 
    ```bash
    npm run prisma:seed
    ```
 
-6. Run the backend server:
+7. Run the backend server:
 
    ```bash
    npm run dev
@@ -123,7 +124,7 @@ Wanderly was created from an idea of a tool we’d love to use ourselves. We env
 
 ### Design
 
-We began with a "crazy eights" brainstorming session to rapidly explore design ideas. This method allowed us to create and iterate on diverse concepts, which we then refined into our final design.
+We began with a "crazy eights" brainstorming session to rapidly explore design ideas. This method allowed us to create and iterate on diverse concepts, which we then refined into our final design. This is also a method we have used throughout the project to brainstorm on further ideas and new features.
 
 ### Project Management
 
@@ -133,18 +134,48 @@ We created issues and linked PRs to them, ensuring traceability and clear object
 
 We held weekly meetings for collaboration and alignment, adding extra sessions as deadlines approached. These sessions allowed us to address blockers early and adapt our roadmap as needed.
 
-### Challenges
+### Challenges and improvements
 
-Team members were occasionally unavailable due to vacations, which led to minor communication gaps. To address this in future sprints, we plan to ensure better task delegation and proactive updates when team availability changes.
+For our next iteration we want to focus on improving our existing work and thoroughly test our application. Also we want to be more proactive on reviewing and merging pull requests to avoid large merge conflict.
 
 ### Reflection
 
-Overall, we're proud of our progress. For the next sprint, we’ll focus on improving communication to ensure even smoother collaboration.
+Overall, we're proud of our progress. For the next sprint, we’ll focus on cleaning up our code base, implementing more testing, and work on our received feedback. Most importantly we want to make sure that what we have made so far, is "perfect" instead of implementing a bunch of new features.
 
-## Further Reading:
+### Roadmap
 
-You can read more about the modules in the README.md file in each module. For documentaions about tech choices and justifications see the backend and frontend READMEs.
+&check; Frontpage with typewriter effect
+
+&check; Grid display of locations
+
+&check; Interactive globe with markers and trajectories
+
+&check; Mobile adaptive CSS
+
+&check; Login
+
+&check; Detail page about cities
+
+&cross; Comments and reviews
+
+&check; "Your" page with favorite locations
+
+&cross; Globe that filters on "Visited" and "Want to Visit"
+
+&cross; Improve detail page about cities
+
+&cross; Improve "Your" page with favorite locations
+
+&cross; (Tests)
+
+## Further Reading
+
+You can read more about the modules in the README.md file in each module. For documentaions about tech choices and justifications see the backend (wandercore) and frontend(wanderly-webapp) READMEs.
 
 - wandercore documentation: [README.md](/wandercore/README.md)
 
 - wanderly-webapp documentation: [README.md](/wanderly-webapp/README.md)
+
+## Sustainabilty
+
+We are using Redux as a state management tool, wich lets us do less requests, and store the data we are fetching.
