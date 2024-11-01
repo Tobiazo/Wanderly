@@ -53,7 +53,7 @@ export async function getCities(
         minInhabitants: ${minInhabitants},
         maxInhabitants: ${maxInhabitants},
         orderBy: "${sortOrder}",
-        ${searchTerm === '' && `searchTerm: "${searchTerm}"`}
+        searchTerm: "${searchTerm || ''}"
         )
         {
           name
