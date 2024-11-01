@@ -50,7 +50,7 @@ const DestinationPage = () => {
       <article className="min-h-screen relative bg-black/85">
         <div className="z-30 relative">
           <Button
-            className="m-5 shadow-md relative z-30 bg-white/90 font-outfit cursor-pointer hover:bg-accent2"
+            className="m-2 shadow-md relative z-30 bg-white/90 font-outfit cursor-pointer hover:bg-accent2"
             variant="ghost"
             onClick={handleButtonClick}
           >
@@ -59,16 +59,16 @@ const DestinationPage = () => {
           </Button>
         </div>
         <img src={city?.image} alt={cityName} className="absolute top-0 left-0 z-20 w-full h-[300px] object-cover" />
-        <div className="mt-[250px] flex flex-row items-center max-w-screen-md mx-auto border-b border-white pb-1">
-          <p className="mr-80 font-outfit font-bold text-3xl text-white ">{cityName}</p>
+        <div className="mt-[250px] flex flex-col items-center max-w-screen-md mx-auto border-b border-white pb-1">
+          <p className=" font-outfit font-bold text-3xl text-white ">{cityName}</p>
 
-          <div className=" flex flex-row ">
+          <div className="flex flex-row items-center">
             <Button
               className="m-2 shadow-md relative z-30 bg-white/80 font-outfit cursor-pointer hover:bg-accent2"
               variant="ghost"
               onClick={handleVisitedButton}
             >
-              {visited ? <FlagOff className="mr-2" /> : <Flag className="mr-2" />}
+              {visited ? <FlagOff className="mr-4" /> : <Flag className="mr-2" />}
               Visited
             </Button>
             <Button
@@ -81,7 +81,7 @@ const DestinationPage = () => {
             </Button>
           </div>
         </div>
-        <div className="mt-5 max-w-screen-md mx-auto">
+        <div className="mt-5 max-w-screen-md mx-auto px-2">
           <section className="flex flex-col space-y-5 ">
             <p className="text-xl font-outfit font-bold text-white border-b border-white pb-1 w-max">Facts:</p>
             <div className="flex flex-row">
@@ -97,7 +97,7 @@ const DestinationPage = () => {
               </p>
             </div>
 
-            <p className="text-xl font-outfit font-bold text-white">About {cityName}:</p>
+            <p className="text-xl font-outfit font-bold text-white  border-b border-white pb-1 w-max">About {cityName}:</p>
             <p className="text-lg font-outfit text-white">{city?.description}</p>
           </section>
         </div>
