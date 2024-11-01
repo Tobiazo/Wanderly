@@ -81,6 +81,14 @@ GraphQL was a requirement for our project. It's integration with express is well
 
 We are using Lucia Auth as a helper library for user authentication. We are using database sessions rather than JSON Web Tokens as this gives more control over the authenticated users, mainly due to the fact that we are able to invalidate sessions immediately rather than having a token that is valid for a set amount of time.
 
+## Authentication
+
+As a user, you should be able to add cities you want to visit and has visited. We are able to this bucause we have an authentication process.
+
+Looking at our mutations, we have a login, logout and signup mutation. The login muatation is currently creating a new user if the user does't already exist. This is per the teachers group (fagstab) request. See the [authentication discussion](/wanderly-webapp/README.md#authentication) for more info. In this block, simply throw an error rather than creating the user. This way, you have to hit the signup muattion to create a new user.
+
+This authentiaction process also alows us to verify the user both on the frontend and in the backend, only allowing certain mutations if you are logged in.
+
 ## GraphQL Query Specification
 
 GraphQL only uses one endpoint, /graphql.
