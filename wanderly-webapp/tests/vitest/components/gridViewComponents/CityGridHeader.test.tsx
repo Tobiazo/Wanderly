@@ -25,12 +25,11 @@ describe('CityGridHeader', () => {
     render(
       <Provider store={store}>
         <CityGridHeader {...mockProps} />
-      </Provider>
+      </Provider>,
     );
     const mobileHeader = screen.getByTestId('mobile-header');
 
     expect(mobileHeader).toBeInTheDocument();
-
   });
 
   it('renders the desktop header on large screens', () => {
@@ -40,7 +39,7 @@ describe('CityGridHeader', () => {
     render(
       <Provider store={store}>
         <CityGridHeader {...mockProps} />
-      </Provider>
+      </Provider>,
     );
     const desktopHeader = screen.getByTestId('desktop-header');
     expect(desktopHeader).toBeInTheDocument();

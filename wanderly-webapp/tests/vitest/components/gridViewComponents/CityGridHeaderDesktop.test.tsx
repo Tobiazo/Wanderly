@@ -54,7 +54,7 @@ describe('CityGridHeaderDesktop', () => {
       [data-testid="shadcn-select"] * {
         pointer-events: auto !important;
       }
-    </style>`
+    </style>`,
   );
 
   it('renders and allows typing in the search input', () => {
@@ -69,14 +69,14 @@ describe('CityGridHeaderDesktop', () => {
 
   it('opens filter dialog and selects continent', async () => {
     const { user } = setup(<CityGridHeaderDesktop {...defaultProps} />);
-  
+
     await user.click(screen.getByText(/Filters/i)); // Opens the dialog
     screen.getByText(/Select Continent/i);
-  
+
     await user.keyboard('{Enter}');
     await user.keyboard('{ArrowDown}');
     await user.keyboard('{Enter}');
-  
+
     expect(mockSetContinentFilter).toHaveBeenCalledWith('Asia');
   });
 
@@ -93,14 +93,12 @@ describe('CityGridHeaderDesktop', () => {
 
   it('sorts cities in descending order', async () => {
     const { user } = setup(<CityGridHeaderDesktop {...defaultProps} />);
-  
+
     await user.click(screen.getByText(/Sort By/i));
     await user.click(await waitFor(() => screen.getByText(/Z to A/i)));
-  
+
     expect(mockSetSortOrder).toHaveBeenCalledWith('desc');
   });
-  
-
 
   it('toggles view when clicking Toggle View button', () => {
     render(<CityGridHeaderDesktop {...defaultProps} />);
