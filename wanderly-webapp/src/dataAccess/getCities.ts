@@ -65,9 +65,7 @@ export async function getCities(
           country {
             name
             isocode
-            }
-          continent {
-            name
+            continentId
             }
           }
         }
@@ -101,9 +99,7 @@ export async function getCity(name: string) {
           country {
             name
             isocode
-            }
-          continent {
-            name
+            continentId
             }
           }
         }
@@ -134,9 +130,7 @@ export async function getAllCities() {
           country {
             name
             isocode
-            }
-          continent {
-            name
+            continentId
             }
           }
         }
