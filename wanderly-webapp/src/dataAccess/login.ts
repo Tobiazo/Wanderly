@@ -1,3 +1,4 @@
+import { SERVER_URL } from '@/lib/constant';
 import { User } from '@/types/user';
 
 interface LoginResponse {
@@ -20,6 +21,8 @@ export const login = async ({ username, password }: { username: string; password
           country {
             name
             isocode
+          continentId
+
           }
         }
         visitedCity {
@@ -27,13 +30,14 @@ export const login = async ({ username, password }: { username: string; password
             country {
             name
             isocode
+            continentId
           }
         }
       }
     } 
   `;
 
-  const response = await fetch('http://localhost:3001/graphql', {
+  const response = await fetch(`${SERVER_URL}/graphql`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

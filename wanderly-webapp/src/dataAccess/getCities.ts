@@ -1,3 +1,4 @@
+import { SERVER_URL } from '@/lib/constant';
 import { City, MinimalCity } from '@/types/city';
 
 interface GetCitiesResponse {
@@ -65,15 +66,13 @@ export async function getCities(
           country {
             name
             isocode
-            }
-          continent {
-            name
+            continentId
             }
           }
         }
         `;
 
-  const response = await fetch('http://localhost:3001/graphql', {
+  const response = await fetch(`${SERVER_URL}/graphql`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -101,15 +100,13 @@ export async function getCity(name: string) {
           country {
             name
             isocode
-            }
-          continent {
-            name
+            continentId
             }
           }
         }
         `;
 
-  const response = await fetch('http://localhost:3001/graphql', {
+  const response = await fetch(`${SERVER_URL}/graphql`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -123,7 +120,7 @@ export async function getCity(name: string) {
 export async function getAllCities() {
   const query = `
     query {
-      city
+      cities
         {
           name
           latitude
@@ -134,15 +131,13 @@ export async function getAllCities() {
           country {
             name
             isocode
-            }
-          continent {
-            name
+            continentId
             }
           }
         }
         `;
 
-  const response = await fetch('http://localhost:3001/graphql', {
+  const response = await fetch(`${SERVER_URL}/graphql`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

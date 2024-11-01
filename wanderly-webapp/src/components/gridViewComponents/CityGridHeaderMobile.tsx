@@ -59,7 +59,6 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
 
   return (
     <div className="flex md:hidden flex-row items-center space-x-2 w-3/4 my-2">
-      {/* Search */}
       <Input
         type="query"
         placeholder="Search"
@@ -82,7 +81,6 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
 
           <Separator className="m-1" />
           <div className="py-2">
-            {/* Sorting */}
             <Select onValueChange={setSortOrder}>
               <SelectTrigger className="w-11/12 m-auto">
                 <SelectValue
@@ -102,7 +100,6 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
           <Separator className="m-1" />
 
           <div className="py-2">
-            {/* Continent Filter */}
             <Select onValueChange={setContinentFilter}>
               <SelectTrigger className="w-11/12 m-auto">
                 <SelectValue
@@ -124,12 +121,9 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
 
           <Separator className="m-1" />
           <div className="m-2">
-            {' '}
-            <Label> Population </Label>{' '}
+            <Label> Population </Label>
           </div>
           <div className="my-2">
-            {/* Population Filter */}
-
             <DualRangeSlider
               className="w-5/6 m-auto"
               label={(value) => value}

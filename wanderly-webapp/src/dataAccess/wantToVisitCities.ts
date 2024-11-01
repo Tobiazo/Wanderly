@@ -1,3 +1,4 @@
+import { SERVER_URL } from '@/lib/constant';
 import { User } from '@/types/user';
 
 interface UpdateResponse {
@@ -25,6 +26,7 @@ export const updateWantToVisitCity = async (cityName: string) => {
           country{
           name
           isocode
+          continentId
         }
           latitude
           longitude
@@ -33,7 +35,7 @@ export const updateWantToVisitCity = async (cityName: string) => {
     }
   `;
 
-  const response = await fetch('http://localhost:3001/graphql', {
+  const response = await fetch(`${SERVER_URL}/graphql`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

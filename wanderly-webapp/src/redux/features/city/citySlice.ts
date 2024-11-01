@@ -4,10 +4,6 @@ import { createAppAsyncThunk, ThunkState } from '@/redux/thunk';
 import { City } from '@/types/city';
 import { createSlice } from '@reduxjs/toolkit';
 
-function timeout(delay: number) {
-  return new Promise((res) => setTimeout(res, delay));
-}
-
 export const fetchCities = createAppAsyncThunk(
   'cities/fetchCities',
   async (filters: {
@@ -30,8 +26,6 @@ export const fetchCities = createAppAsyncThunk(
       sortOrder,
       searchTerm,
     );
-    await timeout(1000);
-    console.log(cities);
     return { cities, morePages: cities.data.cities?.length === pageSize };
   },
   {

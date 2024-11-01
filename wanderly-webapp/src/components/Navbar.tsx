@@ -6,7 +6,7 @@ import { useSession } from '@/lib/hooks/useSession';
 import { cn, pathUrl } from '@/lib/utils';
 import { Link } from 'react-router-dom';
 
-const Navbar = ({ isBlack }: { isBlack?: boolean }) => {
+const Navbar = ({ isBlack, transparent }: { isBlack?: boolean; transparent?: boolean }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const { user } = useSession();
 
@@ -30,7 +30,8 @@ const Navbar = ({ isBlack }: { isBlack?: boolean }) => {
       className={cn(
         'py-4 transition-colors duration-200 ease-in-out',
         isScrolled && 'bg-black',
-        isBlack && 'bg-black dark:bg-white',
+        transparent && !isBlack && 'bg-transparent',
+        isBlack && !transparent && 'bg-black dark:bg-white',
       )}
     >
       <div className="flex w-full justify-between container mx-auto">

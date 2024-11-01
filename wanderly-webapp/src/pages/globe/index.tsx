@@ -51,7 +51,7 @@ const GlobePage = () => {
     if (!isLoggedIn && allCities.length === 0) {
       dispatch(fetchAllCities());
     }
-  }, [dispatch, isLoggedIn]);
+  }, [dispatch, isLoggedIn, allCities]);
 
   const handleResize = useDebouncedCallback(() => {
     setWindowSize(window.innerWidth);
@@ -114,9 +114,9 @@ const GlobePage = () => {
   if (isLoading) return <>Loading</>;
 
   return (
-    <div className="flex flex-col h-screen w-full overflow-hidden relative">
+    <div className="flex flex-col h-screen font-outfit w-full overflow-hidden relative">
       <div className="relative z-50">
-        <Navbar isBlack />
+        <Navbar transparent />
       </div>
       <div className="absolute inset-0 z-0 flex justify-center items-center">
         <Globe
@@ -128,9 +128,9 @@ const GlobePage = () => {
           labelSize={1.5}
           labelColor={() => 'yellow'}
           labelDotRadius={0.5}
-          onLabelClick={handleLabelClick}
+          onLabelClick={(label) => handleLabelClick(label as GlobeCountry)}
           arcsData={arcsData}
-          arcColor={(arc) => arc.color}
+          arcColor="color"
           arcStroke={0.7}
           arcAltitudeAutoScale={0.5}
           arcDashLength={1}
