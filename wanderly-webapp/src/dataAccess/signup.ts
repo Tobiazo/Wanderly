@@ -1,3 +1,5 @@
+import { SERVER_URL } from '@/lib/constant';
+
 export const signup = async ({ username, password }: { username: string; password: string }) => {
   const query = `
     mutation {
@@ -8,7 +10,7 @@ export const signup = async ({ username, password }: { username: string; passwor
     }
   `;
 
-  const response = await fetch('http://localhost:3001/graphql', {
+  const response = await fetch(`${SERVER_URL}/graphql`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

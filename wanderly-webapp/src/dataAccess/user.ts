@@ -1,3 +1,4 @@
+import { SERVER_URL } from '@/lib/constant';
 import { User } from '@/types/user';
 
 interface UserResponse {
@@ -39,7 +40,7 @@ export const verifyUser = async () => {
     }
   `;
 
-  const response = await fetch('http://localhost:3001/graphql', {
+  const response = await fetch(`${SERVER_URL}/graphql`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

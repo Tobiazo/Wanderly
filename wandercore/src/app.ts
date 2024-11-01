@@ -8,7 +8,7 @@ const app = express();
 
 app.use(
   cors({
-    origin: 'http://localhost:5173',
+    origin: process.env.BASE_URL,
     credentials: true,
   })
 );
@@ -24,5 +24,5 @@ app.use('/graphql', (req, res, next) => {
 
 const PORT = 3001;
 app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}/graphql`);
+  console.log(`Server running on ${process.env.SERVER_URL}:${PORT}/graphql`);
 });

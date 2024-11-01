@@ -1,3 +1,4 @@
+import { SERVER_URL } from '@/lib/constant';
 import { Continent } from '@/types/continent';
 
 export async function getContinents(): Promise<Continent[]> {
@@ -7,7 +8,7 @@ export async function getContinents(): Promise<Continent[]> {
     }
   }
   `;
-  const results = await fetch('http://localhost:3001/graphql', {
+  const results = await fetch(`${SERVER_URL}/graphql`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

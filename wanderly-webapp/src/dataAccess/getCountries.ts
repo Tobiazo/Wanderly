@@ -1,3 +1,4 @@
+import { SERVER_URL } from '@/lib/constant';
 import { Country } from '@/types/country';
 
 export async function getCountries(): Promise<Country[]> {
@@ -9,7 +10,7 @@ export async function getCountries(): Promise<Country[]> {
     }
   }
   `;
-  const results = await fetch('http://localhost:3001/graphql', {
+  const results = await fetch(`${SERVER_URL}/graphql`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
