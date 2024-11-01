@@ -14,7 +14,7 @@ const LoginPage = () => {
       />
 
       <div className="relative flex h-full items-center justify-center w-full">
-        <Card className="w-1/2 z-10 bg-white bg-opacity-90">
+        <Card className=" bg-white bg-opacity-90">
           <CardHeader>
             <CardTitle>Log in</CardTitle>
             <CardDescription>Log in to Wanderly</CardDescription>
@@ -22,7 +22,7 @@ const LoginPage = () => {
           <CardContent>
             <LoginForm />
           </CardContent>
-          <CardFooter className="flex justify-end">
+          <CardFooter className="flex justify-center">
             Don’t have an account?{' '}
             <Button asChild variant="link" className="text-md">
               <Link to={pathUrl('/signup')}>Sign up here</Link>
