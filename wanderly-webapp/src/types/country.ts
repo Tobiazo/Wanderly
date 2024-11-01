@@ -1,5 +1,5 @@
 export type Country = {
   name: string;
-  continent: string;
+  continentId: string;
   isocode: string;
 };

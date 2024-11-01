@@ -20,9 +20,9 @@ export const verifyUser = async () => {
         longitude
         name
         country {
-        continent
         name
         isocode
+        continentId
         }
         }
         visitedCity{
@@ -31,7 +31,8 @@ export const verifyUser = async () => {
         name
         country{
         name
-        isocode 
+        isocode
+        continentId
         }
         }
       }

@@ -20,6 +20,8 @@ export const login = async ({ username, password }: { username: string; password
           country {
             name
             isocode
+          continentId
+
           }
         }
         visitedCity {
@@ -27,6 +29,7 @@ export const login = async ({ username, password }: { username: string; password
             country {
             name
             isocode
+            continentId
           }
         }
       }

@@ -24,7 +24,7 @@ const Profile = () => {
 
     const byContinent = countriesVisited.reduce(
       (acc, country) => {
-        const continent = country.continent.name;
+        const continent = country.continentId;
         acc[continent] = (acc[continent] || 0) + 1;
         return acc;
       },
