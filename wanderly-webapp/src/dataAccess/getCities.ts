@@ -53,7 +53,7 @@ export async function getCities(
         minInhabitants: ${minInhabitants},
         maxInhabitants: ${maxInhabitants},
         orderBy: "${sortOrder}",
-        ${searchTerm === '' && `searchTerm: "${searchTerm}"`}
+        searchTerm: "${searchTerm || ''}"
         )
         {
           name
@@ -73,7 +73,7 @@ export async function getCities(
         }
         `;
 
-  const response = await fetch('http://localhost:4000/graphql', {
+  const response = await fetch('http://localhost:3001/graphql', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -109,7 +109,7 @@ export async function getCity(name: string) {
         }
         `;
 
-  const response = await fetch('http://localhost:4000/graphql', {
+  const response = await fetch('http://localhost:3001/graphql', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -121,13 +121,28 @@ export async function getCity(name: string) {
 }
 
 export async function getAllCities() {
-  const query = `query{cities {
-    name
-    latitude
-    longitude
-  }}`;
+  const query = `
+    query {
+      city
+        {
+          name
+          latitude
+          longitude
+          inhabitants
+          description
+          image
+          country {
+            name
+            isocode
+            }
+          continent {
+            name
+            }
+          }
+        }
+        `;
 
-  const response = await fetch('http://localhost:4000/graphql', {
+  const response = await fetch('http://localhost:3001/graphql', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

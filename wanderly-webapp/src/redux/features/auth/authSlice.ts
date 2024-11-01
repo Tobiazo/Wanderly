@@ -28,8 +28,21 @@ export const userUpdateVisited = createAppAsyncThunk('auth/userUpdateVisited', a
   return await updateVisitedCity(cityName);
 });
 
-export const userVerifySession = createAppAsyncThunk('auth/userVerifySession', async () => {
-  return await verifyUser();
+export const userVerifySession = createAppAsyncThunk('auth/userVerifySession', async (_, { rejectWithValue }) => {
+  try {
+    const response = await verifyUser();
+
+    if (response.errors) {
+      return rejectWithValue(response.errors[0].message || 'Session verification failed');
+    }
+
+    return response.data;
+  } catch (error) {
+    if (error instanceof Error) {
+      return rejectWithValue(error.message || 'An unexpected error occurred');
+    }
+    return rejectWithValue('An unknown error occurred');
+  }
 });
 
 interface AuthState extends ThunkState {
@@ -46,7 +59,7 @@ const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {},
-  extraReducers(builder) {
+  extraReducers: (builder) => {
     builder
       .addCase(userLoggedIn.pending, (state) => {
         state.status = 'pending';
@@ -78,9 +91,17 @@ const authSlice = createSlice({
         state.status = 'success';
         state.user = action.payload.data.user;
       })
+      .addCase(userVerifySession.pending, (state) => {
+        state.status = 'pending';
+      })
       .addCase(userVerifySession.fulfilled, (state, action) => {
         state.status = 'success';
-        state.user = action.payload.data.user;
+        state.user = action.payload.user;
+      })
+      .addCase(userVerifySession.rejected, (state) => {
+        state.status = 'failed';
+        state.user = null;
+        state.error = 'Session verification failed';
       });
   },
 });

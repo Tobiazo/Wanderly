@@ -10,7 +10,7 @@ import {
 
 interface CityGridHeaderProps {
   setSortOrder: (value: 'asc' | 'desc') => void;
-  sortOrder: string;
+  sortOrder: 'asc' | 'desc';
   setToggleView: (value: boolean) => void;
   setContinentFilter: (value: string) => void;
   continentFilter: string;
@@ -57,6 +57,7 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
       />
       <CityGridHeaderDesktop
         setSortOrder={setSortOrder}
+        sortOrder={sortOrder}
         setContinentFilter={setContinentFilter}
         continentFilter={continentFilter}
         populationRange={populationRange}
