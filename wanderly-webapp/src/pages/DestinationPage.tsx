@@ -97,7 +97,9 @@ const DestinationPage = () => {
               </p>
             </div>
 
-            <p className="text-xl font-outfit font-bold text-white  border-b border-white pb-1 w-max">About {cityName}:</p>
+            <p className="text-xl font-outfit font-bold text-white  border-b border-white pb-1 w-max">
+              About {cityName}:
+            </p>
             <p className="text-lg font-outfit text-white">{city?.description}</p>
           </section>
         </div>

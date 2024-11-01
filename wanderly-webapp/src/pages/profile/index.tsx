@@ -17,7 +17,6 @@ export interface DisplayCountry {
 }
 
 const Profile: React.FC = () => {
-  // State to track the calculated stats
   const [stats, setStats] = useState({
     total: 0,
     byContinent: {} as Record<string, number>,
@@ -27,8 +26,7 @@ const Profile: React.FC = () => {
   const user = useAppSelector(selectCurrentUser);
 
   const visitedCities = user?.visitedCity;
-  //Find countries visited:
-  const countriesVisited = user?.visitedCity.map((city) => city.country); // Extract the country from each city
+  const countriesVisited = user?.visitedCity.map((city) => city.country);
   console.log(visitedCities);
 
   const displayVisited: DisplayCountry[] = countriesVisited?.map((element) => {
@@ -41,20 +39,16 @@ const Profile: React.FC = () => {
     if (!user) return;
     if (!visitedCities) return;
 
-    // Calculate the total number of countries visited
     const total = displayVisited.length;
 
-    // Calculate number of countries visited per continent
-    const byContinent = countriesVisited.reduce((acc: Record<string, number>, country: Country) => {
+    const byContinent = countriesVisited?.reduce((acc: Record<string, number>, country: Country) => {
       acc[country.continent] = acc[country.continent] ? acc[country.continent] + 1 : 1;
       return acc;
     }, {});
 
-    // Assuming the user can visit 195 countries in total
     const totalCountriesInWorld = 195;
     const percentage = ((total / totalCountriesInWorld) * 100).toFixed(2);
 
-    // Update stats
     setStats({
       total,
       byContinent,

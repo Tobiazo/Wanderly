@@ -7,7 +7,7 @@ export async function getContinents(): Promise<Continent[]> {
     }
   }
   `;
-  const results = await fetch('http://localhost:4000/graphql', {
+  const results = await fetch('http://localhost:3001/graphql', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -22,7 +22,7 @@ export async function getContinents(): Promise<Continent[]> {
   console.log('Full GraphQL Response:', response);
 
   if (response.errors) {
-    console.error('GraphQL Error:', response.errors); // Log GraphQL errors
+    console.error('GraphQL Error:', response.errors);
     throw new Error('GraphQL query failed');
   }
 

@@ -44,7 +44,7 @@ To set up the core backend:
    npm run dev
    ```
 
-   The backend will be running on **port 4000**.
+   The backend will be running on **port 3001**.
 
 ## Design choices
 

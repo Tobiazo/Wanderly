@@ -19,17 +19,25 @@ export const verifyUser = async () => {
         latitude
         longitude
         name
+        country {
+        name
+        isocode
+        }
         }
         visitedCity{
         latitude
         longitude
         name
+        country{
+        name
+        isocode 
+        }
         }
       }
     }
   `;
 
-  const response = await fetch('http://localhost:4000/graphql', {
+  const response = await fetch('http://localhost:3001/graphql', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

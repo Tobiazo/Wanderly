@@ -11,8 +11,15 @@ export const useSession = () => {
   useEffect(() => {
     const fetchSession = async () => {
       try {
-        await dispatch(userVerifySession());
-        setIsLoggedIn(true);
+        const response = await dispatch(userVerifySession());
+
+        if (userVerifySession.rejected.match(response)) {
+          console.error('Session check failed', response.payload);
+          dispatch(userLoggedOut());
+          setIsLoggedIn(false);
+        } else {
+          setIsLoggedIn(true);
+        }
       } catch (error) {
         console.error('Session check failed', error);
         dispatch(userLoggedOut());

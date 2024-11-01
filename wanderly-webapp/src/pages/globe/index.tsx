@@ -26,10 +26,8 @@ const GlobePage = () => {
   const { user, isLoggedIn, isLoading } = useSession();
   const dispatch = useAppDispatch();
 
-  // Fetch cities from Redux state
   const allCities = useAppSelector(selectAllCities);
 
-  // Memoize destinations to prevent re-renders
   const destinations = useMemo(() => {
     const userDestinations =
       isLoggedIn && user?.wantToVisitCity
@@ -46,16 +44,14 @@ const GlobePage = () => {
             color: 'yellow',
           }));
 
-    // Add Oslo as a static point
     return [...userDestinations, { name: 'Oslo', lat: 59.911491, lng: 10.757933, color: 'red' }];
   }, [isLoggedIn, user, allCities]);
 
-  // Fetch cities if user is not logged in and no cities are in the state
   useEffect(() => {
     if (!isLoggedIn && allCities.length === 0) {
       dispatch(fetchAllCities());
     }
-  }, [dispatch, isLoggedIn, allCities.length]);
+  }, [dispatch, isLoggedIn]);
 
   const handleResize = useDebouncedCallback(() => {
     setWindowSize(window.innerWidth);
@@ -166,10 +162,10 @@ const GlobePage = () => {
           }}
         >
           <SelectTrigger className="bg-black text-white px-4 py-2 rounded-md shadow-md w-full">
-            {selectedCountry ? selectedCountry.name : isLoggedIn ? 'Your wishlist' : 'Select Destination'}
+            {selectedCountry?.name || (isLoggedIn ? 'Your wishlist' : 'Select Destination')}
           </SelectTrigger>
           <SelectContent className="bg-black text-white">
-            <SelectItem value="reset">{isLoggedIn ? 'Your wishlist' : 'Select Destination'}</SelectItem>
+            <SelectItem value="reset">{isLoggedIn ? 'Your Wishlist' : 'Select Destination'}</SelectItem>
             {destinations.map((city) => (
               <SelectItem key={city.name} value={city.name}>
                 {city.name}

@@ -199,8 +199,8 @@ export const Mutation = new GraphQLObjectType({
         let user = await prisma.user.findUnique({
           where: { username },
           include: {
-            wantToVisitCity: true, // Include wantToVisit relation
-            visitedCity: true, // Include visited relation
+            wantToVisitCity: true,
+            visitedCity: true,
           },
         });
 
@@ -222,12 +222,11 @@ export const Mutation = new GraphQLObjectType({
               },
             });
 
-            // Refetch the user with relations included
             user = await prisma.user.findUnique({
               where: { id: userId },
               include: {
-                wantToVisitCity: true, // Include wantToVisit relation
-                visitedCity: true, // Include visited relation
+                wantToVisitCity: true,
+                visitedCity: true,
               },
             });
           } catch (error) {
