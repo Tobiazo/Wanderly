@@ -13,6 +13,7 @@ export default defineConfig({
   server: {
     open: true,
   },
+  base: '/project2',
   test: {
     globals: true,
     environment: 'jsdom',
