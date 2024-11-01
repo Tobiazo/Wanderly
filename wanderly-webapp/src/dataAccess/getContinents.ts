@@ -19,7 +19,6 @@ export async function getContinents(): Promise<Continent[]> {
   });
 
   const response = await results.json();
-  console.log('Full GraphQL Response:', response);
 
   if (response.errors) {
     console.error('GraphQL Error:', response.errors);
