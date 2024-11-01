@@ -124,7 +124,6 @@ const CityGrid = () => {
           <BeatLoader color="#000000" />
         </div>
       )}
-      {!loading && cities.length > 0 && <div className="text-2xl mt-8">No more cities to show</div>}
     </div>
   );
 };

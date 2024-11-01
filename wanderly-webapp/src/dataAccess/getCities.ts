@@ -36,10 +36,19 @@ export async function getCities(
   sortOrder: 'asc' | 'desc' = 'asc',
   searchTerm = '',
 ) {
+  const skip = currentPage && pageSize && (currentPage - 1) * pageSize;
   const query = `
     query {
       cities
       (
+        ${
+          currentPage && pageSize
+            ? `
+        skip: ${skip},
+        take: ${pageSize},
+    `
+            : ''
+        }
         continentId: "${continent}",
         minInhabitants: ${minInhabitants},
         maxInhabitants: ${maxInhabitants},
