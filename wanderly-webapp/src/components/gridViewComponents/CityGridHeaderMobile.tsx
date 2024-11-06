@@ -1,5 +1,4 @@
 import { Button } from '../ui/button';
-import { Input } from '@/components/ui/input';
 import { FaFilter } from 'react-icons/fa6';
 import { Separator } from '@/components/ui/separator';
 import {
@@ -23,14 +22,12 @@ import {
 } from '@/components/ui/drawer';
 import { useState } from 'react';
 import { Continent } from '@/types/continent';
-import { useDebouncedCallback } from 'use-debounce';
 
 interface CityGridHeaderMobileProps {
   setSortOrder: (value: 'asc' | 'desc' | 'population-asc' | 'population-desc') => void;
   sortOrder: string;
   setContinentFilter: (value: string) => void;
   continentFilter: string;
-  setSearchTerm: (value: string) => void;
   applyFilter: () => void;
   continents: Continent[];
 }
@@ -40,28 +37,13 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
   sortOrder,
   setContinentFilter,
   continentFilter,
-  setSearchTerm,
   applyFilter,
   continents,
 }) => {
   const [open, setOpen] = useState(false);
 
-  const debounce = useDebouncedCallback((value: string) => {
-    setSearchTerm(value);
-    applyFilter();
-  }, 200);
-
   return (
     <div className="flex md:hidden flex-row items-center space-x-2 w-3/4 my-2" data-testid="mobile-header">
-      {/* Search */}
-      <Input
-        type="query"
-        placeholder="Search for anything"
-        onChange={(e) => {
-          debounce(e.target.value);
-        }}
-      />
-
       <Drawer open={open} onOpenChange={setOpen}>
         <DrawerTrigger asChild>
           <Button aria-label="filter">
@@ -84,12 +66,12 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
-                  <SelectLabel> Alphabetic </SelectLabel>
+                  <SelectLabel>Alphabetic</SelectLabel>
                   <SelectItem value="asc">A to Z</SelectItem>
                   <SelectItem value="desc">Z to A</SelectItem>
-                  <SelectLabel> Population </SelectLabel>
-                  <SelectItem value="population-asc"> Low to High </SelectItem>
-                  <SelectItem value="population-desc"> High to Low </SelectItem>
+                  <SelectLabel>Population</SelectLabel>
+                  <SelectItem value="population-asc">Low to High</SelectItem>
+                  <SelectItem value="population-desc">High to Low</SelectItem>
                 </SelectGroup>
               </SelectContent>
             </Select>

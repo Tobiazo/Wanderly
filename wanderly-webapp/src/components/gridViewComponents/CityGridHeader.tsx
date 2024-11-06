@@ -2,11 +2,14 @@ import { useEffect } from 'react';
 import { CityGridHeaderDesktop } from './CityGridHeaderDesktop';
 import { CityGridHeaderMobile } from './CityGridHeaderMobile';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { Input } from '@/components/ui/input';
 import {
   fetchContinents,
   selectAllContinents,
   selectContinentStatus,
 } from '@/redux/features/continents/continentSlice';
+import { useDebouncedCallback } from 'use-debounce';
+import { Button } from '@/components/ui/button';
 
 interface CityGridHeaderProps {
   setSortOrder: (value: 'asc' | 'desc' | 'population-desc' | 'population-asc') => void;
@@ -38,30 +41,39 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
     }
   }, [dispatch, continentStatus]);
 
+  const debounce = useDebouncedCallback((value: string) => {
+    setSearchTerm(value);
+    applyFilter();
+  }, 200);
+
   return (
-    <>
-      <CityGridHeaderMobile
-        setSortOrder={setSortOrder}
-        sortOrder={sortOrder}
-        setContinentFilter={setContinentFilter}
-        continentFilter={continentFilter}
-       
-        setSearchTerm={setSearchTerm}
-        applyFilter={applyFilter}
-        continents={continents}
+    <div className="flex items-center gap-4 w-full">
+      <Input
+        placeholder="Search"
+        className="flex-grow"
+        onChange={(e) => {
+          debounce(e.target.value);
+        }}
       />
-      <CityGridHeaderDesktop
-        setSortOrder={setSortOrder}
-        sortOrder={sortOrder}
-        setContinentFilter={setContinentFilter}
-        continentFilter={continentFilter}
-        setToggleView={setToggleView}
-        toggleView={toggleView}
-        setSearchTerm={setSearchTerm}
-        applyFilter={applyFilter}
-        continents={continents}
-      />
-    </>
+      <div className="flex gap-2 items-center">
+        <CityGridHeaderMobile
+          setSortOrder={setSortOrder}
+          sortOrder={sortOrder}
+          setContinentFilter={setContinentFilter}
+          continentFilter={continentFilter}
+          applyFilter={applyFilter}
+          continents={continents}
+        />
+        <CityGridHeaderDesktop
+          applyFilter={applyFilter}
+          setSortOrder={setSortOrder}
+          setContinentFilter={setContinentFilter}
+          continentFilter={continentFilter}
+          continents={continents}
+        />
+        <Button onClick={() => setToggleView(!toggleView)}>Toggle View</Button>
+      </div>
+    </div>
   );
 };
 

@@ -12,7 +12,7 @@ import {
 } from '@/redux/features/city/citySlice';
 import BeatLoader from 'react-spinners/BeatLoader';
 
-const PAGE_SIZE = 8;
+const PAGE_SIZE = 12;
 
 const CityGrid = () => {
   const [continentFilter, setContinentFilter] = useState('');
