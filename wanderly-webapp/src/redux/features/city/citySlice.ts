@@ -10,19 +10,15 @@ export const fetchCities = createAppAsyncThunk(
     currentPage: number;
     pageSize: number;
     continent: string;
-    minInhabitants: number;
-    maxInhabitants: number;
-    sortOrder: 'asc' | 'desc';
+    sortOrder: 'asc' | 'desc' | 'population-asc' | 'population-desc';
     searchTerm: string;
   }) => {
-    const { currentPage, pageSize, continent, maxInhabitants, minInhabitants, searchTerm, sortOrder } = filters;
+    const { currentPage, pageSize, continent, searchTerm, sortOrder } = filters;
 
     const cities = await getCities(
       currentPage,
       pageSize,
       continent,
-      minInhabitants,
-      maxInhabitants,
       sortOrder,
       searchTerm,
     );
@@ -76,19 +72,15 @@ export const filterCities = createAppAsyncThunk(
     currentPage: number;
     pageSize: number;
     continent: string;
-    minInhabitants: number;
-    maxInhabitants: number;
-    sortOrder: 'asc' | 'desc';
+    sortOrder: 'asc' | 'desc' | 'population-desc' | 'population-asc';
     searchTerm: string;
   }) => {
-    const { currentPage, pageSize, continent, maxInhabitants, minInhabitants, searchTerm, sortOrder } = filters;
+    const { currentPage, pageSize, continent,  searchTerm, sortOrder } = filters;
 
     const cities = await getCities(
       currentPage,
       pageSize,
       continent,
-      minInhabitants,
-      maxInhabitants,
       sortOrder,
       searchTerm,
     );

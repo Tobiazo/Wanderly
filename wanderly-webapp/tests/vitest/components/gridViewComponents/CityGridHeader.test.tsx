@@ -10,8 +10,6 @@ const mockProps = {
   setToggleView: () => {},
   setContinentFilter: () => {},
   continentFilter: 'Europe',
-  populationRange: [100000, 1000000],
-  setPopulationRange: () => {},
   toggleView: false,
   setSearchTerm: () => {},
   applyFilter: () => {},
