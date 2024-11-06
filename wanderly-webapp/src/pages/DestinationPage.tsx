@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button.tsx';
 import { Pin, Flag, FlagOff, Heart } from 'lucide-react';
@@ -9,17 +9,25 @@ import { userUpdateVisited, userUpdateWantToVisit } from '@/redux/features/auth/
 import { useSession } from '@/hooks/useSession';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
+import { CommentInput } from '@/components/comments/CommentField';
+import { CommentDisplay } from '@/components/comments/Comment';
+import { fetchCommentsbyCity, selectCommentByCity, selectCommentsStatus } from '@/redux/features/comment/commentSlice';
 
 const DestinationPage = () => {
   const { user, isLoggedIn } = useSession();
 
   const { cityName } = useParams();
+
   const [visited, setVisited] = useState(user?.visitedCity.some((city) => city.name === cityName));
   const [wantsToVisit, setWantsToVisit] = useState(user?.wantToVisitCity.some((city) => city.name === cityName));
 
-  const dispatch = useAppDispatch();
   const cityStatus = useAppSelector(selectCityStatus);
+  const commentsStatus = useAppSelector(selectCommentsStatus);
+  const dispatch = useAppDispatch();
   const city = useAppSelector((state) => selectCityByName(state, cityName ?? ''));
+
+  const comments = useAppSelector((state) => selectCommentByCity(cityName ?? '')(state));
+  const navigate = useNavigate();
 
   const handleWantToVisitButton = () => {
     dispatch(userUpdateWantToVisit(cityName ?? ''));
@@ -38,6 +46,13 @@ const DestinationPage = () => {
       }
     }
   }, [dispatch, cityStatus, cityName]);
+
+  useEffect(() => {
+    console.log(commentsStatus);
+    if (cityName && commentsStatus === 'idle') {
+      dispatch(fetchCommentsbyCity(cityName));
+    }
+  }, [dispatch, commentsStatus, cityName]);
 
   return (
     <article className="min-h-screen flex flex-col gap-8">
@@ -81,6 +96,16 @@ const DestinationPage = () => {
         <CardHeader className="text-xl font-bold">About {cityName}:</CardHeader>
         <CardContent className="text-lg">{city?.description}</CardContent>
       </Card>
+      <section className="space-y-6 flex flex-col justify-center items-center w-full mt-8 mb-16">
+        {isLoggedIn && !comments.some((c) => c.user.username === user?.username) && (
+          <CommentInput cityName={cityName ?? ''} />
+        )}
+        <div className="space-y-4 flex flex-col w-1/2 justify-center">
+          {comments.map((comment) => (
+            <CommentDisplay key={comment.id} comment={comment} />
+          ))}
+        </div>
+      </section>
     </article>
   );
 };

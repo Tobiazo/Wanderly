@@ -3,10 +3,11 @@ import {
   GraphQLString,
   GraphQLFloat,
   GraphQLInt,
+  GraphQLList,
 } from "graphql";
 import { CountryType } from "../country";
-import { ContinentType } from "../continent";
 import { prisma } from "@/db";
+import { CommentType } from "../comment";
 
 export const CityType: GraphQLObjectType = new GraphQLObjectType({
   name: "City",
@@ -17,6 +18,7 @@ export const CityType: GraphQLObjectType = new GraphQLObjectType({
     inhabitants: { type: GraphQLInt },
     description: { type: GraphQLString },
     image: { type: GraphQLString },
+    comments: { type: new GraphQLList(CommentType) },
     countryId: { type: GraphQLString },
     country: {
       type: CountryType,
