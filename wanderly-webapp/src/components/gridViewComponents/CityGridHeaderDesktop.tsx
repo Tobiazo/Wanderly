@@ -1,7 +1,5 @@
 import { Input } from '@/components/ui/input';
-import { DualRangeSlider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
 import { Label } from '@/components/ui/label';
 import {
   Select,
@@ -26,13 +24,11 @@ import { useDebouncedCallback } from 'use-debounce';
 import { useEffect, useState } from 'react';
 
 interface CityGridHeaderDesktopProps {
-  setSortOrder: (value: 'asc' | 'desc') => void;
-  sortOrder: 'asc' | 'desc';
+  setSortOrder: (value: 'asc' | 'desc' |'population-asc' | 'population-desc') => void;
+  sortOrder: 'asc' | 'desc' | 'population-asc' | 'population-desc';
   setToggleView: (value: boolean) => void;
   setContinentFilter: (value: string) => void;
   continentFilter: string;
-  populationRange: number[];
-  setPopulationRange: (value: number[]) => void;
   toggleView: boolean;
   setSearchTerm: (value: string) => void;
   applyFilter: () => void;
@@ -44,8 +40,6 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
   sortOrder,
   setContinentFilter,
   continentFilter,
-  populationRange,
-  setPopulationRange,
   setToggleView,
   toggleView,
   setSearchTerm,
@@ -81,7 +75,7 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
           <DialogHeader>
             <DialogTitle>Filter Options</DialogTitle>
           </DialogHeader>
-          <div className="mt-1 mb-3">
+          <div className="mt-1">
             <Label className="p-1"> Continent </Label>
             <Select onValueChange={setContinentFilter}>
               <SelectTrigger className="mb-4 mt-2">
@@ -99,24 +93,8 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
                   ))}
                 </SelectGroup>
               </SelectContent>
-            </Select>
-            <Separator className="m-1" />
-            <div className="m-2">
-              <Label> Population </Label>
-            </div>
-            <div className="my-8">
-              <DualRangeSlider
-                className="w-5/6 m-auto"
-                label={(value) => value}
-                labelPosition="bottom"
-                value={populationRange}
-                onValueChange={setPopulationRange}
-                min={0}
-                max={50000000}
-                step={1}
-              />
-            </div>
-            <Separator className="m-1" />
+            </Select>    
+           
           </div>
           <DialogFooter className="sm:justify-start">
             <DialogClose asChild>
@@ -128,7 +106,7 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
         </DialogContent>
       </Dialog>
       <Select onValueChange={setSortOrder}>
-        <SelectTrigger className="m-2 max-w-24">
+        <SelectTrigger className="m-2 max-w-32">
           <SelectValue placeholder={'Sort By'} />
         </SelectTrigger>
         <SelectContent>
@@ -136,6 +114,9 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
             <SelectLabel> Alphabetic </SelectLabel>
             <SelectItem value="asc"> A to Z </SelectItem>
             <SelectItem value="desc"> Z to A </SelectItem>
+            <SelectLabel> Population</SelectLabel>
+            <SelectItem value="population-asc">Low to High </SelectItem>
+            <SelectItem value="population-desc"> High to Low </SelectItem>
           </SelectGroup>
         </SelectContent>
       </Select>

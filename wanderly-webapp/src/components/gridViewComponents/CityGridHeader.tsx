@@ -9,13 +9,11 @@ import {
 } from '@/redux/features/continents/continentSlice';
 
 interface CityGridHeaderProps {
-  setSortOrder: (value: 'asc' | 'desc') => void;
-  sortOrder: 'asc' | 'desc';
+  setSortOrder: (value: 'asc' | 'desc' | 'population-desc' | 'population-asc') => void;
+  sortOrder: 'asc' | 'desc' | 'population-desc' | 'population-asc';
   setToggleView: (value: boolean) => void;
   setContinentFilter: (value: string) => void;
   continentFilter: string;
-  populationRange: number[];
-  setPopulationRange: (value: number[]) => void;
   toggleView: boolean;
   setSearchTerm: (value: string) => void;
   applyFilter: () => void;
@@ -25,8 +23,6 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
   sortOrder,
   setContinentFilter,
   continentFilter,
-  populationRange,
-  setPopulationRange,
   setToggleView,
   toggleView,
   setSearchTerm,
@@ -49,8 +45,7 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
         sortOrder={sortOrder}
         setContinentFilter={setContinentFilter}
         continentFilter={continentFilter}
-        populationRange={populationRange}
-        setPopulationRange={setPopulationRange}
+       
         setSearchTerm={setSearchTerm}
         applyFilter={applyFilter}
         continents={continents}
@@ -60,8 +55,6 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
         sortOrder={sortOrder}
         setContinentFilter={setContinentFilter}
         continentFilter={continentFilter}
-        populationRange={populationRange}
-        setPopulationRange={setPopulationRange}
         setToggleView={setToggleView}
         toggleView={toggleView}
         setSearchTerm={setSearchTerm}

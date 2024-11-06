@@ -2,8 +2,6 @@ import { Button } from '../ui/button';
 import { Input } from '@/components/ui/input';
 import { FaFilter } from 'react-icons/fa6';
 import { Separator } from '@/components/ui/separator';
-import { Label } from '@/components/ui/label';
-import { DualRangeSlider } from '@/components/ui/slider';
 import {
   Select,
   SelectContent,
@@ -28,12 +26,10 @@ import { Continent } from '@/types/continent';
 import { useDebouncedCallback } from 'use-debounce';
 
 interface CityGridHeaderMobileProps {
-  setSortOrder: (value: 'asc' | 'desc') => void;
+  setSortOrder: (value: 'asc' | 'desc' | 'population-asc' | 'population-desc') => void;
   sortOrder: string;
   setContinentFilter: (value: string) => void;
   continentFilter: string;
-  populationRange: number[];
-  setPopulationRange: (value: number[]) => void;
   setSearchTerm: (value: string) => void;
   applyFilter: () => void;
   continents: Continent[];
@@ -44,8 +40,6 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
   sortOrder,
   setContinentFilter,
   continentFilter,
-  populationRange,
-  setPopulationRange,
   setSearchTerm,
   applyFilter,
   continents,
@@ -93,6 +87,9 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
                   <SelectLabel> Alphabetic </SelectLabel>
                   <SelectItem value="asc">A to Z</SelectItem>
                   <SelectItem value="desc">Z to A</SelectItem>
+                  <SelectLabel> Population </SelectLabel>
+                  <SelectItem value="population-asc"> Low to High </SelectItem>
+                  <SelectItem value="population-desc"> High to Low </SelectItem>
                 </SelectGroup>
               </SelectContent>
             </Select>
@@ -120,23 +117,7 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
             </Select>
           </div>
 
-          <Separator className="m-1" />
-          <div className="m-2">
-            <Label> Population </Label>
-          </div>
-          <div className="my-2">
-            <DualRangeSlider
-              className="w-5/6 m-auto"
-              label={(value) => value}
-              labelPosition="bottom"
-              value={populationRange}
-              onValueChange={setPopulationRange}
-              min={0}
-              max={50000000}
-              step={1}
-            />
-          </div>
-
+          <Separator className="" />
           <DrawerFooter className="pt-2">
             <DrawerClose asChild>
               <Button onClick={() => applyFilter()} className="m-4">
