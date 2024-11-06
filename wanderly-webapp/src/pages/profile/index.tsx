@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import Navbar from '@/components/Navbar';
 import ProfileMap from '@/components/profileMap/ProfileMap';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { useSession } from '@/lib/hooks/useSession';
@@ -40,11 +39,10 @@ const Profile = () => {
 
   // if (!user) return <>You are not logged in</>;
   return (
-    <div className="min-h-screen relative text-center mx-auto ">
-      <Navbar isBlack />
-      <h1 className="mt-10 font-bold text-xl font-outfit">Welcome back, {user?.username}!</h1>
-      <div className="justify-center text-center px-20 pt-10">
-        <Card>
+    <div className="min-h-screen text-center mx-auto pt-32 bg-slate-200 dark:bg-black">
+      <h1 className="font-bold text-xl">Welcome back, {user?.username}!</h1>
+      <div className="text-center px-20 pt-10">
+        <Card className="dark:bg-gray-900">
           <CardHeader>
             <CardTitle className="text-lg font-bold">Your Statistics</CardTitle>
           </CardHeader>
@@ -54,12 +52,8 @@ const Profile = () => {
           </CardContent>
         </Card>
       </div>
-      <div className="flex flex-col lg:flex-row align-center justify-center mt-4">
-        <div className="overflow-x-auto w-full flex justify-center">
-          <div className="whitespace-nowrap w-screen lg:w-auto">
-            <ProfileMap countries={countriesVisited} />
-          </div>
-        </div>
+      <div className="w-full mt-4 container mx-auto">
+        <ProfileMap countries={countriesVisited} />
       </div>
     </div>
   );

@@ -1,15 +1,24 @@
 import { Country } from '@/types/country';
 import WorldMap from 'react-svg-worldmap';
+import { useTheme } from '../themeProvider';
+import { Card } from '../ui/card';
 
 const ProfileMap = ({ countries }: { countries?: Country[] }) => {
   const displayVisited = countries?.map((element) => {
     return { country: element.isocode, value: 1 };
   });
+  const { theme } = useTheme();
 
   return (
-    <div>
-      <WorldMap color="#2443ff" size="xxl" data={displayVisited ?? []} />
-    </div>
+    <Card className="bg-slate-200 dark:bg-gray-900 flex justify-center">
+      <WorldMap
+        color={theme === 'dark' ? 'white' : 'black'}
+        backgroundColor="transparent"
+        borderColor={theme === 'dark' ? 'white' : 'black'}
+        size="responsive"
+        data={displayVisited ?? []}
+      />
+    </Card>
   );
 };
 

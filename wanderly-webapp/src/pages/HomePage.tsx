@@ -20,18 +20,19 @@ function App() {
   }, [imageArray.length]);
   return (
     <div className="flex flex-col w-full">
-      <section className="relative w-full h-screen">
+      <section className="w-full h-screen">
+        <div className="hidden dark:block bg-black/40 absolute inset-0 w-full h-full -z-10" />
         <CrossfadeImage
           src={imageArray[bgIndex]}
           duration={200}
           timingFunction="ease-in-out"
           alt={textArray[bgIndex]}
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-          containerClass="absolute top-0 left-0 w-full h-full z-[-1]"
+          containerClass="absolute inset-0 w-full h-full -z-20"
         />
 
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-6xl text-white font-outfit z-10 md:top-auto md:bottom-72 md:left-24 md:translate-x-0 md:translate-y-0">
-          <div className="flex flex-col md:flex-row items-center">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-6xl z-10 md:top-auto md:bottom-72 md:left-24 md:translate-x-0 md:translate-y-0">
+          <div className="flex flex-col md:flex-row items-center text-white">
             <p className="mr-2">Discover</p>
             <Typewriter
               options={{
@@ -48,7 +49,7 @@ function App() {
           <Button
             asChild
             variant="ghost"
-            className="bg-white/90  text-3xl px-12 py-8 text-black font-outfit cursor-pointer"
+            className="bg-white/90 dark:bg-black/80  text-3xl px-12 py-8 text-black dark:text-white cursor-pointer"
           >
             <ScrollLink
               activeClass="active"

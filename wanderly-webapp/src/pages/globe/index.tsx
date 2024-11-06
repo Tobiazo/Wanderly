@@ -3,7 +3,6 @@ import Globe from 'react-globe.gl';
 import { Select, SelectTrigger, SelectContent, SelectItem } from '@/components/ui/select';
 import { haversineDistance } from './utils';
 import type { GlobeMethods } from 'react-globe.gl';
-import Navbar from '@/components/Navbar';
 import { useDebouncedCallback } from 'use-debounce';
 import { useSession } from '@/lib/hooks/useSession';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
@@ -114,10 +113,7 @@ const GlobePage = () => {
   if (isLoading) return <>Loading</>;
 
   return (
-    <div className="flex flex-col h-screen font-outfit w-full overflow-hidden relative">
-      <div className="relative z-50">
-        <Navbar transparent />
-      </div>
+    <div className="flex flex-col h-screen w-full overflow-hidden relative">
       <div className="absolute inset-0 z-0 flex justify-center items-center">
         <Globe
           key={windowSize}
