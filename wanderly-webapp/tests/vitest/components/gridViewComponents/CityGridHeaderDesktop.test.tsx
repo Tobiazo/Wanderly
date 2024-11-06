@@ -29,7 +29,6 @@ describe('CityGridHeaderDesktop', () => {
   const mockSetSortOrder = vi.fn();
   const mockSetToggleView = vi.fn();
   const mockSetContinentFilter = vi.fn();
-  const mockSetPopulationRange = vi.fn();
   const mockSetSearchTerm = vi.fn();
   const mockApplyFilter = vi.fn();
 
@@ -39,8 +38,6 @@ describe('CityGridHeaderDesktop', () => {
     sortOrder: 'asc' as 'asc' | 'desc',
     setContinentFilter: mockSetContinentFilter,
     continentFilter: 'none',
-    populationRange: [0, 50000000],
-    setPopulationRange: mockSetPopulationRange,
     setToggleView: mockSetToggleView,
     toggleView: true,
     setSearchTerm: mockSetSearchTerm,

@@ -68,7 +68,7 @@ function App() {
           </Button>
         </div>
       </section>
-      <section className="flex-grow flex justify-center items-start p-4 container mx-auto pt-28">
+      <section className="flex-grow flex justify-center items-start p-4 container mx-auto py-20">
         <Element name="city-grid" className="w-full flex flex-grow items-start">
           <CityGrid />
         </Element>
