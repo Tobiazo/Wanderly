@@ -62,7 +62,7 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
       {/* Search */}
       <Input
         type="query"
-        placeholder="Search"
+        placeholder="Search for anything"
         onChange={(e) => {
           debounce(e.target.value);
         }}
