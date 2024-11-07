@@ -28,10 +28,15 @@ const Navbar = () => {
   }, []);
 
   return (
-    <nav className={cn('z-40 py-4 transition-colors duration-200 ease-in-out text-white', isScrolled && 'bg-black')}>
+    <nav
+      className={cn(
+        'z-40 py-2 md:py-4 transition-colors duration-200 ease-in-out text-white',
+        isScrolled && 'bg-black',
+      )}
+    >
       <div className="flex w-full justify-between container mx-auto">
         <div className="flex flex-row items-center">
-          <Link to={pathUrl('/')} className="flex items-center text-3xl p-4">
+          <Link to={pathUrl('/')} className="flex items-center text-2xl md:text-3xl p-4">
             <Earth className="mr-2" />
             Wanderly
           </Link>
