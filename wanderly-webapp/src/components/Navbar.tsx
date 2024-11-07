@@ -4,12 +4,13 @@ import { Earth } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useSession } from '@/lib/hooks/useSession';
 import { cn, pathUrl } from '@/lib/utils';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ModeToggle } from './modeToggle';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const { user } = useSession();
+  const { pathname } = useLocation();
 
   const handleScroll = () => {
     const top = window.scrollY || document.documentElement.scrollTop;
@@ -32,6 +33,7 @@ const Navbar = () => {
       className={cn(
         'z-40 py-2 md:py-4 transition-colors duration-200 ease-in-out text-white',
         isScrolled && 'bg-black',
+        pathname === '/project2/profile' && 'bg-black',
       )}
     >
       <div className="flex w-full justify-between container mx-auto">

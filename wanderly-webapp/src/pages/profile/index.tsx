@@ -2,9 +2,12 @@ import { useState, useEffect } from 'react';
 import ProfileMap from '@/components/profileMap/ProfileMap';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { useSession } from '@/lib/hooks/useSession';
+import { useNavigate } from 'react-router-dom';
+import { pathUrl } from '@/lib/utils';
 
 const Profile = () => {
   const { user } = useSession();
+  const navigate = useNavigate();
   const [stats, setStats] = useState({
     total: 0,
     byContinent: {} as Record<string, number>,
@@ -14,7 +17,12 @@ const Profile = () => {
   const countriesVisited = user?.visitedCity.map((city) => city.country);
 
   useEffect(() => {
-    if (!user || !countriesVisited) return;
+    if (!user) {
+      navigate(pathUrl('/login'));
+      return;
+    } else if (!countriesVisited) {
+      return;
+    }
 
     const total = countriesVisited.length;
 
@@ -35,14 +43,13 @@ const Profile = () => {
       byContinent,
       percentage: parseFloat(percentage),
     });
-  }, [user, countriesVisited]);
+  }, [user, countriesVisited, navigate]);
 
-  // if (!user) return <>You are not logged in</>;
   return (
-    <div className="min-h-screen text-center mx-auto pt-32 bg-slate-200 dark:bg-black">
+    <div className="min-h-screen text-center pt-44">
       <h1 className="font-bold text-xl">Welcome back, {user?.username}!</h1>
-      <div className="text-center px-20 pt-10">
-        <Card className="dark:bg-gray-900">
+      <div className="text-center pt-10">
+        <Card className="bg-slate-200 dark:bg-gray-900">
           <CardHeader>
             <CardTitle className="text-lg font-bold">Your Statistics</CardTitle>
           </CardHeader>

@@ -7,12 +7,14 @@ const Layout = () => {
   return (
     <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
       <div className="min-h-screen antialiased font-outfit">
-        <header className="fixed z-30 w-full">
+        <header className="fixed z-50 w-full">
           <Navbar />
         </header>
-        <main>
-          <Outlet />
-        </main>
+        <div className="relative">
+          <main className="container mx-auto">
+            <Outlet />
+          </main>
+        </div>
         <Footer />
       </div>
     </ThemeProvider>

@@ -1,5 +1,5 @@
-import { Button } from '../ui/button';
 import { FaFilter } from 'react-icons/fa6';
+import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import {
   Select,
@@ -20,7 +20,6 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/ui/drawer';
-import { useState } from 'react';
 import { Continent } from '@/types/continent';
 
 interface CityGridHeaderMobileProps {
@@ -40,11 +39,9 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
   applyFilter,
   continents,
 }) => {
-  const [open, setOpen] = useState(false);
-
   return (
     <div className="flex md:hidden flex-row items-center space-x-2 w-3/4 my-2" data-testid="mobile-header">
-      <Drawer open={open} onOpenChange={setOpen}>
+      <Drawer>
         <DrawerTrigger asChild>
           <Button aria-label="filter">
             <FaFilter />
@@ -77,13 +74,13 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
             </Select>
           </div>
 
-          <Separator className="m-1" />
+          <Separator />
 
           <div className="py-2">
             <Select onValueChange={setContinentFilter}>
               <SelectTrigger className="w-11/12 m-auto">
                 <SelectValue
-                  placeholder={continentFilter && continentFilter !== 'none' ? continentFilter : 'Filter by'}
+                  placeholder={continentFilter && continentFilter !== 'none' ? continentFilter : 'Filter by continent'}
                 />
               </SelectTrigger>
               <SelectContent>
