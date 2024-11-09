@@ -23,13 +23,13 @@ const CityCard = ({ city }: CityCardProps) => {
     >
       <div className="absolute inset-0 bg-black opacity-15 rounded-xl"></div>
 
-      <div className="h-4/5 m-1 relative z-20">
+      <div className="h-4/5 m-1 relative">
         <h2 className="text-3xl leading-3">{city.name}</h2>
         <h3 className="text-lg ml-4">{city.country.name}</h3>
       </div>
 
       <Button
-        className="relative z-20 bg-white/90 text-black hover:bg-white/100"
+        className="relative bg-white/90 text-black hover:bg-white/100"
         onClick={handleButtonClick}
         data-cy={city.name}
       >

@@ -6,9 +6,11 @@ import { useSession } from '@/lib/hooks/useSession';
 import { cn, pathUrl } from '@/lib/utils';
 import { Link, useLocation } from 'react-router-dom';
 import { ModeToggle } from './modeToggle';
+import { useMediaQuery } from '@/lib/hooks/useMediaQuery';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const isMobile = useMediaQuery();
   const { user } = useSession();
   const { pathname } = useLocation();
 
@@ -31,7 +33,7 @@ const Navbar = () => {
   return (
     <nav
       className={cn(
-        'z-40 py-2 md:py-4 transition-colors duration-200 ease-in-out text-white',
+        'py-2 md:py-4 transition-colors duration-200 ease-in-out text-white',
         isScrolled && 'bg-black',
         pathname === '/project2/profile' && 'bg-black',
       )}
@@ -44,9 +46,8 @@ const Navbar = () => {
           </Link>
         </div>
         <div className="flex items-center gap-4">
-          <NavbarDesktop user={user} />
+          {isMobile ? <NavbarMobile user={user} /> : <NavbarDesktop user={user} />}
           <ModeToggle />
-          <NavbarMobile user={user} />
         </div>
       </div>
     </nav>

@@ -21,14 +21,14 @@ function App() {
   return (
     <div className="flex flex-col w-full">
       <section className="w-full h-screen">
-        <div aria-hidden className="bg-transparent dark:bg-black/40 absolute inset-0 w-full h-full">
+        <div className="bg-transparent dark:bg-black/40 absolute inset-0 w-full h-full">
           <CrossfadeImage
             src={imageArray[bgIndex]}
             duration={200}
             timingFunction="ease-in-out"
             alt={textArray[bgIndex]}
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-            containerClass="w-full h-screen -z-20"
+            containerClass="w-full h-screen -z-10"
           />
         </div>
 
@@ -49,7 +49,7 @@ function App() {
             <Button
               asChild
               variant="ghost"
-              className="bg-white/90 dark:bg-black/80  text-3xl px-12 py-8 text-black dark:text-white w-fit"
+              className="bg-white/90 dark:bg-black/80 cursor-pointer text-3xl px-12 py-8 text-black dark:text-white w-fit"
             >
               <ScrollLink
                 activeClass="active"

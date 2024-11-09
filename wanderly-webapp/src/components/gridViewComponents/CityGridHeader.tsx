@@ -10,6 +10,7 @@ import {
 } from '@/redux/features/continents/continentSlice';
 import { useDebouncedCallback } from 'use-debounce';
 import { Button } from '@/components/ui/button';
+import { useMediaQuery } from '@/lib/hooks/useMediaQuery';
 
 interface CityGridHeaderProps {
   setSortOrder: (value: 'asc' | 'desc' | 'population-desc' | 'population-asc') => void;
@@ -35,6 +36,8 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
   const continentStatus = useAppSelector(selectContinentStatus);
   const continents = useAppSelector(selectAllContinents);
 
+  const isMobile = useMediaQuery();
+
   useEffect(() => {
     if (continentStatus === 'idle') {
       dispatch(fetchContinents());
@@ -47,7 +50,7 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
   }, 200);
 
   return (
-    <div className="flex items-center gap-4 w-full">
+    <div className="flex items-center gap-4 w-full z-20">
       <Input
         placeholder="Search"
         className="flex-grow"
@@ -56,21 +59,24 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
         }}
       />
       <div className="flex gap-2 items-center">
-        <CityGridHeaderMobile
-          setSortOrder={setSortOrder}
-          sortOrder={sortOrder}
-          setContinentFilter={setContinentFilter}
-          continentFilter={continentFilter}
-          applyFilter={applyFilter}
-          continents={continents}
-        />
-        <CityGridHeaderDesktop
-          applyFilter={applyFilter}
-          setSortOrder={setSortOrder}
-          setContinentFilter={setContinentFilter}
-          continentFilter={continentFilter}
-          continents={continents}
-        />
+        {isMobile ? (
+          <CityGridHeaderMobile
+            setSortOrder={setSortOrder}
+            sortOrder={sortOrder}
+            setContinentFilter={setContinentFilter}
+            continentFilter={continentFilter}
+            applyFilter={applyFilter}
+            continents={continents}
+          />
+        ) : (
+          <CityGridHeaderDesktop
+            applyFilter={applyFilter}
+            setSortOrder={setSortOrder}
+            setContinentFilter={setContinentFilter}
+            continentFilter={continentFilter}
+            continents={continents}
+          />
+        )}
         <Button onClick={() => setToggleView(!toggleView)}>Toggle View</Button>
       </div>
     </div>

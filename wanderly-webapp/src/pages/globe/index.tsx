@@ -115,7 +115,7 @@ const GlobePage = () => {
 
   return (
     <div className="flex flex-col h-screen w-full overflow-hidden">
-      <div className="absolute inset-0 z-0 flex justify-center items-center">
+      <div className="absolute inset-0 flex justify-center items-center">
         <Globe
           key={windowSize}
           ref={globeRef}
@@ -139,7 +139,7 @@ const GlobePage = () => {
       </div>
 
       <div className="container relative h-screen flex flex-col">
-        <section className="z-40 flex flex-col lg:flex-row justify-between items-center lg:items-start w-full h-full my-40 mx-1">
+        <section className="z-10 flex flex-col lg:flex-row justify-between items-center lg:items-start w-full h-full my-40 mx-1">
           <Select
             onValueChange={(value) => {
               if (value === 'reset') {

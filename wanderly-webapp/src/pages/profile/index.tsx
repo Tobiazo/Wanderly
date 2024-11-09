@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { pathUrl } from '@/lib/utils';
 
 const Profile = () => {
-  const { user } = useSession();
+  const { user, isLoading } = useSession();
   const navigate = useNavigate();
   const [stats, setStats] = useState({
     total: 0,
@@ -17,12 +17,15 @@ const Profile = () => {
   const countriesVisited = user?.visitedCity.map((city) => city.country);
 
   useEffect(() => {
+    if (isLoading) return;
     if (!user) {
       navigate(pathUrl('/login'));
       return;
-    } else if (!countriesVisited) {
-      return;
     }
+  }, [user, isLoading, navigate]);
+
+  useEffect(() => {
+    if (!user || !countriesVisited) return;
 
     const total = countriesVisited.length;
 
@@ -43,7 +46,7 @@ const Profile = () => {
       byContinent,
       percentage: parseFloat(percentage),
     });
-  }, [user, countriesVisited, navigate]);
+  }, [user, countriesVisited]);
 
   return (
     <div className="min-h-screen text-center pt-44">

@@ -40,14 +40,14 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
   continents,
 }) => {
   return (
-    <div className="flex md:hidden flex-row items-center space-x-2 w-3/4 my-2" data-testid="mobile-header">
+    <div className="flex flex-row items-center space-x-2 w-3/4 my-2" data-testid="mobile-header">
       <Drawer>
         <DrawerTrigger asChild>
           <Button aria-label="filter">
             <FaFilter />
           </Button>
         </DrawerTrigger>
-        <DrawerContent>
+        <DrawerContent className="space-y-4">
           <DrawerHeader className="text-left">
             <DrawerTitle>Filters and Sorting</DrawerTitle>
             <DrawerDescription>Adjust the filters and sorting to find the perfect city for you.</DrawerDescription>

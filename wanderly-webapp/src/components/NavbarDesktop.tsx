@@ -9,7 +9,7 @@ export default function NavbarDesktop({ user }: { user: User | null }) {
   const dispatch = useAppDispatch();
 
   return (
-    <div className="items-center hidden md:flex gap-4">
+    <div className="items-center flex gap-4">
       <Button asChild className="text-2xl text-white p-4" variant="link">
         <Link to={pathUrl('/')}>Home</Link>
       </Button>
