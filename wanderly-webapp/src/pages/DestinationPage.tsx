@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { selectCityStatus, fetchCity, selectCityByName } from '@/redux/features/city/citySlice';
 import { userUpdateVisited, userUpdateWantToVisit } from '@/redux/features/auth/authSlice';
-import { useSession } from '@/lib/hooks/useSession';
+import { useSession } from '@/hooks/useSession';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 

@@ -2,11 +2,11 @@ import NavbarMobile from './NavbarMobile';
 import NavbarDesktop from './NavbarDesktop';
 import { Earth } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { useSession } from '@/lib/hooks/useSession';
+import { useSession } from '@/hooks/useSession';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { cn, pathUrl } from '@/lib/utils';
 import { Link, useLocation } from 'react-router-dom';
 import { ModeToggle } from './modeToggle';
-import { useMediaQuery } from '@/lib/hooks/useMediaQuery';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);

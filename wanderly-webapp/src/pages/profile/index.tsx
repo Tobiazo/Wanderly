@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import ProfileMap from '@/components/profileMap/ProfileMap';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
-import { useSession } from '@/lib/hooks/useSession';
+import { useSession } from '@/hooks/useSession';
 import { useNavigate } from 'react-router-dom';
 import { pathUrl } from '@/lib/utils';
 

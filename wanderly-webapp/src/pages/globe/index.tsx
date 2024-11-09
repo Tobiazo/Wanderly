@@ -4,7 +4,7 @@ import { Select, SelectTrigger, SelectContent, SelectItem } from '@/components/u
 import { haversineDistance } from './utils';
 import type { GlobeMethods } from 'react-globe.gl';
 import { useDebouncedCallback } from 'use-debounce';
-import { useSession } from '@/lib/hooks/useSession';
+import { useSession } from '@/hooks/useSession';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { fetchAllCities, selectAllCities } from '@/redux/features/city/citySlice';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';

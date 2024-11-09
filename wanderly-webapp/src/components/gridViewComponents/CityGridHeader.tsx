@@ -10,7 +10,7 @@ import {
 } from '@/redux/features/continents/continentSlice';
 import { useDebouncedCallback } from 'use-debounce';
 import { Button } from '@/components/ui/button';
-import { useMediaQuery } from '@/lib/hooks/useMediaQuery';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 interface CityGridHeaderProps {
   setSortOrder: (value: 'asc' | 'desc' | 'population-desc' | 'population-asc') => void;
