@@ -4,8 +4,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { useSession } from '@/hooks/useSession';
 import { useNavigate } from 'react-router-dom';
 import { pathUrl } from '@/lib/utils';
-import { PieChart, Pie } from 'recharts';
-import { Tooltip } from '@/components/ui/tooltip';
+import { PieChart, Pie, Cell, Tooltip } from 'recharts';
 
 const Profile = () => {
   const { user, isLoading } = useSession();
@@ -19,6 +18,12 @@ const Profile = () => {
   const colors = ['#0000FF', '#1E90FF', '#4169E1', '#00BFFF', '#87CEEB', '#4682B4', '#ADD8E6'];
 
   const countriesVisited = user?.visitedCity.map((city) => city.country);
+
+  const continentData = Object.keys(stats.byContinent).map((continent, index) => ({
+    name: continent,
+    value: stats.byContinent[continent],
+    fill: colors[index % colors.length],
+  }));
 
   useEffect(() => {
     if (isLoading) return;
@@ -85,7 +90,7 @@ const Profile = () => {
                 fill="#a87026"
                 label={({ name, value }) => `${name}: ${value}`}
               >
-                {continentData.map((entry, index) => (
+                {continentData.map((_, index) => (
                   <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />
                 ))}
               </Pie>
