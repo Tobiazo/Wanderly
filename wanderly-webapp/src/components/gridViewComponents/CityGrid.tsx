@@ -11,6 +11,7 @@ import {
   selectMoreCityPages,
 } from '@/redux/features/city/citySlice';
 import BeatLoader from 'react-spinners/BeatLoader';
+import { getNumberOfCities } from '@/dataAccess/getNumberOfCities';
 
 const PAGE_SIZE = 12;
 
@@ -20,6 +21,7 @@ const CityGrid = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [, setCurrentPage] = useState(0);
   const [toggleView, setToggleView] = useState(true);
+  const [cityAmount, setCityAmount] = useState(0);
 
   const morePages = useAppSelector(selectMoreCityPages);
   const cities = useAppSelector(selectAllCities);
@@ -29,6 +31,18 @@ const CityGrid = () => {
   const loadingRef = useRef(false);
 
   const loading = cityStatus === 'pending';
+
+
+  const fetchCityAmount = useCallback(async () => {
+    try {
+      const cityAmount = await getNumberOfCities(continentFilter, searchTerm);
+      setCityAmount(cityAmount);
+    } catch (error) {
+      console.error('Error fetching city amount:', error);
+    }
+  }, [continentFilter, searchTerm]);
+  
+
 
   const loadCities = useCallback(
     async (page: number) => {
@@ -70,6 +84,7 @@ const CityGrid = () => {
 
   const applyFilter = useCallback(() => {
     setCurrentPage(1);
+    fetchCityAmount()
     dispatch(
       filterCities({
         pageSize: PAGE_SIZE,
@@ -79,7 +94,7 @@ const CityGrid = () => {
         searchTerm,
       }),
     );
-  }, [continentFilter, dispatch, searchTerm, sortOrder]);
+  }, [continentFilter, dispatch, fetchCityAmount, searchTerm, sortOrder]);
 
   return (
     <div className="flex flex-col w-full items-center">
@@ -95,6 +110,7 @@ const CityGrid = () => {
           applyFilter={applyFilter}
         />
       </div>
+      { !loading && (<p className='mb-2'> Showing {cityAmount} results </p>)}
 
       {toggleView ? (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">

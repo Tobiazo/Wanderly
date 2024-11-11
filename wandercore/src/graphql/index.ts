@@ -135,6 +135,38 @@ export const RootQuery = new GraphQLObjectType({
 				return city;
 			},
 		},
+		cityAmount: {
+			type: GraphQLInt,
+			args: {
+			  continentId: { type: GraphQLString },
+			  searchTerm: { type: GraphQLString },
+			},
+			resolve: async (
+			  _,
+			  { continentId, searchTerm }
+			) => {
+			  const filter = {
+				...(continentId
+					? {
+						country: {
+							continentId: continentId ?? undefined,
+						},
+					}
+				: {}),
+				...(searchTerm && {
+					OR: [
+						{ name: { contains: searchTerm } },
+						{ description: { contains: searchTerm } },
+					],
+				}),
+			  };
+		  
+			  return await prisma.city.count({
+				where: filter,
+			  });
+			},
+		  },
+		  
 		user: {
 			type: UserType,
 			resolve: async (_, __, context) => {
