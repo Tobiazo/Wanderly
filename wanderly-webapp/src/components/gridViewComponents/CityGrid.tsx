@@ -103,7 +103,7 @@ const CityGrid = () => {
           ))}
         </div>
       ) : (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 z-20">
           {cities.map((city) => (
             <CityListItem city={city} key={city.name} />
           ))}

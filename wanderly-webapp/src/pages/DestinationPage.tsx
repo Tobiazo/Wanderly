@@ -12,7 +12,6 @@ import { Separator } from '@/components/ui/separator';
 
 const DestinationPage = () => {
   const { user, isLoggedIn } = useSession();
-
   const { cityName } = useParams();
   const [visited, setVisited] = useState(user?.visitedCity.some((city) => city.name === cityName));
   const [wantsToVisit, setWantsToVisit] = useState(user?.wantToVisitCity.some((city) => city.name === cityName));

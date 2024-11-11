@@ -1,13 +1,18 @@
 import { useState, useEffect } from 'react';
 import ProfileMap from '@/components/profileMap/ProfileMap';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { useSession } from '@/hooks/useSession';
 import { useNavigate } from 'react-router-dom';
 import { pathUrl } from '@/lib/utils';
-import { PieChart, Pie, Cell, Tooltip } from 'recharts';
+import { ContinentChart } from './continentChart';
+import { useTheme } from '@/components/themeProvider';
+
+const LIGHT_COLORS = ['#FF1493', '#FF69B4', '#FF4500', '#FF6347', '#FFA07A', '#FF8C00', '#FFD700'];
+const DARK_COLORS = ['#00008B', '#003366', '#2F4F4F', '#006400', '#228B22', '#4B0082', '#191970'];
 
 const Profile = () => {
   const { user, isLoading } = useSession();
+  const { theme } = useTheme();
   const navigate = useNavigate();
   const [stats, setStats] = useState({
     total: 0,
@@ -15,14 +20,14 @@ const Profile = () => {
     percentage: 0,
   });
 
-  const colors = ['#0000FF', '#1E90FF', '#4169E1', '#00BFFF', '#87CEEB', '#4682B4', '#ADD8E6'];
+  const colors = theme === 'dark' ? LIGHT_COLORS : DARK_COLORS;
 
   const countriesVisited = user?.visitedCity.map((city) => city.country);
 
-  const continentData = Object.keys(stats.byContinent).map((continent, index) => ({
-    name: continent,
-    value: stats.byContinent[continent],
-    fill: colors[index % colors.length],
+  const continentData = Object.keys(stats.byContinent).map((continent, idx) => ({
+    continent,
+    visited: stats.byContinent[continent],
+    fill: colors[idx % colors.length],
   }));
 
   useEffect(() => {
@@ -50,54 +55,43 @@ const Profile = () => {
     const totalCountriesInWorld = 195;
     const percentage = ((total / totalCountriesInWorld) * 100).toFixed(2);
 
-    setStats({
-      total,
-      byContinent,
-      percentage: parseFloat(percentage),
+    setStats((prevStats) => {
+      const newStats = {
+        total,
+        byContinent,
+        percentage: parseFloat(percentage),
+      };
+
+      if (
+        prevStats.total !== newStats.total ||
+        JSON.stringify(prevStats.byContinent) !== JSON.stringify(newStats.byContinent) ||
+        prevStats.percentage !== newStats.percentage
+      ) {
+        return newStats;
+      }
+
+      return prevStats;
     });
   }, [user, countriesVisited]);
 
   return (
-    <div className="min-h-screen text-center pt-44">
+    <div className="min-h-screen text-center pt-44 pb-10">
       <h1 className="font-bold text-xl">Welcome back, {user?.username}!</h1>
-      <div className="text-center pt-10">
-        <Card className="bg-slate-200 dark:bg-gray-900">
+      <div className="text-center pt-10 flex flex-col md:flex-row gap-4">
+        <Card className="bg-slate-200 dark:bg-gray-900 flex-1">
           <CardHeader>
-            <CardTitle className="text-lg font-bold">Your Statistics</CardTitle>
+            <CardTitle>Statistics</CardTitle>
+            <CardDescription>Your personal stats</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="">
-              <p className="font-bold mb-2">Statistics</p>
-              <p className="my-2">You have visited {stats.total} cities</p>
-              <p className="my-2">Countries Visited: {stats.total}</p>
-              <p className="my-2">Continents visited: </p>
-              <p className="my-2">Percentage of Countries Visited: {stats.percentage}%</p>
-            </div>
+            <p className="my-2">You have visited {stats.total} cities.</p>
+            <p className="my-2">Countries Visited: {stats.total}.</p>
+            <p className="my-2">Continents visited: {continentData.length}.</p>
+            <p className="my-2">Percentage of Countries Visited: {stats.percentage}%.</p>
           </CardContent>
         </Card>
 
-        <Card className="w-full lg:w-1/2 p-4">
-          <CardContent className="">
-            <p className="font-bold mb-4">Amount of countries visited in each continent</p>
-            <PieChart width={400} height={200}>
-              <Pie
-                dataKey="value"
-                isAnimationActive={false}
-                data={continentData}
-                cx="50%"
-                cy="50%"
-                outerRadius={60}
-                fill="#a87026"
-                label={({ name, value }) => `${name}: ${value}`}
-              >
-                {continentData.map((_, index) => (
-                  <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />
-                ))}
-              </Pie>
-              <Tooltip />
-            </PieChart>
-          </CardContent>
-        </Card>
+        <ContinentChart className="bg-slate-200 dark:bg-gray-900 flex-1" chartData={continentData} />
       </div>
       <div className="w-full mt-4 container mx-auto">
         <ProfileMap countries={countriesVisited} />
