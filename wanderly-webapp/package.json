@@ -55,6 +55,7 @@
     "react-spinners": "^0.14.1",
     "react-svg-worldmap": "^2.0.0-alpha.16",
     "react-use-scroll-snap": "^1.0.0",
+    "recharts": "^2.13.3",
     "tailwind-merge": "^2.5.2",
     "tailwindcss-animate": "^1.0.7",
     "three": "^0.169.0",

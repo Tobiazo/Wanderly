@@ -3,6 +3,7 @@ import WorldMap from 'react-svg-worldmap';
 
 const ProfileMap = ({ countries }: { countries?: Country[] }) => {
   const displayVisited = countries?.map((element) => {
+
     return { country: element.isocode, value: 1 };
   });
 
