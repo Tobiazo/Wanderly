@@ -4,9 +4,10 @@ import { Select, SelectTrigger, SelectContent, SelectItem } from '@/components/u
 import { haversineDistance } from './utils';
 import type { GlobeMethods } from 'react-globe.gl';
 import { useDebouncedCallback } from 'use-debounce';
-import { useSession } from '@/lib/hooks/useSession';
+import { useSession } from '@/hooks/useSession';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { fetchAllCities, selectAllCities } from '@/redux/features/city/citySlice';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 
 type GlobeCountry = {
   name: string;
@@ -113,8 +114,8 @@ const GlobePage = () => {
   if (isLoading) return <>Loading</>;
 
   return (
-    <div className="flex flex-col h-screen w-full overflow-hidden relative">
-      <div className="absolute inset-0 z-0 flex justify-center items-center">
+    <div className="flex flex-col h-screen w-full overflow-hidden">
+      <div className="absolute inset-0 flex justify-center items-center">
         <Globe
           key={windowSize}
           ref={globeRef}
@@ -137,38 +138,42 @@ const GlobePage = () => {
         />
       </div>
 
-      {selectedCountry && flightTime && (
-        <section className="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-white p-2 rounded-md shadow-md w-11/12 max-w-xs text-sm z-50 md:w-64 md:max-w-sm md:top-40 md:right-10 md:left-auto md:bottom-auto md:text-base">
-          <h2 className="text-lg font-bold mb-1">Oslo to {selectedCountry.name}</h2>
-          <p>Flight time from Oslo: {flightTime} hours</p>
-          <p className="mt-1">Latitude: {selectedCountry.lat}</p>
-          <p>Longitude: {selectedCountry.lng}</p>
-        </section>
-      )}
+      <div className="container relative h-screen flex flex-col">
+        <section className="z-10 flex flex-col lg:flex-row justify-between items-center lg:items-start w-full h-full my-40 mx-1">
+          <Select
+            onValueChange={(value) => {
+              if (value === 'reset') {
+                resetSelection();
+              } else {
+                const selectedCity = destinations.find((city) => city.name === value);
+                handleLabelClick(selectedCity as GlobeCountry);
+              }
+            }}
+          >
+            <SelectTrigger className="max-w-xs">
+              {selectedCountry?.name || (isLoggedIn ? 'You Want To Visit' : 'Select Destination')}
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="reset">{isLoggedIn ? 'You Want To Visit' : 'Select Destination'}</SelectItem>
+              {destinations.map((city) => (
+                <SelectItem key={city.name} value={city.name}>
+                  {city.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
 
-      <div className="fixed top-28 left-1/2 transform -translate-x-1/2 z-50 w-60 md:top-40 md:left-16 md:transform-none">
-        <Select
-          onValueChange={(value) => {
-            if (value === 'reset') {
-              resetSelection();
-            } else {
-              const selectedCity = destinations.find((city) => city.name === value);
-              handleLabelClick(selectedCity as GlobeCountry);
-            }
-          }}
-        >
-          <SelectTrigger className="bg-black text-white px-4 py-2 rounded-md shadow-md w-full">
-            {selectedCountry?.name || (isLoggedIn ? 'Your Want To Visit' : 'Select Destination')}
-          </SelectTrigger>
-          <SelectContent className="bg-black text-white">
-            <SelectItem value="reset">{isLoggedIn ? 'Your Want To Visit' : 'Select Destination'}</SelectItem>
-            {destinations.map((city) => (
-              <SelectItem key={city.name} value={city.name}>
-                {city.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+          {selectedCountry && flightTime && (
+            <Card className="w-fit max-w-xs">
+              <CardHeader className="text-lg font-bold">Oslo to {selectedCountry.name}</CardHeader>
+              <CardContent className="flex flex-col gap-1">
+                <span>Flight time from Oslo: {flightTime} hours</span>
+                <span>Latitude: {selectedCountry.lat}</span>
+                <span>Longitude: {selectedCountry.lng}</span>
+              </CardContent>
+            </Card>
+          )}
+        </section>
       </div>
     </div>
   );

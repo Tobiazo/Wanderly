@@ -23,7 +23,7 @@ export default function NavbarMobile({ user }: { user: User | null }) {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="block md:hidden">
+        <Button variant="ghost" size="icon">
           <Menu color="white" size={35} />
         </Button>
       </SheetTrigger>

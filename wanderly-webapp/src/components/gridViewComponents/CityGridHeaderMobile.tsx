@@ -1,6 +1,5 @@
-import { Button } from '../ui/button';
-import { Input } from '@/components/ui/input';
 import { FaFilter } from 'react-icons/fa6';
+import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import {
   Select,
@@ -21,16 +20,13 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '@/components/ui/drawer';
-import { useState } from 'react';
 import { Continent } from '@/types/continent';
-import { useDebouncedCallback } from 'use-debounce';
 
 interface CityGridHeaderMobileProps {
   setSortOrder: (value: 'asc' | 'desc' | 'population-asc' | 'population-desc') => void;
   sortOrder: string;
   setContinentFilter: (value: string) => void;
   continentFilter: string;
-  setSearchTerm: (value: string) => void;
   applyFilter: () => void;
   continents: Continent[];
 }
@@ -40,35 +36,18 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
   sortOrder,
   setContinentFilter,
   continentFilter,
-  setSearchTerm,
   applyFilter,
   continents,
 }) => {
-  const [open, setOpen] = useState(false);
-
-  const debounce = useDebouncedCallback((value: string) => {
-    setSearchTerm(value);
-    applyFilter();
-  }, 200);
-
   return (
-    <div className="flex md:hidden flex-row items-center space-x-2 w-3/4 my-2" data-testid="mobile-header">
-      {/* Search */}
-      <Input
-        type="query"
-        placeholder="Search for anything"
-        onChange={(e) => {
-          debounce(e.target.value);
-        }}
-      />
-
-      <Drawer open={open} onOpenChange={setOpen}>
+    <div className="flex flex-row items-center space-x-2 w-3/4 my-2" data-testid="mobile-header">
+      <Drawer>
         <DrawerTrigger asChild>
           <Button aria-label="filter">
             <FaFilter />
           </Button>
         </DrawerTrigger>
-        <DrawerContent>
+        <DrawerContent className="space-y-4">
           <DrawerHeader className="text-left">
             <DrawerTitle>Filters and Sorting</DrawerTitle>
             <DrawerDescription>Adjust the filters and sorting to find the perfect city for you.</DrawerDescription>
@@ -84,24 +63,24 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
-                  <SelectLabel> Alphabetic </SelectLabel>
+                  <SelectLabel>Alphabetic</SelectLabel>
                   <SelectItem value="asc">A to Z</SelectItem>
                   <SelectItem value="desc">Z to A</SelectItem>
-                  <SelectLabel> Population </SelectLabel>
-                  <SelectItem value="population-asc"> Low to High </SelectItem>
-                  <SelectItem value="population-desc"> High to Low </SelectItem>
+                  <SelectLabel>Population</SelectLabel>
+                  <SelectItem value="population-asc">Low to High</SelectItem>
+                  <SelectItem value="population-desc">High to Low</SelectItem>
                 </SelectGroup>
               </SelectContent>
             </Select>
           </div>
 
-          <Separator className="m-1" />
+          <Separator />
 
           <div className="py-2">
             <Select onValueChange={setContinentFilter}>
               <SelectTrigger className="w-11/12 m-auto">
                 <SelectValue
-                  placeholder={continentFilter && continentFilter !== 'none' ? continentFilter : 'Filter by'}
+                  placeholder={continentFilter && continentFilter !== 'none' ? continentFilter : 'Filter by continent'}
                 />
               </SelectTrigger>
               <SelectContent>
