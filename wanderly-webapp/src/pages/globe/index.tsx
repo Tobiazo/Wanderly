@@ -97,7 +97,17 @@ const GlobePage = () => {
     }
   };
 
-  const arcsData = selectedCountry
+  type ArcData = {
+    startLat: number;
+    startLng: number;
+    endLat: number;
+    endLng: number;
+    color: [string, string];
+    dashLength: number;
+    animationSpeed: number;
+  };
+
+  const arcsData: ArcData[] = selectedCountry
     ? [
         {
           startLat: 59.9139,
@@ -111,11 +121,20 @@ const GlobePage = () => {
       ]
     : [];
 
+  const arcAltitude = (arc: ArcData) => {
+    const minAltitude = 0.1;
+    const maxAltitude = 0.5;
+    const maxDistance = 20000;
+
+    const distance = haversineDistance(arc.startLat, arc.startLng, arc.endLat, arc.endLng);
+
+    return minAltitude + (Math.min(distance, maxDistance) / maxDistance) * (maxAltitude - minAltitude);
+  };
   if (isLoading) return <>Loading</>;
 
   return (
     <div className="flex flex-col h-screen w-full overflow-hidden">
-      <div className="absolute inset-0 flex justify-center items-center">
+      <div className="absolute inset-0 z-0 flex justify-center items-center overflow-hidden">
         <Globe
           key={windowSize}
           ref={globeRef}
@@ -134,35 +153,36 @@ const GlobePage = () => {
           arcDashGap={0}
           arcDashInitialGap={0}
           arcDashAnimateTime={4000}
-          arcAltitude={0.1}
+          arcAltitude={(arc) => arcAltitude(arc as ArcData)}
         />
       </div>
 
-      <div className="container relative h-screen flex flex-col">
-        <section className="z-10 flex flex-col lg:flex-row justify-between items-center lg:items-start w-full h-full my-40 mx-1">
-          <Select
-            onValueChange={(value) => {
-              if (value === 'reset') {
-                resetSelection();
-              } else {
-                const selectedCity = destinations.find((city) => city.name === value);
-                handleLabelClick(selectedCity as GlobeCountry);
-              }
-            }}
-          >
-            <SelectTrigger className="max-w-xs">
-              {selectedCountry?.name || (isLoggedIn ? 'You Want To Visit' : 'Select Destination')}
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="reset">{isLoggedIn ? 'You Want To Visit' : 'Select Destination'}</SelectItem>
-              {destinations.map((city) => (
-                <SelectItem key={city.name} value={city.name}>
-                  {city.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-
+      <div className="container relative h-screen flex flex-col pointer-events-none">
+        <section className="z-50 flex flex-col lg:flex-row justify-between items-center lg:items-start w-full h-full my-40 mx-1">
+          <div className="pointer-events-auto">
+            <Select
+              onValueChange={(value) => {
+                if (value === 'reset') {
+                  resetSelection();
+                } else {
+                  const selectedCity = destinations.find((city) => city.name === value);
+                  handleLabelClick(selectedCity as GlobeCountry);
+                }
+              }}
+            >
+              <SelectTrigger className="max-w-xs min-w-xs">
+                {selectedCountry?.name || (isLoggedIn ? 'You Want To Visit' : 'Select Destination')}
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="reset">{isLoggedIn ? 'You Want To Visit' : 'Select Destination'}</SelectItem>
+                {destinations.map((city) => (
+                  <SelectItem key={city.name} value={city.name}>
+                    {city.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
           {selectedCountry && flightTime && (
             <Card className="w-fit max-w-xs">
               <CardHeader className="text-lg font-bold">Oslo to {selectedCountry.name}</CardHeader>
