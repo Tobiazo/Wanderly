@@ -1,6 +1,6 @@
 {
-    "extends": "./tsconfig.json",
-    "compilerOptions": {
-      "types": ["cypress"]
-    }
-  }
+  "compilerOptions": {
+    "types": ["cypress", "./tests/cypress/support/cypress.d.ts"]
+  },
+  "include": ["tests/cypress/**/*.ts"]
+}

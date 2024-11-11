@@ -20,6 +20,7 @@ const CityCard = ({ city }: CityCardProps) => {
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}
+      data-cy={city.name}
     >
       <div className="absolute inset-0 bg-black opacity-15 rounded-xl"></div>
 
@@ -31,7 +32,7 @@ const CityCard = ({ city }: CityCardProps) => {
       <Button
         className="relative z-20 bg-white/90 text-black hover:bg-white/100"
         onClick={handleButtonClick}
-        data-cy={city.name}
+        data-cy={`${city.name}-button`}
       >
         Explore
       </Button>

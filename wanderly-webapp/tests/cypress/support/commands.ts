@@ -35,3 +35,18 @@
 //     }
 //   }
 // }
+
+Cypress.Commands.add('login', (username) => {
+  cy.visit('/login');
+
+  cy.get('input[name=username]').type(`${username}{enter}`);
+
+  // we should be redirected to /
+  cy.url().should('include', '/');
+
+  // our auth cookie should be present
+  cy.getCookie('auth_session').should('exist');
+
+  // UI should reflect this user being logged in
+  cy.contains('Profile').should('be.visible');
+});

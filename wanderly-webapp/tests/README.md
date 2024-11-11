@@ -39,8 +39,11 @@ We are using [Cypress](https://www.cypress.io/) for our End to End tests. Cypres
 ### Running End to End Tests
 
 To run the End-2-end tests:
-
-1. From the wanderly-webapp folder use the following command:
+1. Make sure the development server is running. From the wanderly-webapp folder run
+    ```bash
+    npm run dev
+    ```
+2. Open another terminal window and run the following command:
    ```bash
    npx cypress run
    ```
