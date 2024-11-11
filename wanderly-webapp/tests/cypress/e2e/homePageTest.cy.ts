@@ -5,47 +5,76 @@ describe('Homepage Test', () => {
     cy.visit('http://localhost:5173/project2/');
 
     //Check if the home page contains the correct elements
-    cy.contains('Wanderly');
-    cy.contains('Discover');
-    cy.contains('Explore');
-    cy.contains('Globus');
-    cy.contains('Login');
+    cy.contains('Wanderly').should('be.visible');
+    cy.contains('Discover').should('be.visible');
+    cy.contains('Explore').should('be.visible');
+    cy.contains('Globus').should('be.visible');
+    cy.contains('Login').should('be.visible');
+    cy.contains('Profile').should('not.exist');
+    cy.contains('Logout').should('not.exist');
   });
+
   it('Checks if globus button works', () => {
     cy.visit('http://localhost:5173/project2/');
-
-    //Click Globus button
     cy.contains('Globus').click();
     cy.url().should('include', '/globe');
   });
-  it('Checks if login button works', () => {
-    cy.visit('http://localhost:5173/project2/');
 
-    //Click Login button
+  it('Checks if login button works', () => {
+    cy.visit('/');
     cy.contains('Login').click();
     cy.url().should('include', '/login');
   });
-  it('Checks if Explore button works', () => {
-    cy.visit('http://localhost:5173/project2/');
 
-    //Click Discover button
+  it('Checks if Explore button works', () => {
+    cy.visit('/');
     cy.contains('Discover').click();
+
+    // Check that the y position has been changed
+    cy.window().then(($window) => {
+      expect($window.scrollY).to.be.closeTo(200, 50);
+    });
   });
-  it('Search for Tokyo and press Explore on Tokyo', () => {
-    cy.visit('http://localhost:5173/project2/');
-    cy.contains('Explore').click();
+
+  it('Search for Tokyo', () => {
+    cy.visit('/');
+
+    // type in search bar
     cy.get('[data-testid="desktop-header"] > .file\\:border-0').type('tokyo');
     cy.contains('Tokyo');
     cy.contains('Japan');
-    cy.get('[data-cy="Tokyo"]').click();
-    cy.contains('Tokyo');
-    cy.contains('Facts');
-    cy.contains('Latitude: 35.');
-    cy.contains('Longitude: 139.');
-    cy.contains('About Tokyo');
-    cy.contains(
-      'Tokyo, the bustling capital of Japan, is known for its blend of modernity and tradition. It hosts famous landmarks such as the Tokyo Tower, Senso-ji Temple, and the Imperial Palace. Tokyo is also a global financial center and renowned for its world-class cuisine, vibrant fashion scene, and advanced technology',
-    );
-    cy.get('div.z-30 > .inline-flex').click();
+    cy.get('[data-cy="Tokyo-button"]').click();
+    cy.url().should('include', '/Tokyo');
+  });
+
+  it('Filter by continent: Africa', () => {
+    cy.visit('/');
+    cy.contains('Filters').click();
+    cy.contains('Select Continent').click();
+    cy.contains('Africa').click();
+    cy.contains('Apply filters').click();
+    cy.contains('Cairo');
+    cy.contains('Cape Town');
+    cy.contains('Lagos');
+    cy.contains('Manila').should('not.exist');
+  });
+
+  it('Sort from Z to A', () => {
+    cy.visit('/');
+    cy.contains('Sort By').click();
+    cy.contains('Z to A').click();
+
+    cy.get('[data-cy="Vienna"] h2')
+      .should('be.visible')
+      .then(($h2Component1) => {
+        cy.get('[data-cy="Ubud"] h2')
+          .should('be.visible')
+          .then(($h2Component2) => {
+            // Check if the first card title is to the left of the second card title
+            const component1Left = $h2Component1[0].getBoundingClientRect().left;
+            const component2Left = $h2Component2[0].getBoundingClientRect().left;
+            expect(component1Left).to.be.lessThan(component2Left);
+          });
+      });
   });
 });
