@@ -2,20 +2,22 @@ import { useEffect } from 'react';
 import { CityGridHeaderDesktop } from './CityGridHeaderDesktop';
 import { CityGridHeaderMobile } from './CityGridHeaderMobile';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
+import { Input } from '@/components/ui/input';
 import {
   fetchContinents,
   selectAllContinents,
   selectContinentStatus,
 } from '@/redux/features/continents/continentSlice';
+import { useDebouncedCallback } from 'use-debounce';
+import { Button } from '@/components/ui/button';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 interface CityGridHeaderProps {
-  setSortOrder: (value: 'asc' | 'desc') => void;
-  sortOrder: 'asc' | 'desc';
+  setSortOrder: (value: 'asc' | 'desc' | 'population-desc' | 'population-asc') => void;
+  sortOrder: 'asc' | 'desc' | 'population-desc' | 'population-asc';
   setToggleView: (value: boolean) => void;
   setContinentFilter: (value: string) => void;
   continentFilter: string;
-  populationRange: number[];
-  setPopulationRange: (value: number[]) => void;
   toggleView: boolean;
   setSearchTerm: (value: string) => void;
   applyFilter: () => void;
@@ -25,8 +27,6 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
   sortOrder,
   setContinentFilter,
   continentFilter,
-  populationRange,
-  setPopulationRange,
   setToggleView,
   toggleView,
   setSearchTerm,
@@ -36,39 +36,50 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
   const continentStatus = useAppSelector(selectContinentStatus);
   const continents = useAppSelector(selectAllContinents);
 
+  const isMobile = useMediaQuery();
+
   useEffect(() => {
     if (continentStatus === 'idle') {
       dispatch(fetchContinents());
     }
   }, [dispatch, continentStatus]);
 
+  const debounce = useDebouncedCallback((value: string) => {
+    setSearchTerm(value);
+    applyFilter();
+  }, 200);
+
   return (
-    <>
-      <CityGridHeaderMobile
-        setSortOrder={setSortOrder}
-        sortOrder={sortOrder}
-        setContinentFilter={setContinentFilter}
-        continentFilter={continentFilter}
-        populationRange={populationRange}
-        setPopulationRange={setPopulationRange}
-        setSearchTerm={setSearchTerm}
-        applyFilter={applyFilter}
-        continents={continents}
+    <div className="flex items-center gap-4 w-full z-20">
+      <Input
+        placeholder="Search"
+        className="flex-grow"
+        onChange={(e) => {
+          debounce(e.target.value);
+        }}
       />
-      <CityGridHeaderDesktop
-        setSortOrder={setSortOrder}
-        sortOrder={sortOrder}
-        setContinentFilter={setContinentFilter}
-        continentFilter={continentFilter}
-        populationRange={populationRange}
-        setPopulationRange={setPopulationRange}
-        setToggleView={setToggleView}
-        toggleView={toggleView}
-        setSearchTerm={setSearchTerm}
-        applyFilter={applyFilter}
-        continents={continents}
-      />
-    </>
+      <div className="flex gap-2 items-center">
+        {isMobile ? (
+          <CityGridHeaderMobile
+            setSortOrder={setSortOrder}
+            sortOrder={sortOrder}
+            setContinentFilter={setContinentFilter}
+            continentFilter={continentFilter}
+            applyFilter={applyFilter}
+            continents={continents}
+          />
+        ) : (
+          <CityGridHeaderDesktop
+            applyFilter={applyFilter}
+            setSortOrder={setSortOrder}
+            setContinentFilter={setContinentFilter}
+            continentFilter={continentFilter}
+            continents={continents}
+          />
+        )}
+        <Button onClick={() => setToggleView(!toggleView)}>Toggle View</Button>
+      </div>
+    </div>
   );
 };
 

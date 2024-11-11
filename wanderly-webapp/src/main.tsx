@@ -27,12 +27,11 @@ const router = createBrowserRouter([
       { path: 'login', element: <LoginPage /> },
       { path: 'signup', element: <SignupPage /> },
       { path: 'globe', element: <GlobePage /> },
+      { path: 'profile', element: <Profile /> },
+      { path: ':cityName', element: <DestinationPage /> },
+      { path: 'globe', element: <GlobePage /> },
     ],
   },
-  { path: '/project2/globe', element: <GlobePage /> },
-  { path: '/project2/profile', element: <Profile /> },
-
-  { path: '/project2/:cityName', element: <DestinationPage /> },
 ]);
 
 createRoot(document.getElementById('root')!).render(

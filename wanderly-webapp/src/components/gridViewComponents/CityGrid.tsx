@@ -12,12 +12,11 @@ import {
 } from '@/redux/features/city/citySlice';
 import BeatLoader from 'react-spinners/BeatLoader';
 
-const PAGE_SIZE = 8;
+const PAGE_SIZE = 12;
 
 const CityGrid = () => {
-  const [populationRange, setPopulationRange] = useState([0, 50000000]);
   const [continentFilter, setContinentFilter] = useState('');
-  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc' | 'population-asc' | 'population-desc'>('asc');
   const [searchTerm, setSearchTerm] = useState('');
   const [, setCurrentPage] = useState(0);
   const [toggleView, setToggleView] = useState(true);
@@ -41,8 +40,6 @@ const CityGrid = () => {
           pageSize: PAGE_SIZE,
           currentPage: page,
           continent: continentFilter === 'none' ? '' : continentFilter,
-          minInhabitants: populationRange[0],
-          maxInhabitants: populationRange[1],
           sortOrder,
           searchTerm: '',
         }),
@@ -50,7 +47,7 @@ const CityGrid = () => {
 
       loadingRef.current = false;
     },
-    [dispatch, continentFilter, populationRange, sortOrder],
+    [dispatch, continentFilter, sortOrder],
   );
 
   useEffect(() => {
@@ -78,13 +75,11 @@ const CityGrid = () => {
         pageSize: PAGE_SIZE,
         currentPage: 1,
         continent: continentFilter === 'none' ? '' : continentFilter,
-        minInhabitants: populationRange[0],
-        maxInhabitants: populationRange[1],
         sortOrder,
         searchTerm,
       }),
     );
-  }, [continentFilter, dispatch, populationRange, searchTerm, sortOrder]);
+  }, [continentFilter, dispatch, searchTerm, sortOrder]);
 
   return (
     <div className="flex flex-col w-full items-center">
@@ -94,8 +89,6 @@ const CityGrid = () => {
           sortOrder={sortOrder}
           setContinentFilter={setContinentFilter}
           continentFilter={continentFilter}
-          populationRange={populationRange}
-          setPopulationRange={setPopulationRange}
           toggleView={toggleView}
           setToggleView={setToggleView}
           setSearchTerm={setSearchTerm}
@@ -110,7 +103,7 @@ const CityGrid = () => {
           ))}
         </div>
       ) : (
-        <div className="flex flex-col w-4/5">
+        <div className="flex flex-col gap-4">
           {cities.map((city) => (
             <CityListItem city={city} key={city.name} />
           ))}
