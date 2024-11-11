@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button.tsx';
 import { Pin, Flag, FlagOff, Heart } from 'lucide-react';
@@ -27,7 +27,6 @@ const DestinationPage = () => {
   const city = useAppSelector((state) => selectCityByName(state, cityName ?? ''));
 
   const comments = useAppSelector((state) => selectCommentByCity(cityName ?? '')(state));
-  const navigate = useNavigate();
 
   const handleWantToVisitButton = () => {
     dispatch(userUpdateWantToVisit(cityName ?? ''));

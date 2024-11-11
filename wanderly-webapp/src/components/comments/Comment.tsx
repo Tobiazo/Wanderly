@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAppDispatch } from '@/redux/hooks';
 import { deleteCommentThunk, updateCommentThunk } from '@/redux/features/comment/commentSlice';
-import { useSession } from '@/lib/hooks/useSession';
+import { useSession } from '@/hooks/useSession';
 import { Star, Trash2, Edit2, Save } from 'lucide-react';
 import { useState } from 'react';
 
