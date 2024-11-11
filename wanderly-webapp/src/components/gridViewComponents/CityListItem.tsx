@@ -18,7 +18,7 @@ const CityListItem = ({ city }: { city: City }) => {
         alt={`View of ${city.name}`}
       />
       <div>
-        <CardHeader>{city.name}</CardHeader>
+        <CardHeader className="text-xl font-semibold">{city.name}</CardHeader>
         <CardContent className="text-ellipsis">{city.description}</CardContent>
         <CardFooter>
           <Button onClick={handleButtonClick}>Explore</Button>
