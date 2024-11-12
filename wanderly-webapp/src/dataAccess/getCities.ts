@@ -32,7 +32,7 @@ export async function getCities(
   currentPage: number | null = null,
   pageSize: number | null = null,
   continent: string = '',
-  sortOrder: 'asc' | 'desc' |'population-desc' | 'population-asc'= 'asc',
+  sortOrder: 'asc' | 'desc' | 'population-desc' | 'population-asc' = 'asc',
   searchTerm = '',
 ) {
   const skip = currentPage && pageSize && (currentPage - 1) * pageSize;
