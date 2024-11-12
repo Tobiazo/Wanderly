@@ -12,7 +12,7 @@ export function ModeToggle() {
       onClick={() => {
         if (theme === 'dark') {
           setTheme('light');
-        } else if (theme === 'light') {
+        } else {
           setTheme('dark');
         }
       }}
