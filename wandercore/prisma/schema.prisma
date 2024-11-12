@@ -23,6 +23,7 @@ model City {
 
   usersVisitedCity User[] @relation("visitedCity")
   usersWantToVisit User[] @relation("wantToVisitCity")
+  comments Comment[]
 }
 
 model Country {
@@ -45,6 +46,7 @@ model User {
   sessions      Session[]
   visitedCity   City[]  @relation("visitedCity")
   wantToVisitCity City[]  @relation("wantToVisitCity")
+  comments Comment[]
 }
 
 model Session {
@@ -53,4 +55,18 @@ model Session {
   expiresAt DateTime
 
   user User @relation(references: [id], fields: [userId], onDelete: Cascade)
+}
+
+model Comment {
+  id          Int     @id @unique @default(autoincrement())
+  description String
+  rating      Int
+  userId      String
+  cityId      String
+  user        User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  city        City    @relation(fields: [cityId], references: [name], onDelete: Cascade)
+  
+  @@unique([userId, cityId])
+  @@index([userId])
+  @@index([cityId])
 }
