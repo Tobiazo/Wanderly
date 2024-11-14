@@ -30,7 +30,7 @@ const CityCard = ({ city }: CityCardProps) => {
       </div>
 
       <Button
-        className="relative bg-white/90 text-black hover:bg-white/100"
+        className="relative"
         onClick={handleButtonClick}
         data-cy={`${city.name}-button`}
       >

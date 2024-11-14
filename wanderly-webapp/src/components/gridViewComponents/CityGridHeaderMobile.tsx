@@ -99,7 +99,7 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
           <Separator className="" />
           <DrawerFooter className="pt-2">
             <DrawerClose asChild>
-              <Button onClick={() => applyFilter()} className="m-4">
+              <Button onClick={() => applyFilter()} className="m-4 ">
                 Apply Filters
               </Button>
             </DrawerClose>
