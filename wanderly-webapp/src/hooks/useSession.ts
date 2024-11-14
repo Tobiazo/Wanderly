@@ -15,7 +15,7 @@ export const useSession = () => {
     if (userStatus === 'failed') {
       setIsLoggedIn(false);
     }
-  }, [dispatch]);
+  }, [dispatch, user]);
 
   useEffect(() => {
     setIsLoggedIn(Boolean(user));
