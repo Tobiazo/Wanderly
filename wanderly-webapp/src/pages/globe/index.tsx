@@ -50,10 +50,10 @@ const GlobePage = () => {
   }, [isLoggedIn, user, allCities]);
 
   useEffect(() => {
-    if (!isLoggedIn && allCities.length === 0) {
+    if (!isLoggedIn) {
       dispatch(fetchAllCities());
     }
-  }, [dispatch, isLoggedIn, allCities]);
+  }, [dispatch, isLoggedIn]);
 
   const handleResize = useDebouncedCallback(() => {
     setWindowSize(window.innerWidth);
@@ -143,9 +143,9 @@ const GlobePage = () => {
           globeImageUrl={globeImage}
           labelsData={destinations}
           labelText="name"
-          labelSize={1.5}
+          labelSize={0.75}
           labelColor={() => 'yellow'}
-          labelDotRadius={0.5}
+          labelDotRadius={0.25}
           onLabelClick={(label) => handleLabelClick(label as GlobeCountry)}
           arcsData={arcsData}
           arcColor="color"
