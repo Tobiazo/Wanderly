@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button.tsx';
 import { Pin, Flag, FlagOff, Heart } from 'lucide-react';
@@ -52,6 +52,10 @@ const DestinationPage = () => {
       dispatch(fetchCommentsbyCity(cityName));
     }
   }, [dispatch, commentsStatus, cityName]);
+
+  if (!city && cityStatus !== 'pending') {
+    return <Navigate to="/project2/404/404" replace />;
+  }
 
   return (
     <article className="min-h-screen flex flex-col gap-8">

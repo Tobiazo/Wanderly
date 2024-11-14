@@ -44,7 +44,7 @@ const GlobePage = () => {
             color: 'yellow',
           }));
 
-    return [...userDestinations, { name: 'Oslo', lat: 59.911491, lng: 10.757933, color: 'red' }];
+    return [{ name: 'Oslo', lat: 59.911491, lng: 10.757933, color: 'red' }, ...userDestinations];
   }, [isLoggedIn, user, allCities]);
 
   useEffect(() => {
@@ -160,31 +160,39 @@ const GlobePage = () => {
       <div className="container relative h-screen flex flex-col pointer-events-none">
         <section className="z-50 flex flex-col lg:flex-row justify-between items-center lg:items-start w-full h-full my-40 mx-1">
           <div className="pointer-events-auto">
-            <Select
-              onValueChange={(value) => {
-                if (value === 'reset') {
-                  resetSelection();
-                } else {
-                  const selectedCity = destinations.find((city) => city.name === value);
-                  handleLabelClick(selectedCity as GlobeCountry);
-                }
-              }}
-            >
-              <SelectTrigger className="max-w-xs min-w-xs">
-                {selectedCountry?.name || (isLoggedIn ? 'You Want To Visit' : 'Select Destination')}
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="reset">{isLoggedIn ? 'You Want To Visit' : 'Select Destination'}</SelectItem>
-                {destinations.map((city) => (
-                  <SelectItem key={city.name} value={city.name}>
-                    {city.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <Card className="w-fit max-w-xs">
+              <CardHeader className="text-lg font-bold">See how far it is to your favorite destinations</CardHeader>
+              <CardContent className="flex flex-col gap-1">
+                <Select
+                  onValueChange={(value) => {
+                    if (value === 'reset') {
+                      resetSelection();
+                    } else {
+                      const selectedCity = destinations.find((city) => city.name === value);
+                      handleLabelClick(selectedCity as GlobeCountry);
+                    }
+                  }}
+                >
+                  <SelectTrigger className="max-w-xs min-w-xs">Select a city</SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="reset">{'Select a city'}</SelectItem>
+                    <SelectItem key={'Oslo'} value={'Oslo'} disabled>
+                      🏠Oslo
+                    </SelectItem>
+                    {destinations
+                      .filter((dest) => dest.name !== 'Oslo')
+                      .map((city) => (
+                        <SelectItem key={city.name} value={city.name}>
+                          {city.name}
+                        </SelectItem>
+                      ))}
+                  </SelectContent>
+                </Select>
+              </CardContent>
+            </Card>
           </div>
           {selectedCountry && flightTime && (
-            <Card className="w-fit max-w-xs">
+            <Card className="w-fit max-w-xs mr-4">
               <CardHeader className="text-lg font-bold">Oslo to {selectedCountry.name}</CardHeader>
               <CardContent className="flex flex-col gap-1">
                 <span>Flight time from Oslo: {flightTime} hours</span>

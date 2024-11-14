@@ -6,23 +6,23 @@ import HomePage from '@/pages/HomePage.tsx';
 import './index.css';
 import Layout from './layout.tsx';
 import GlobePage from './pages/globe/index.tsx';
-import NoMatch from './no-match.tsx';
 import { store } from './redux/store/index.ts';
 import DestinationPage from './pages/DestinationPage.tsx';
 import LoginPage from './pages/login/index.tsx';
 import SignupPage from './pages/signup/index.tsx';
 import Profile from './pages/profile/index.tsx';
+import NotFound from './pages/error/404/index.tsx';
+import ErrorBoundary from './pages/error/errorBoundary.tsx';
 
 const router = createBrowserRouter([
   {
     path: '/',
-    element: <Navigate to="/project2" replace />, // Redirect from root to /project2
+    element: <Navigate to="/project2" replace />,
   },
   {
     path: '/project2/*',
     element: <Layout />,
     children: [
-      { path: '*', element: <NoMatch /> },
       { index: true, element: <HomePage /> },
       { path: 'login', element: <LoginPage /> },
       { path: 'signup', element: <SignupPage /> },
@@ -30,14 +30,18 @@ const router = createBrowserRouter([
       { path: 'profile', element: <Profile /> },
       { path: ':cityName', element: <DestinationPage /> },
       { path: 'globe', element: <GlobePage /> },
+      { path: '*', element: <NotFound /> },
     ],
+    errorElement: <NotFound />,
   },
 ]);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Provider store={store}>
-      <RouterProvider router={router} />
-    </Provider>
+    <ErrorBoundary>
+      <Provider store={store}>
+        <RouterProvider router={router} />
+      </Provider>
+    </ErrorBoundary>
   </StrictMode>,
 );
