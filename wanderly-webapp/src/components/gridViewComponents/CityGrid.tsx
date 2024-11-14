@@ -12,6 +12,8 @@ import {
 } from '@/redux/features/city/citySlice';
 import BeatLoader from 'react-spinners/BeatLoader';
 import { getNumberOfCities } from '@/dataAccess/getNumberOfCities';
+import CityCardSkeleton from './skeleton/CityCardSkeleton';
+import CityListItemSkeleton from './skeleton/CityListItemSkeleton';
 
 const PAGE_SIZE = 12;
 
@@ -32,7 +34,6 @@ const CityGrid = () => {
 
   const loading = cityStatus === 'pending';
 
-
   const fetchCityAmount = useCallback(async () => {
     try {
       const cityAmount = await getNumberOfCities(continentFilter, searchTerm);
@@ -41,8 +42,6 @@ const CityGrid = () => {
       console.error('Error fetching city amount:', error);
     }
   }, [continentFilter, searchTerm]);
-  
-
 
   const loadCities = useCallback(
     async (page: number) => {
@@ -84,7 +83,7 @@ const CityGrid = () => {
 
   const applyFilter = useCallback(() => {
     setCurrentPage(1);
-    fetchCityAmount()
+    fetchCityAmount();
     dispatch(
       filterCities({
         pageSize: PAGE_SIZE,
@@ -97,7 +96,7 @@ const CityGrid = () => {
   }, [continentFilter, dispatch, fetchCityAmount, searchTerm, sortOrder]);
 
   return (
-    <div className="flex flex-col w-full items-center">
+    <div className="flex flex-col w-full items-center min-h-screen">
       <div className="flex flex-col my-4 w-full items-center">
         <CityGridHeader
           setSortOrder={setSortOrder}
@@ -110,19 +109,21 @@ const CityGrid = () => {
           applyFilter={applyFilter}
         />
       </div>
-      { !loading && (<p className='mb-2'> Showing {cityAmount} results </p>)}
+      <p className="mb-2"> Showing {cityAmount} results </p>
 
       {toggleView ? (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
           {cities.map((city) => (
             <CityCard city={city} key={city.name} />
           ))}
+          {loading && Array.from({ length: PAGE_SIZE }).map((_, i) => <CityCardSkeleton key={i} />)}
         </div>
       ) : (
         <div className="flex flex-col gap-4 z-20">
           {cities.map((city) => (
             <CityListItem city={city} key={city.name} />
           ))}
+          {loading && Array.from({ length: PAGE_SIZE }).map((_, i) => <CityListItemSkeleton key={i} />)}
         </div>
       )}
       {cities.length === 0 && !loading && (

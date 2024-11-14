@@ -1,10 +1,6 @@
 import { SERVER_URL } from '@/lib/constant';
 
-export async function getNumberOfCities(
-  continent = '',
-  searchTerm = '',
-): Promise<number> {
-  
+export async function getNumberOfCities(continent = '', searchTerm = ''): Promise<number> {
   if (continent === 'none') {
     continent = '';
   }

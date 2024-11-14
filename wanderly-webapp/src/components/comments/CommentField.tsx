@@ -27,7 +27,7 @@ export function CommentInput({ cityName }: CommentInputProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-4 rounded-lg border bg-card text-card-foreground shadow-sm p-4 w-1/2"
+      className="space-y-4 rounded-lg border bg-card text-card-foreground shadow-sm p-4 w-4/5 md:w-1/2 lg:w-1/2 dark:border-white"
     >
       <div>
         <Label>Rating</Label>
@@ -45,13 +45,14 @@ export function CommentInput({ cityName }: CommentInputProps) {
         </div>
       </div>
       <div>
-        <Label htmlFor="description">Description</Label>
+        <Label htmlFor="description">Review</Label>
         <Input
           id="description"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           required
-          placeholder="Enter your comment"
+          className='border dark:border-white'
+          placeholder="Enter your review"
         />
       </div>
       <Button type="submit">Submit</Button>

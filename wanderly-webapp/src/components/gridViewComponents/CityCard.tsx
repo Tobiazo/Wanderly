@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { City } from '@/types/city';
-
+import goldenGateImage from '@/assets/goldenGateBridge.jpg';
 interface CityCardProps {
   city: City;
 }
@@ -16,7 +16,7 @@ const CityCard = ({ city }: CityCardProps) => {
     <div
       className="relative w-7/8 h-64 p-3 m-1 rounded-xl text-white"
       style={{
-        backgroundImage: `url('${city.image ?? '/goldenGateBridge.jpg'}')`,
+        backgroundImage: `url('${city.image ?? goldenGateImage}')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}

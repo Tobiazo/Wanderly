@@ -34,11 +34,12 @@ export function CommentDisplay({ comment }: CommentDisplayProps) {
   };
 
   return (
-    <Card className="p-4 space-y-2 w-full">
+
+    <Card className="p-4 space-y-2 w-full max-w-full border-2 dark:border-white">
       <CardHeader>
-        <section className="flex items-end w-full justify-between align-center">
-          <div className="flex-col">
-            <CardTitle className="text-lg font-semibold">
+        <section className="flex flex-col sm:flex-row items-start sm:items-center justify-between space-y-2 sm:space-y-0 w-full">
+          <div className="flex-col space-y-2">
+            <CardTitle className="text-base sm:text-lg font-semibold">
               {comment.user.username}{' '}
               {comment.user.username === user?.username && <span className="font-normal">(You)</span>}
             </CardTitle>
@@ -47,15 +48,14 @@ export function CommentDisplay({ comment }: CommentDisplayProps) {
                 {[1, 2, 3, 4, 5].map((star) => (
                   <Star
                     key={star}
-                    size={20}
+                    size={16}
                     fill={comment.rating >= star ? 'currentColor' : 'none'}
                     className={`transition-colors ${comment.rating >= star ? 'text-yellow-500' : 'text-gray-300'}`}
                   />
                 ))}
-                ({comment.rating})
               </CardDescription>
             ) : (
-              <div>
+              <div className="space-y-1">
                 <Label>Rating</Label>
                 <div className="flex space-x-1">
                   {[1, 2, 3, 4, 5].map((star) => (
@@ -70,7 +70,7 @@ export function CommentDisplay({ comment }: CommentDisplayProps) {
                       />
                       <Star
                         className={`cursor-pointer ${editedRating >= star ? 'text-yellow-500' : 'text-gray-300'}`}
-                        size={20}
+                        size={16} // Adjusted size for mobile
                         fill={editedRating >= star ? 'currentColor' : 'none'}
                       />
                     </label>
@@ -83,16 +83,20 @@ export function CommentDisplay({ comment }: CommentDisplayProps) {
           {user?.username === comment.user.username && (
             <div className="flex items-center space-x-2">
               {isEditing ? (
-                <Button variant="save" onClick={handleSave}>
-                  <Save /> Save
+                <Button variant="save" onClick={handleSave} className="text-sm p-1 sm:p-2">
+                  <Save size={16} /> Save
                 </Button>
               ) : (
-                <Button variant="save" onClick={handleEditToggle}>
-                  <Edit2 /> Edit
+                <Button variant="save" onClick={handleEditToggle} className="text-sm p-1 sm:p-2">
+                  <Edit2 size={16} /> Edit
                 </Button>
               )}
-              <Button variant="danger" onClick={() => dispatch(deleteCommentThunk({ commentId: comment.id }))}>
-                <Trash2 />
+              <Button
+                variant="danger"
+                onClick={() => dispatch(deleteCommentThunk({ commentId: comment.id }))}
+                className="text-sm p-1 sm:p-2"
+              >
+                <Trash2 size={16} />
               </Button>
             </div>
           )}
@@ -100,15 +104,18 @@ export function CommentDisplay({ comment }: CommentDisplayProps) {
       </CardHeader>
       <CardContent>
         {!isEditing ? (
-          <p>{comment.description}</p>
+          <p className="text-sm">{comment.description}</p>
         ) : (
           <form onSubmit={handleSave} className="space-y-2">
-            <Label htmlFor="edit-description">Edit Description</Label>
+            <Label htmlFor="edit-description" className="text-sm">
+              Edit Review
+            </Label>
             <Input
               id="edit-description"
               value={editedDescription}
               onChange={(e) => setEditedDescription(e.target.value)}
               required
+              className="text-sm"
             />
           </form>
         )}
