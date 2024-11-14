@@ -57,6 +57,7 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
         onChange={(e) => {
           debounce(e.target.value);
         }}
+        data-cy="search-input"
       />
       <div className="flex gap-2 items-center">
         {isMobile ? (
