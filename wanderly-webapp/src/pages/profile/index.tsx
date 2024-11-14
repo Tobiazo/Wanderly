@@ -6,6 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import { pathUrl } from '@/lib/utils';
 import { ContinentChart } from './continentChart';
 import { useTheme } from '@/components/themeProvider';
+import { CityCard } from '@/components/gridViewComponents/CityCard';
 
 const LIGHT_COLORS = ['#FF1493', '#FF69B4', '#FF4500', '#FF6347', '#FFA07A', '#FF8C00', '#FFD700'];
 const DARK_COLORS = ['#00008B', '#003366', '#2F4F4F', '#006400', '#228B22', '#4B0082', '#191970'];
@@ -96,6 +97,26 @@ const Profile = () => {
       <div className="w-full mt-4 container mx-auto">
         <ProfileMap countries={countriesVisited} />
       </div>
+
+      <Card className="bg-slate-200 dark:bg-gray-900 mt-4 p-4">
+        <CardHeader>
+          <CardTitle>Want to visit:</CardTitle>
+          <CardDescription>These are all the countries you want to visit</CardDescription>
+        </CardHeader>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
+          {user?.wantToVisitCity.map((city) => <CityCard city={city} key={city.name} />)}
+        </div>
+      </Card>
+
+      <Card className="bg-slate-200 dark:bg-gray-900 my-4 p-4">
+        <CardHeader>
+          <CardTitle>Visited countries:</CardTitle>
+          <CardDescription>These are all the countries you have visited</CardDescription>
+        </CardHeader>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
+          {user?.visitedCity.map((city) => <CityCard city={city} key={city.name} />)}
+        </div>
+      </Card>
     </div>
   );
 };
