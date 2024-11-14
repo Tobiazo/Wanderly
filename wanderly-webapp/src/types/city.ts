@@ -16,5 +16,5 @@ export type MinimalCity = {
   name: string;
   latitude: number;
   longitude: number;
-  image:string;
+  image: string;
 };

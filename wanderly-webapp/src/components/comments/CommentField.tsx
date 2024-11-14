@@ -51,7 +51,7 @@ export function CommentInput({ cityName }: CommentInputProps) {
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           required
-          className='border dark:border-white'
+          className="border dark:border-white"
           placeholder="Enter your review"
         />
       </div>

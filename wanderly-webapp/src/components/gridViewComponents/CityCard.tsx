@@ -29,11 +29,7 @@ const CityCard = ({ city }: CityCardProps) => {
         <h3 className="text-lg ml-4">{city.country.name}</h3>
       </div>
 
-      <Button
-        className="relative"
-        onClick={handleButtonClick}
-        data-cy={`${city.name}-button`}
-      >
+      <Button className="relative" onClick={handleButtonClick} data-cy={`${city.name}-button`}>
         Explore
       </Button>
     </div>

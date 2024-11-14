@@ -6,8 +6,8 @@ import { userLoggedOut } from '@/redux/features/auth/authSlice';
 import { Menu } from 'lucide-react';
 
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { User } from '@/types/user';
 import { useState } from 'react';
+import { useSession } from '@/hooks/useSession';
 
 const links = [
   { name: 'Home', url: '/' },
@@ -16,9 +16,10 @@ const links = [
   { name: 'Globus', url: '/globe' },
 ];
 
-export default function NavbarMobile({ user }: { user: User | null }) {
+export default function NavbarMobile() {
   const dispatch = useAppDispatch();
   const [open, setOpen] = useState<boolean>(false);
+  const { user } = useSession();
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>

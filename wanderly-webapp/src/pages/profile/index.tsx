@@ -7,12 +7,13 @@ import { pathUrl } from '@/lib/utils';
 import { ContinentChart } from './continentChart';
 import { useTheme } from '@/components/themeProvider';
 import { CityCard } from '@/components/gridViewComponents/CityCard';
+import CityCardSkeleton from '@/components/gridViewComponents/skeleton/CityCardSkeleton';
 
 const LIGHT_COLORS = ['#FF1493', '#FF69B4', '#FF4500', '#FF6347', '#FFA07A', '#FF8C00', '#FFD700'];
 const DARK_COLORS = ['#00008B', '#003366', '#2F4F4F', '#006400', '#228B22', '#4B0082', '#191970'];
 
 const Profile = () => {
-  const { user, isLoading } = useSession();
+  const { user, userStatus } = useSession();
   const { theme } = useTheme();
   const navigate = useNavigate();
   const [stats, setStats] = useState({
@@ -32,12 +33,12 @@ const Profile = () => {
   }));
 
   useEffect(() => {
-    if (isLoading) return;
-    if (!user) {
+    if (userStatus === 'pending') return;
+    if (!user && userStatus === 'failed') {
       navigate(pathUrl('/login'));
       return;
     }
-  }, [user, isLoading, navigate]);
+  }, [user, userStatus, navigate]);
 
   useEffect(() => {
     if (!user || !countriesVisited) return;
@@ -105,6 +106,7 @@ const Profile = () => {
         </CardHeader>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
           {user?.wantToVisitCity.map((city) => <CityCard city={city} key={city.name} />)}
+          {!user && <CityCardSkeleton />}
         </div>
       </Card>
 
@@ -115,6 +117,7 @@ const Profile = () => {
         </CardHeader>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
           {user?.visitedCity.map((city) => <CityCard city={city} key={city.name} />)}
+          {!user && <CityCardSkeleton />}
         </div>
       </Card>
     </div>

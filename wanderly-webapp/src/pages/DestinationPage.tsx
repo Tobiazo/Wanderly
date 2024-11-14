@@ -45,8 +45,8 @@ const DestinationPage = () => {
   }, []);
 
   useEffect(() => {
-      if (cityName) {
-        dispatch(fetchCity(cityName));
+    if (cityName) {
+      dispatch(fetchCity(cityName));
     }
   }, [dispatch, cityStatus, cityName]);
 
@@ -115,7 +115,7 @@ const DestinationPage = () => {
 
         <div className="space-y-4 flex flex-col w-4/5 lg:w-1/2 justify-center">
           {comments.map((comment) => (
-              <CommentDisplay key={comment.id} comment={comment} />
+            <CommentDisplay key={comment.id} comment={comment} />
           ))}
           {commentsStatus === 'pending' && Array.from({ length: 4 }).map((_, i) => <CommentDisplaySkeleton key={i} />)}
           {comments.length === 0 && cityStatus === 'success' && (

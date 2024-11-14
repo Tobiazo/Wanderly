@@ -121,7 +121,7 @@ export async function getCity(name: string): Promise<GetCityResponse> {
 export async function getAllCities() {
   const query = `
     query {
-      cities(take:10000000)
+      cities
         {
           name
           latitude

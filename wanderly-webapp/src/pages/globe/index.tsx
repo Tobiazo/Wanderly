@@ -25,7 +25,7 @@ const GlobePage = () => {
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const [windowSize, setWindowSize] = useState<number>(window.innerWidth);
 
-  const { user, isLoggedIn, isLoading } = useSession();
+  const { user, isLoggedIn, userStatus } = useSession();
   const dispatch = useAppDispatch();
 
   const allCities = useAppSelector(selectAllCities);
@@ -88,7 +88,9 @@ const GlobePage = () => {
 
     const distance = haversineDistance(59.9139, 10.7522, label.lat, label.lng);
     const flightTimeEstimate = distance / 900;
-    setFlightTime(flightTimeEstimate.toFixed(2));
+    const hours = Math.floor(flightTimeEstimate);
+    const minutes = Math.round((flightTimeEstimate - hours) * 60);
+    setFlightTime(`${hours}h ${minutes}m`);
   };
 
   const resetSelection = () => {
@@ -132,7 +134,7 @@ const GlobePage = () => {
 
     return minAltitude + (Math.min(distance, maxDistance) / maxDistance) * (maxAltitude - minAltitude);
   };
-  if (isLoading) return <>Loading</>;
+  if (userStatus === 'pending') return <>Loading</>;
 
   return (
     <div className="flex flex-col h-screen w-full overflow-hidden">
@@ -200,7 +202,7 @@ const GlobePage = () => {
             <Card className="w-fit max-w-xs mr-4">
               <CardHeader className="text-lg font-bold">Oslo to {selectedCountry.name}</CardHeader>
               <CardContent className="flex flex-col gap-1">
-                <span>Flight time from Oslo: {flightTime} hours</span>
+                <span>Flight time from Oslo: {flightTime}</span>
                 <span>Latitude: {selectedCountry.lat}</span>
                 <span>Longitude: {selectedCountry.lng}</span>
               </CardContent>
