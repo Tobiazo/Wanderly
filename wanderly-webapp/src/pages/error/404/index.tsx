@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useNavigate } from 'react-router-dom';
+import loginBg from '@/assets/login_bg.jpg';
 
 const NotFound = () => {
   const navigate = useNavigate();
@@ -8,7 +9,7 @@ const NotFound = () => {
     <article className="overflow-hidden h-screen">
       <img
         alt="City nightscape"
-        src="/project2/login_bg.jpg"
+        src={loginBg}
         className="absolute inset-0 w-auto min-w-full h-full object-cover opacity-80 scale-115 -z-10"
       />
 

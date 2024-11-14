@@ -5,7 +5,7 @@ import { ThemeProvider } from '@/components/themeProvider';
 
 const Layout = () => {
   return (
-    <ThemeProvider defaultTheme="system" storageKey="vite-ui-theme">
+    <ThemeProvider defaultTheme="light" storageKey="vite-ui-theme">
       <div className="min-h-screen antialiased font-outfit">
         <header className="fixed z-40 w-full">
           <Navbar />

@@ -12,6 +12,8 @@ import {
 } from '@/redux/features/city/citySlice';
 import BeatLoader from 'react-spinners/BeatLoader';
 import { getNumberOfCities } from '@/dataAccess/getNumberOfCities';
+import CityCardSkeleton from './skeleton/CityCardSkeleton';
+import CityListItemSkeleton from './skeleton/CityListItemSkeleton';
 
 const PAGE_SIZE = 12;
 
@@ -107,19 +109,21 @@ const CityGrid = () => {
           applyFilter={applyFilter}
         />
       </div>
-      <p className='mb-2'> Showing {cityAmount} results </p>
+      <p className="mb-2"> Showing {cityAmount} results </p>
 
       {toggleView ? (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
           {cities.map((city) => (
             <CityCard city={city} key={city.name} />
           ))}
+          {loading && Array.from({ length: PAGE_SIZE }).map((_, i) => <CityCardSkeleton key={i} />)}
         </div>
       ) : (
         <div className="flex flex-col gap-4">
           {cities.map((city) => (
             <CityListItem city={city} key={city.name} />
           ))}
+          {loading && Array.from({ length: PAGE_SIZE }).map((_, i) => <CityListItemSkeleton key={i} />)}
         </div>
       )}
       {cities.length === 0 && !loading && (

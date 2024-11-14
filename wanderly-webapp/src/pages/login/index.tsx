@@ -1,13 +1,14 @@
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { LoginForm } from '@/components/login/loginForm';
 import { Button } from '@/components/ui/button';
+import loginBg from '@/assets/login_bg.jpg';
 
 const LoginPage = () => {
   return (
     <article className="overflow-hidden h-screen">
       <img
         alt="City nightscape"
-        src="/project2/login_bg.jpg"
+        src={loginBg}
         className="absolute inset-0 w-auto min-w-full h-full object-cover opacity-80 scale-115 -z-10"
       />
 

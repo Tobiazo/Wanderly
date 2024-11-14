@@ -12,14 +12,17 @@ import { Separator } from '@/components/ui/separator';
 import { CommentInput } from '@/components/comments/CommentField';
 import { CommentDisplay } from '@/components/comments/Comment';
 import { fetchCommentsbyCity, selectCommentByCity, selectCommentsStatus } from '@/redux/features/comment/commentSlice';
+import CommentDisplaySkeleton from '@/components/comments/skeleton/CommentSkeleton';
 
 const DestinationPage = () => {
   const { user, isLoggedIn } = useSession();
 
   const { cityName } = useParams();
 
-  const [visited, setVisited] = useState(user?.visitedCity.some((city) => city.name === cityName));
-  const [wantsToVisit, setWantsToVisit] = useState(user?.wantToVisitCity.some((city) => city.name === cityName));
+  const [visited, setVisited] = useState<boolean | undefined>(user?.visitedCity.some((city) => city.name === cityName));
+  const [wantsToVisit, setWantsToVisit] = useState<boolean | undefined>(
+    user?.wantToVisitCity.some((city) => city.name === cityName),
+  );
 
   const cityStatus = useAppSelector(selectCityStatus);
   const commentsStatus = useAppSelector(selectCommentsStatus);
@@ -43,28 +46,29 @@ const DestinationPage = () => {
   }, []);
 
   useEffect(() => {
-    if (cityStatus === 'idle') {
       if (cityName) {
         dispatch(fetchCity(cityName));
-      }
     }
   }, [dispatch, cityStatus, cityName]);
 
   useEffect(() => {
-    console.log(commentsStatus);
-    if (cityName && commentsStatus === 'idle') {
+    if (cityName) {
       dispatch(fetchCommentsbyCity(cityName));
     }
   }, [dispatch, commentsStatus, cityName]);
 
-  if (!city && cityStatus !== 'pending') {
+  if (!city && cityStatus === 'failed') {
     return <Navigate to="/project2/404/404" replace />;
   }
 
   return (
     <article className="min-h-screen flex flex-col gap-8">
       <div className="absolute inset-0 w-full h-[300px] bg-black/30">
-        <img src={city?.image} alt={cityName} className="w-full relative -z-10 h-[300px] object-cover" />
+        <img
+          src={city?.image}
+          alt={'The scenery of' + cityName}
+          className="w-full relative -z-10 h-[300px] object-cover"
+        />
       </div>
 
       <Card className="mt-80 border-none shadow-none">
@@ -108,10 +112,19 @@ const DestinationPage = () => {
         {isLoggedIn && !comments.some((c) => c.user.username === user?.username) && (
           <CommentInput cityName={cityName ?? ''} />
         )}
-        <div className="space-y-4 flex flex-col w-1/2 justify-center">
+        {!user && <p className="text-center text-gray-500">You need to be logged in to leave a review!</p>}
+
+        <div className="space-y-4 flex flex-col w-4/5 lg:w-1/2 justify-center">
           {comments.map((comment) => (
               <CommentDisplay key={comment.id} comment={comment} />
           ))}
+          {commentsStatus === 'pending' && Array.from({ length: 4 }).map((_, i) => <CommentDisplaySkeleton key={i} />)}
+          {comments.length === 0 && cityStatus === 'success' && (
+            <>
+              <Separator className="w-11/12 mx-auto my-4" />
+              <p className="text-center text-gray-500">No comments to show</p>
+            </>
+          )}
         </div>
       </section>
     </article>

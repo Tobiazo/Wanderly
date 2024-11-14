@@ -43,12 +43,15 @@ export const fetchAllCities = createAppAsyncThunk(
     },
   },
 );
-
 export const fetchCity = createAppAsyncThunk(
   'cities/fetchCity',
-  async (name: string) => {
-    const city = await getCity(name);
-    return city;
+  async (name: string, { rejectWithValue }) => {
+    try {
+      const city = await getCity(name);
+      return city;
+    } catch (error) {
+      return rejectWithValue(`An unknown error occurred! ${error}`);
+    }
   },
   {
     condition(_, api) {
@@ -127,6 +130,10 @@ const citySlice = createSlice({
         if (city) {
           state.cities = [city];
         }
+      })
+      .addCase(fetchCity.rejected, (state) => {
+        state.status = 'failed';
+        state.error = 'An error has occured!';
       })
       .addCase(fetchAllCities.pending, (state) => {
         state.status = 'pending';

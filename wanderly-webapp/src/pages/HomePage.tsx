@@ -5,9 +5,12 @@ import { Button } from '../components/ui/button';
 import Typewriter from 'typewriter-effect';
 import { useEffect, useState } from 'react';
 import { Element, Link as ScrollLink } from 'react-scroll';
+import icelandImage from '@/assets/iceland.jpg';
+import norwayImage from '@/assets/norway.jpg';
+import indiaImage from '@/assets/india.jpg';
 
 function App() {
-  const imageArray = ['/project2/iceland.jpg', '/project2/norway.jpg', '/project2/india.jpg'];
+  const imageArray = [icelandImage, norwayImage, indiaImage];
   const textArray = ['Iceland', 'Norway', 'India'];
   const [bgIndex, setBgIndex] = useState(0);
 

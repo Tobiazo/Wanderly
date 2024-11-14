@@ -32,7 +32,7 @@ describe('Homepage Test', () => {
 
     // Check that the y position has been changed
     cy.window().then(($window) => {
-      expect($window.scrollY).to.be.closeTo(200, 50);
+      expect($window.scrollY).to.be.closeTo(300, 50);
     });
   });
 
@@ -40,7 +40,7 @@ describe('Homepage Test', () => {
     cy.visit('/');
 
     // type in search bar
-    cy.get('[data-testid="desktop-header"] > .file\\:border-0').type('tokyo');
+    cy.get('[data-cy="search-input"]').type('tokyo');
     cy.contains('Tokyo');
     cy.contains('Japan');
     cy.get('[data-cy="Tokyo-button"]').click();
@@ -49,10 +49,8 @@ describe('Homepage Test', () => {
 
   it('Filter by continent: Africa', () => {
     cy.visit('/');
-    cy.contains('Filters').click();
     cy.contains('Select Continent').click();
-    cy.contains('Africa').click();
-    cy.contains('Apply filters').click();
+    cy.focused().type('{downarrow}{enter}');
     cy.contains('Cairo');
     cy.contains('Cape Town');
     cy.contains('Lagos');

@@ -8,6 +8,8 @@ import { useSession } from '@/hooks/useSession';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { fetchAllCities, selectAllCities } from '@/redux/features/city/citySlice';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import globeImage from '@/assets/earth-blue-marble.jpg';
+import globeBackgroundDark from '@/assets/night-sky.jpg';
 
 type GlobeCountry = {
   name: string;
@@ -138,7 +140,7 @@ const GlobePage = () => {
         <Globe
           key={windowSize}
           ref={globeRef}
-          globeImageUrl={'/project2/earth-blue-marble.jpg'}
+          globeImageUrl={globeImage}
           labelsData={destinations}
           labelText="name"
           labelSize={1.5}
@@ -154,6 +156,7 @@ const GlobePage = () => {
           arcDashInitialGap={0}
           arcDashAnimateTime={4000}
           arcAltitude={(arc) => arcAltitude(arc as ArcData)}
+          backgroundImageUrl={globeBackgroundDark}
         />
       </div>
 
@@ -173,7 +176,9 @@ const GlobePage = () => {
                     }
                   }}
                 >
-                  <SelectTrigger className="max-w-xs min-w-xs">Select a city</SelectTrigger>
+                  <SelectTrigger className="max-w-xs min-w-xs">
+                    {selectedCountry ? selectedCountry.name : 'Select a city'}
+                  </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="reset">{'Select a city'}</SelectItem>
                     <SelectItem key={'Oslo'} value={'Oslo'} disabled>
