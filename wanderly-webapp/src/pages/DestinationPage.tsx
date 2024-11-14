@@ -68,7 +68,7 @@ const DestinationPage = () => {
                 Visited
               </Button>
               <Button className="w-40" onClick={handleWantToVisitButton}>
-                <Heart className={cn('mr-4', wantsToVisit && 'fill-black')} />
+                <Heart className={cn('mr-4', wantsToVisit && 'fill-white dark:fill-black')} />
                 Want to visit
               </Button>
             </div>
