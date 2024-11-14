@@ -34,9 +34,9 @@ export function CommentDisplay({ comment }: CommentDisplayProps) {
   };
 
   return (
-    <Card className="p-4 space-y-2 w-full">
+    <Card className="p-4 space-y-2 w-full border-2 dark:border-white">
       <CardHeader>
-        <section className="flex items-end w-full justify-between align-center">
+        <section className="flex items-end w-full justify-between align-center ">
           <div className="flex-col">
             <CardTitle className="text-lg font-semibold">
               {comment.user.username}{' '}
