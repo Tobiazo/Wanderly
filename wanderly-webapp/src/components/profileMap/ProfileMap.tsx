@@ -5,6 +5,7 @@ import { Card } from '../ui/card';
 
 const ProfileMap = ({ countries }: { countries?: Country[] }) => {
   const displayVisited = countries?.map((element) => {
+
     return { country: element.isocode, value: 1 };
   });
   const { theme } = useTheme();

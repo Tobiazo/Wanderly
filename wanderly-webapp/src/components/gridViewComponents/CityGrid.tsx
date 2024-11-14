@@ -119,7 +119,7 @@ const CityGrid = () => {
           {loading && Array.from({ length: PAGE_SIZE }).map((_, i) => <CityCardSkeleton key={i} />)}
         </div>
       ) : (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 z-20">
           {cities.map((city) => (
             <CityListItem city={city} key={city.name} />
           ))}

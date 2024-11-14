@@ -20,6 +20,7 @@ export const verifyUser = async () => {
         latitude
         longitude
         name
+        image
         country {
         name
         isocode
@@ -30,6 +31,7 @@ export const verifyUser = async () => {
         latitude
         longitude
         name
+        image
         country{
         name
         isocode

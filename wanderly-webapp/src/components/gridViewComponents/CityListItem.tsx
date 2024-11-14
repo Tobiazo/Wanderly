@@ -13,7 +13,7 @@ const CityListItem = ({ city }: { city: City }) => {
   return (
     <Card className="flex flex-col md:flex-row dark:bg-gray-950">
       <img
-        className="md:h-64 md:w-80 md:min-w-80 rounded-t md:rounded-none md:rounded-l object-cover"
+        className="md:h-64 md:w-80 md:min-w-80 rounded-t md:rounded-none md:rounded-l object-cover border"
         src={city.image ?? goldenGateImage}
         alt={`View of ${city.name}`}
       />

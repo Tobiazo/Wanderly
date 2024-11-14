@@ -33,7 +33,7 @@ const Navbar = () => {
   return (
     <nav
       className={cn(
-        'py-2 md:py-4 transition-colors duration-200 ease-in-out text-white',
+        'py-2 md:py-4 transition-colors duration-200 ease-in-out text-white px-2',
         isScrolled && 'bg-black',
         pathname === '/project2/profile' && 'bg-black',
       )}

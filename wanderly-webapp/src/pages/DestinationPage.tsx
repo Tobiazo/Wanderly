@@ -16,7 +16,6 @@ import CommentDisplaySkeleton from '@/components/comments/skeleton/CommentSkelet
 
 const DestinationPage = () => {
   const { user, isLoggedIn } = useSession();
-
   const { cityName } = useParams();
 
   const [visited, setVisited] = useState<boolean | undefined>(user?.visitedCity.some((city) => city.name === cityName));

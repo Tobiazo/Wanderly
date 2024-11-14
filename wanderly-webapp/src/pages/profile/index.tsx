@@ -1,12 +1,19 @@
 import { useState, useEffect } from 'react';
 import ProfileMap from '@/components/profileMap/ProfileMap';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { useSession } from '@/hooks/useSession';
 import { useNavigate } from 'react-router-dom';
 import { pathUrl } from '@/lib/utils';
+import { ContinentChart } from './continentChart';
+import { useTheme } from '@/components/themeProvider';
+import { CityCard } from '@/components/gridViewComponents/CityCard';
+
+const LIGHT_COLORS = ['#FF1493', '#FF69B4', '#FF4500', '#FF6347', '#FFA07A', '#FF8C00', '#FFD700'];
+const DARK_COLORS = ['#00008B', '#003366', '#2F4F4F', '#006400', '#228B22', '#4B0082', '#191970'];
 
 const Profile = () => {
   const { user, isLoading } = useSession();
+  const { theme } = useTheme();
   const navigate = useNavigate();
   const [stats, setStats] = useState({
     total: 0,
@@ -14,7 +21,15 @@ const Profile = () => {
     percentage: 0,
   });
 
+  const colors = theme === 'dark' ? LIGHT_COLORS : DARK_COLORS;
+
   const countriesVisited = user?.visitedCity.map((city) => city.country);
+
+  const continentData = Object.keys(stats.byContinent).map((continent, idx) => ({
+    continent,
+    visited: stats.byContinent[continent],
+    fill: colors[idx % colors.length],
+  }));
 
   useEffect(() => {
     if (isLoading) return;
@@ -41,30 +56,67 @@ const Profile = () => {
     const totalCountriesInWorld = 195;
     const percentage = ((total / totalCountriesInWorld) * 100).toFixed(2);
 
-    setStats({
-      total,
-      byContinent,
-      percentage: parseFloat(percentage),
+    setStats((prevStats) => {
+      const newStats = {
+        total,
+        byContinent,
+        percentage: parseFloat(percentage),
+      };
+
+      if (
+        prevStats.total !== newStats.total ||
+        JSON.stringify(prevStats.byContinent) !== JSON.stringify(newStats.byContinent) ||
+        prevStats.percentage !== newStats.percentage
+      ) {
+        return newStats;
+      }
+
+      return prevStats;
     });
   }, [user, countriesVisited]);
 
   return (
-    <div className="min-h-screen text-center pt-44">
+    <div className="min-h-screen text-center pt-44 pb-10">
       <h1 className="font-bold text-xl">Welcome back, {user?.username}!</h1>
-      <div className="text-center pt-10">
-        <Card className="bg-slate-200 dark:bg-gray-900">
+      <div className="text-center pt-10 flex flex-col md:flex-row gap-4">
+        <Card className="bg-slate-200 dark:bg-gray-900 flex-1">
           <CardHeader>
-            <CardTitle className="text-lg font-bold">Your Statistics</CardTitle>
+            <CardTitle>Statistics</CardTitle>
+            <CardDescription>Your personal stats</CardDescription>
           </CardHeader>
           <CardContent>
-            <p>Total Countries Visited: {stats.total}</p>
-            <p className="mt-2">Percentage of Countries Visited: {stats.percentage}%</p>
+            <p className="my-2">You have visited {stats.total} cities.</p>
+            <p className="my-2">Countries Visited: {stats.total}.</p>
+            <p className="my-2">Continents visited: {continentData.length}.</p>
+            <p className="my-2">Percentage of Countries Visited: {stats.percentage}%.</p>
           </CardContent>
         </Card>
+
+        <ContinentChart className="bg-slate-200 dark:bg-gray-900 flex-1" chartData={continentData} />
       </div>
       <div className="w-full mt-4 container mx-auto">
         <ProfileMap countries={countriesVisited} />
       </div>
+
+      <Card className="bg-slate-200 dark:bg-gray-900 mt-4 p-4">
+        <CardHeader>
+          <CardTitle>Want to visit:</CardTitle>
+          <CardDescription>These are all the countries you want to visit</CardDescription>
+        </CardHeader>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
+          {user?.wantToVisitCity.map((city) => <CityCard city={city} key={city.name} />)}
+        </div>
+      </Card>
+
+      <Card className="bg-slate-200 dark:bg-gray-900 my-4 p-4">
+        <CardHeader>
+          <CardTitle>Visited countries:</CardTitle>
+          <CardDescription>These are all the countries you have visited</CardDescription>
+        </CardHeader>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
+          {user?.visitedCity.map((city) => <CityCard city={city} key={city.name} />)}
+        </div>
+      </Card>
     </div>
   );
 };
