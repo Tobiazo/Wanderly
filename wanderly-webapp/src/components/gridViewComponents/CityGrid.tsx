@@ -11,16 +11,19 @@ import {
   selectMoreCityPages,
 } from '@/redux/features/city/citySlice';
 import BeatLoader from 'react-spinners/BeatLoader';
+import { getNumberOfCities } from '@/dataAccess/getNumberOfCities';
+import CityCardSkeleton from './skeleton/CityCardSkeleton';
+import CityListItemSkeleton from './skeleton/CityListItemSkeleton';
 
-const PAGE_SIZE = 8;
+const PAGE_SIZE = 12;
 
 const CityGrid = () => {
-  const [populationRange, setPopulationRange] = useState([0, 50000000]);
   const [continentFilter, setContinentFilter] = useState('');
-  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('asc');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc' | 'population-asc' | 'population-desc'>('asc');
   const [searchTerm, setSearchTerm] = useState('');
   const [, setCurrentPage] = useState(0);
   const [toggleView, setToggleView] = useState(true);
+  const [cityAmount, setCityAmount] = useState(0);
 
   const morePages = useAppSelector(selectMoreCityPages);
   const cities = useAppSelector(selectAllCities);
@@ -30,6 +33,15 @@ const CityGrid = () => {
   const loadingRef = useRef(false);
 
   const loading = cityStatus === 'pending';
+
+  const fetchCityAmount = useCallback(async () => {
+    try {
+      const cityAmount = await getNumberOfCities(continentFilter, searchTerm);
+      setCityAmount(cityAmount);
+    } catch (error) {
+      console.error('Error fetching city amount:', error);
+    }
+  }, [continentFilter, searchTerm]);
 
   const loadCities = useCallback(
     async (page: number) => {
@@ -41,8 +53,6 @@ const CityGrid = () => {
           pageSize: PAGE_SIZE,
           currentPage: page,
           continent: continentFilter === 'none' ? '' : continentFilter,
-          minInhabitants: populationRange[0],
-          maxInhabitants: populationRange[1],
           sortOrder,
           searchTerm: '',
         }),
@@ -50,7 +60,7 @@ const CityGrid = () => {
 
       loadingRef.current = false;
     },
-    [dispatch, continentFilter, populationRange, sortOrder],
+    [dispatch, continentFilter, sortOrder],
   );
 
   useEffect(() => {
@@ -73,47 +83,47 @@ const CityGrid = () => {
 
   const applyFilter = useCallback(() => {
     setCurrentPage(1);
+    fetchCityAmount();
     dispatch(
       filterCities({
         pageSize: PAGE_SIZE,
         currentPage: 1,
         continent: continentFilter === 'none' ? '' : continentFilter,
-        minInhabitants: populationRange[0],
-        maxInhabitants: populationRange[1],
         sortOrder,
         searchTerm,
       }),
     );
-  }, [continentFilter, dispatch, populationRange, searchTerm, sortOrder]);
+  }, [continentFilter, dispatch, fetchCityAmount, searchTerm, sortOrder]);
 
   return (
-    <div className="flex flex-col w-full items-center">
+    <div className="flex flex-col w-full items-center min-h-screen">
       <div className="flex flex-col my-4 w-full items-center">
         <CityGridHeader
           setSortOrder={setSortOrder}
           sortOrder={sortOrder}
           setContinentFilter={setContinentFilter}
           continentFilter={continentFilter}
-          populationRange={populationRange}
-          setPopulationRange={setPopulationRange}
           toggleView={toggleView}
           setToggleView={setToggleView}
           setSearchTerm={setSearchTerm}
           applyFilter={applyFilter}
         />
       </div>
+      <p className="mb-2"> Showing {cityAmount} results </p>
 
       {toggleView ? (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
           {cities.map((city) => (
             <CityCard city={city} key={city.name} />
           ))}
+          {loading && Array.from({ length: PAGE_SIZE }).map((_, i) => <CityCardSkeleton key={i} />)}
         </div>
       ) : (
-        <div className="flex flex-col w-4/5">
+        <div className="flex flex-col gap-4 z-20">
           {cities.map((city) => (
             <CityListItem city={city} key={city.name} />
           ))}
+          {loading && Array.from({ length: PAGE_SIZE }).map((_, i) => <CityListItemSkeleton key={i} />)}
         </div>
       )}
       {cities.length === 0 && !loading && (

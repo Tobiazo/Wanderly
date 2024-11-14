@@ -10,22 +10,12 @@ export const fetchCities = createAppAsyncThunk(
     currentPage: number;
     pageSize: number;
     continent: string;
-    minInhabitants: number;
-    maxInhabitants: number;
-    sortOrder: 'asc' | 'desc';
+    sortOrder: 'asc' | 'desc' | 'population-asc' | 'population-desc';
     searchTerm: string;
   }) => {
-    const { currentPage, pageSize, continent, maxInhabitants, minInhabitants, searchTerm, sortOrder } = filters;
+    const { currentPage, pageSize, continent, searchTerm, sortOrder } = filters;
 
-    const cities = await getCities(
-      currentPage,
-      pageSize,
-      continent,
-      minInhabitants,
-      maxInhabitants,
-      sortOrder,
-      searchTerm,
-    );
+    const cities = await getCities(currentPage, pageSize, continent, sortOrder, searchTerm);
     return { cities, morePages: cities.data.cities?.length === pageSize };
   },
   {
@@ -53,12 +43,15 @@ export const fetchAllCities = createAppAsyncThunk(
     },
   },
 );
-
 export const fetchCity = createAppAsyncThunk(
   'cities/fetchCity',
-  async (name: string) => {
-    const city = await getCity(name);
-    return city;
+  async (name: string, { rejectWithValue }) => {
+    try {
+      const city = await getCity(name);
+      return city;
+    } catch (error) {
+      return rejectWithValue(`An unknown error occurred! ${error}`);
+    }
   },
   {
     condition(_, api) {
@@ -76,22 +69,12 @@ export const filterCities = createAppAsyncThunk(
     currentPage: number;
     pageSize: number;
     continent: string;
-    minInhabitants: number;
-    maxInhabitants: number;
-    sortOrder: 'asc' | 'desc';
+    sortOrder: 'asc' | 'desc' | 'population-desc' | 'population-asc';
     searchTerm: string;
   }) => {
-    const { currentPage, pageSize, continent, maxInhabitants, minInhabitants, searchTerm, sortOrder } = filters;
+    const { currentPage, pageSize, continent, searchTerm, sortOrder } = filters;
 
-    const cities = await getCities(
-      currentPage,
-      pageSize,
-      continent,
-      minInhabitants,
-      maxInhabitants,
-      sortOrder,
-      searchTerm,
-    );
+    const cities = await getCities(currentPage, pageSize, continent, sortOrder, searchTerm);
     return { cities, morePages: cities.data.cities?.length === pageSize };
   },
 );
@@ -147,6 +130,10 @@ const citySlice = createSlice({
         if (city) {
           state.cities = [city];
         }
+      })
+      .addCase(fetchCity.rejected, (state) => {
+        state.status = 'failed';
+        state.error = 'An error has occured!';
       })
       .addCase(fetchAllCities.pending, (state) => {
         state.status = 'pending';

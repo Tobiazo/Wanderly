@@ -3,11 +3,13 @@ import Globe from 'react-globe.gl';
 import { Select, SelectTrigger, SelectContent, SelectItem } from '@/components/ui/select';
 import { haversineDistance } from './utils';
 import type { GlobeMethods } from 'react-globe.gl';
-import Navbar from '@/components/Navbar';
 import { useDebouncedCallback } from 'use-debounce';
-import { useSession } from '@/lib/hooks/useSession';
+import { useSession } from '@/hooks/useSession';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { fetchAllCities, selectAllCities } from '@/redux/features/city/citySlice';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import globeImage from '@/assets/earth-blue-marble.jpg';
+import globeBackgroundDark from '@/assets/night-sky.jpg';
 
 type GlobeCountry = {
   name: string;
@@ -23,7 +25,7 @@ const GlobePage = () => {
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const [windowSize, setWindowSize] = useState<number>(window.innerWidth);
 
-  const { user, isLoggedIn, isLoading } = useSession();
+  const { user, isLoggedIn, userStatus } = useSession();
   const dispatch = useAppDispatch();
 
   const allCities = useAppSelector(selectAllCities);
@@ -44,14 +46,14 @@ const GlobePage = () => {
             color: 'yellow',
           }));
 
-    return [...userDestinations, { name: 'Oslo', lat: 59.911491, lng: 10.757933, color: 'red' }];
+    return [{ name: 'Oslo', lat: 59.911491, lng: 10.757933, color: 'red' }, ...userDestinations];
   }, [isLoggedIn, user, allCities]);
 
   useEffect(() => {
-    if (!isLoggedIn && allCities.length === 0) {
+    if (!isLoggedIn) {
       dispatch(fetchAllCities());
     }
-  }, [dispatch, isLoggedIn, allCities]);
+  }, [dispatch, isLoggedIn]);
 
   const handleResize = useDebouncedCallback(() => {
     setWindowSize(window.innerWidth);
@@ -86,7 +88,9 @@ const GlobePage = () => {
 
     const distance = haversineDistance(59.9139, 10.7522, label.lat, label.lng);
     const flightTimeEstimate = distance / 900;
-    setFlightTime(flightTimeEstimate.toFixed(2));
+    const hours = Math.floor(flightTimeEstimate);
+    const minutes = Math.round((flightTimeEstimate - hours) * 60);
+    setFlightTime(`${hours}h ${minutes}m`);
   };
 
   const resetSelection = () => {
@@ -97,7 +101,17 @@ const GlobePage = () => {
     }
   };
 
-  const arcsData = selectedCountry
+  type ArcData = {
+    startLat: number;
+    startLng: number;
+    endLat: number;
+    endLng: number;
+    color: [string, string];
+    dashLength: number;
+    animationSpeed: number;
+  };
+
+  const arcsData: ArcData[] = selectedCountry
     ? [
         {
           startLat: 59.9139,
@@ -111,23 +125,29 @@ const GlobePage = () => {
       ]
     : [];
 
-  if (isLoading) return <>Loading</>;
+  const arcAltitude = (arc: ArcData) => {
+    const minAltitude = 0.1;
+    const maxAltitude = 0.5;
+    const maxDistance = 20000;
+
+    const distance = haversineDistance(arc.startLat, arc.startLng, arc.endLat, arc.endLng);
+
+    return minAltitude + (Math.min(distance, maxDistance) / maxDistance) * (maxAltitude - minAltitude);
+  };
+  if (userStatus === 'pending') return <>Loading</>;
 
   return (
-    <div className="flex flex-col h-screen font-outfit w-full overflow-hidden relative">
-      <div className="relative z-50">
-        <Navbar transparent />
-      </div>
-      <div className="absolute inset-0 z-0 flex justify-center items-center">
+    <div className="flex flex-col h-screen w-full overflow-hidden">
+      <div className="absolute inset-0 z-0 flex justify-center items-center overflow-hidden">
         <Globe
           key={windowSize}
           ref={globeRef}
-          globeImageUrl={'/project2/earth-blue-marble.jpg'}
+          globeImageUrl={globeImage}
           labelsData={destinations}
           labelText="name"
-          labelSize={1.5}
+          labelSize={0.75}
           labelColor={() => 'yellow'}
-          labelDotRadius={0.5}
+          labelDotRadius={0.25}
           onLabelClick={(label) => handleLabelClick(label as GlobeCountry)}
           arcsData={arcsData}
           arcColor="color"
@@ -137,42 +157,58 @@ const GlobePage = () => {
           arcDashGap={0}
           arcDashInitialGap={0}
           arcDashAnimateTime={4000}
-          arcAltitude={0.1}
+          arcAltitude={(arc) => arcAltitude(arc as ArcData)}
+          backgroundImageUrl={globeBackgroundDark}
         />
       </div>
 
-      {selectedCountry && flightTime && (
-        <section className="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-white p-2 rounded-md shadow-md w-11/12 max-w-xs text-sm z-50 md:w-64 md:max-w-sm md:top-40 md:right-10 md:left-auto md:bottom-auto md:text-base">
-          <h2 className="text-lg font-bold mb-1">Oslo to {selectedCountry.name}</h2>
-          <p>Flight time from Oslo: {flightTime} hours</p>
-          <p className="mt-1">Latitude: {selectedCountry.lat}</p>
-          <p>Longitude: {selectedCountry.lng}</p>
+      <div className="container relative h-screen flex flex-col pointer-events-none">
+        <section className="z-50 flex flex-col lg:flex-row justify-between items-center lg:items-start w-full h-full my-40 mx-1">
+          <div className="pointer-events-auto">
+            <Card className="w-fit max-w-xs">
+              <CardHeader className="text-lg font-bold">See how far it is to your favorite destinations</CardHeader>
+              <CardContent className="flex flex-col gap-1">
+                <Select
+                  onValueChange={(value) => {
+                    if (value === 'reset') {
+                      resetSelection();
+                    } else {
+                      const selectedCity = destinations.find((city) => city.name === value);
+                      handleLabelClick(selectedCity as GlobeCountry);
+                    }
+                  }}
+                >
+                  <SelectTrigger className="max-w-xs min-w-xs">
+                    {selectedCountry ? selectedCountry.name : 'Select a city'}
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="reset">{'Select a city'}</SelectItem>
+                    <SelectItem key={'Oslo'} value={'Oslo'} disabled>
+                      🏠Oslo
+                    </SelectItem>
+                    {destinations
+                      .filter((dest) => dest.name !== 'Oslo')
+                      .map((city) => (
+                        <SelectItem key={city.name} value={city.name}>
+                          {city.name}
+                        </SelectItem>
+                      ))}
+                  </SelectContent>
+                </Select>
+              </CardContent>
+            </Card>
+          </div>
+          {selectedCountry && flightTime && (
+            <Card className="w-fit max-w-xs mr-4">
+              <CardHeader className="text-lg font-bold">Oslo to {selectedCountry.name}</CardHeader>
+              <CardContent className="flex flex-col gap-1">
+                <span>Flight time from Oslo: {flightTime}</span>
+                <span>Latitude: {selectedCountry.lat}</span>
+                <span>Longitude: {selectedCountry.lng}</span>
+              </CardContent>
+            </Card>
+          )}
         </section>
-      )}
-
-      <div className="fixed top-28 left-1/2 transform -translate-x-1/2 z-50 w-60 md:top-40 md:left-16 md:transform-none">
-        <Select
-          onValueChange={(value) => {
-            if (value === 'reset') {
-              resetSelection();
-            } else {
-              const selectedCity = destinations.find((city) => city.name === value);
-              handleLabelClick(selectedCity as GlobeCountry);
-            }
-          }}
-        >
-          <SelectTrigger className="bg-black text-white px-4 py-2 rounded-md shadow-md w-full">
-            {selectedCountry?.name || (isLoggedIn ? 'Your Want To Visit' : 'Select Destination')}
-          </SelectTrigger>
-          <SelectContent className="bg-black text-white">
-            <SelectItem value="reset">{isLoggedIn ? 'Your Want To Visit' : 'Select Destination'}</SelectItem>
-            {destinations.map((city) => (
-              <SelectItem key={city.name} value={city.name}>
-                {city.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
       </div>
     </div>
   );

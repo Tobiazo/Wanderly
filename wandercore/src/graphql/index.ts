@@ -7,20 +7,20 @@ import {
   GraphQLFloat,
   GraphQLNonNull,
   GraphQLBoolean,
-} from "graphql";
-import { CityType } from "./city";
-import { prisma } from "@/db";
-import { UserType } from "./user";
-import { lucia } from "@/auth";
-import { verify, hash } from "@node-rs/argon2";
-import { Request, Response } from "express";
-import { Session } from "@prisma/client";
-import { generateId } from "lucia";
-import { ContinentType } from "./continent";
-import { CountryType } from "./country";
+} from 'graphql';
+import { CityType } from './city';
+import { prisma } from '@/db';
+import { UserType } from './user';
+import { lucia } from '@/auth';
+import { verify, hash } from '@node-rs/argon2';
+import { Request, Response } from 'express';
+import { generateId } from 'lucia';
+import { ContinentType } from './continent';
+import { CountryType } from './country';
+import { CommentType } from './comment';
 
 export const RootQuery = new GraphQLObjectType({
-  name: "RootQueryType",
+  name: 'RootQueryType',
   fields: {
     continents: {
       type: new GraphQLList(ContinentType),
@@ -45,10 +45,9 @@ export const RootQuery = new GraphQLObjectType({
         latitude: { type: GraphQLFloat },
         longitude: { type: GraphQLFloat },
         inhabitants: { type: GraphQLInt },
-        minInhabitants: { type: GraphQLInt },
-        maxInhabitants: { type: GraphQLInt },
         description: { type: GraphQLString },
         countryId: { type: GraphQLString },
+        countryName: { type: GraphQLString },
         continentId: { type: GraphQLString },
         orderBy: { type: GraphQLString },
         searchTerm: { type: GraphQLString },
@@ -62,42 +61,35 @@ export const RootQuery = new GraphQLObjectType({
           latitude,
           longitude,
           inhabitants,
-          minInhabitants,
-          maxInhabitants,
           description,
           countryId,
+          countryName,
           continentId,
           orderBy,
           searchTerm,
           skip,
           take,
-        },
+        }
       ) => {
         const filter = {
           ...(name && { name: { contains: name } }),
-          ...(latitude && { latitude }),
-          ...(longitude && { longitude }),
-          ...(inhabitants && { inhabitants }),
-          ...(minInhabitants || maxInhabitants
-            ? {
-                inhabitants: {
-                  ...(minInhabitants && { gte: minInhabitants }),
-                  ...(maxInhabitants && { lte: maxInhabitants }),
-                },
-              }
-            : {}),
-          ...(description && { description: { contains: description } }),
-          ...(countryId && { countryId }),
-          ...(continentId
-            ? {
-                country: {
-                  continentId: continentId ?? undefined,
-                },
-              }
-            : {}),
-          ...(searchTerm && {
+    ...(latitude && { latitude }),
+    ...(longitude && { longitude }),
+    ...(inhabitants && { inhabitants }),
+    ...(description && { description: { contains: description } }),
+    ...(countryName && { country: { name: { contains: countryName } } }),
+    ...(countryId && { countryId }),
+    ...(continentId
+      ? {
+          country: {
+            continentId: continentId ?? undefined,
+          },
+        }
+      : {}),
+    ...(searchTerm && {
             OR: [
               { name: { contains: searchTerm } },
+              { country: { name: { contains: searchTerm } } },
               { description: { contains: searchTerm } },
             ],
           }),
@@ -112,9 +104,15 @@ export const RootQuery = new GraphQLObjectType({
           take: take || 12,
         };
 
-        if (orderBy === "asc" || orderBy === "desc") {
+        if (orderBy === 'asc' || orderBy === 'desc') {
           queryOptions.orderBy = {
             name: orderBy,
+          };
+        }
+
+        if (orderBy === 'population-asc' || orderBy === 'population-desc') {
+          queryOptions.orderBy = {
+            inhabitants: orderBy === 'population-asc' ? 'asc' : 'desc',
           };
         }
 
@@ -135,10 +133,60 @@ export const RootQuery = new GraphQLObjectType({
         });
 
         if (!city) {
-          throw new Error("City not found");
+          throw new Error('City not found');
         }
-
         return city;
+      },
+    },
+    cityAmount: {
+      type: GraphQLInt,
+      args: {
+        continentId: { type: GraphQLString },
+        searchTerm: { type: GraphQLString },
+      },
+      resolve: async (_, { continentId, searchTerm }) => {
+        const filter = {
+          ...(continentId
+            ? {
+                country: {
+                  continentId: continentId ?? undefined,
+                },
+              }
+            : {}),
+          ...(searchTerm && {
+            OR: [
+              { name: { contains: searchTerm } },
+              { description: { contains: searchTerm } },
+            ],
+          }),
+        };
+
+        return await prisma.city.count({
+          where: filter,
+        });
+      },
+    },
+    comments: {
+      type: new GraphQLList(CommentType),
+      args: {
+        cityId: { type: new GraphQLNonNull(GraphQLString) },
+      },
+      resolve: async (_, { cityId }, context) => {
+        const comments = await prisma.comment.findMany({
+          where: {
+            cityId: cityId,
+          },
+          include: {
+            user: {
+              select: {
+                id: true,
+                username: true,
+              },
+            },
+          },
+        });
+
+        return comments;
       },
     },
     user: {
@@ -147,7 +195,7 @@ export const RootQuery = new GraphQLObjectType({
         const { req, res } = context as { req: Request; res: Response };
         const sessionId = req.cookies.auth_session;
         if (!sessionId) {
-          throw new Error("No session available, please log in.");
+          throw new Error('No session available, please log in.');
         }
 
         try {
@@ -166,13 +214,13 @@ export const RootQuery = new GraphQLObjectType({
           });
 
           if (!user) {
-            throw new Error("User not found or session is invalid.");
+            throw new Error('User not found or session is invalid.');
           }
 
           return user;
         } catch (error) {
           throw new Error(
-            error instanceof Error ? error.message : "Something went wrong.",
+            error instanceof Error ? error.message : 'Something went wrong.'
           );
         }
       },
@@ -181,7 +229,7 @@ export const RootQuery = new GraphQLObjectType({
 });
 
 export const Mutation = new GraphQLObjectType({
-  name: "Mutation",
+  name: 'Mutation',
   fields: {
     login: {
       type: UserType,
@@ -193,7 +241,7 @@ export const Mutation = new GraphQLObjectType({
         const { res } = context as { res: Response };
 
         if (!username || !password) {
-          throw new Error("Invalid credentials");
+          throw new Error('Invalid credentials');
         }
 
         let user = await prisma.user.findUnique({
@@ -231,7 +279,7 @@ export const Mutation = new GraphQLObjectType({
             });
           } catch (error) {
             throw new Error(
-              error instanceof Error ? error.message : "Something went wrong",
+              error instanceof Error ? error.message : 'Something went wrong'
             );
           }
         } else {
@@ -243,7 +291,7 @@ export const Mutation = new GraphQLObjectType({
           });
 
           if (!validPassword) {
-            throw new Error("Invalid credentials");
+            throw new Error('Invalid credentials');
           }
         }
 
@@ -252,7 +300,7 @@ export const Mutation = new GraphQLObjectType({
         res.cookie(
           sessionCookie.name,
           sessionCookie.value,
-          sessionCookie.attributes,
+          sessionCookie.attributes
         );
 
         return user;
@@ -267,10 +315,10 @@ export const Mutation = new GraphQLObjectType({
       resolve: async (_, { username, password }, { res }) => {
         const response = res as Response;
         if (!username) {
-          throw new Error("Invalid credentials");
+          throw new Error('Invalid credentials');
         }
         if (!password) {
-          throw new Error("Invalid credentials");
+          throw new Error('Invalid credentials');
         }
 
         const passwordHash = await hash(password, {
@@ -287,7 +335,7 @@ export const Mutation = new GraphQLObjectType({
             where: { username },
           });
           if (existingUser) {
-            throw new Error("User already exists");
+            throw new Error('User already exists');
           }
 
           const user = await prisma.user.create({
@@ -303,13 +351,13 @@ export const Mutation = new GraphQLObjectType({
           res.cookie(
             sessionCookie.name,
             sessionCookie.value,
-            sessionCookie.attributes,
+            sessionCookie.attributes
           );
 
           return user;
         } catch (error) {
           throw new Error(
-            error instanceof Error ? error.message : "Something went wrong",
+            error instanceof Error ? error.message : 'Something went wrong'
           );
         }
       },
@@ -321,7 +369,7 @@ export const Mutation = new GraphQLObjectType({
         const { req, res } = context as { req: Request; res: Response };
 
         if (!req.cookies.auth_session) {
-          throw new Error("Not logged in");
+          throw new Error('Not logged in');
         }
 
         await lucia.invalidateSession(req.cookies.auth_session);
@@ -329,7 +377,7 @@ export const Mutation = new GraphQLObjectType({
         res.cookie(
           sessionCookie.name,
           sessionCookie.value,
-          sessionCookie.attributes,
+          sessionCookie.attributes
         );
 
         return true;
@@ -346,7 +394,7 @@ export const Mutation = new GraphQLObjectType({
 
         if (!req.cookies.auth_session) {
           throw new Error(
-            "Cannot change preference when you are not logged in",
+            'Cannot change preference when you are not logged in'
           );
         }
 
@@ -365,7 +413,7 @@ export const Mutation = new GraphQLObjectType({
         });
 
         if (!user) {
-          throw new Error("User not found or not authenticated");
+          throw new Error('User not found or not authenticated');
         }
 
         const userWithCity = await prisma.user.findUnique({
@@ -379,7 +427,7 @@ export const Mutation = new GraphQLObjectType({
         });
 
         if (!userWithCity) {
-          throw new Error("User not found or the city does not exist");
+          throw new Error('User not found or the city does not exist');
         }
 
         user = await prisma.user.update({
@@ -409,7 +457,7 @@ export const Mutation = new GraphQLObjectType({
 
         if (!req.cookies.auth_session) {
           throw new Error(
-            "Cannot change preference when you are not logged in",
+            'Cannot change preference when you are not logged in'
           );
         }
 
@@ -428,7 +476,7 @@ export const Mutation = new GraphQLObjectType({
         });
 
         if (!user) {
-          throw new Error("User not found or not authenticated");
+          throw new Error('User not found or not authenticated');
         }
 
         const userWithCity = await prisma.user.findUnique({
@@ -442,7 +490,7 @@ export const Mutation = new GraphQLObjectType({
         });
 
         if (!userWithCity) {
-          throw new Error("User not found or the city does not exist");
+          throw new Error('User not found or the city does not exist');
         }
 
         user = await prisma.user.update({
@@ -459,6 +507,177 @@ export const Mutation = new GraphQLObjectType({
         });
 
         return user;
+      },
+    },
+
+    createComment: {
+      type: CommentType,
+      args: {
+        description: { type: new GraphQLNonNull(GraphQLString) },
+        rating: { type: new GraphQLNonNull(GraphQLInt) },
+        cityName: { type: new GraphQLNonNull(GraphQLString) },
+      },
+      resolve: async (_, { description, rating, cityName }, context) => {
+        const { req, res } = context as { req: Request; res: Response };
+
+        if (!req.cookies.auth_session) {
+          throw new Error('Cannot post a comment when you are not logged in');
+        }
+
+        const user = await prisma.user.findFirst({
+          where: {
+            sessions: {
+              some: {
+                id: req.cookies.auth_session,
+              },
+            },
+          },
+        });
+
+        if (!user) {
+          throw new Error('User not found or not authenticated');
+        }
+
+        const city = await prisma.city.findUnique({
+          where: {
+            name: cityName,
+          },
+        });
+
+        if (!city) {
+          throw new Error('City not found');
+        }
+
+        const comment = await prisma.comment.create({
+          data: {
+            description,
+            rating,
+            userId: user.id,
+            cityId: city.name,
+          },
+          include: {
+            user: {
+              select: {
+                id: true,
+                username: true,
+              },
+            },
+          },
+        });
+
+        return comment;
+      },
+    },
+
+    deleteComment: {
+      type: GraphQLBoolean,
+      args: {
+        commentId: { type: new GraphQLNonNull(GraphQLInt) },
+      },
+      resolve: async (_, { commentId }, context) => {
+        const { req, res } = context as { req: Request; res: Response };
+
+        if (!req.cookies.auth_session) {
+          throw new Error('Cannot delete a comment when you are not logged in');
+        }
+
+        const user = await prisma.user.findFirst({
+          where: {
+            sessions: {
+              some: {
+                id: req.cookies.auth_session,
+              },
+            },
+          },
+        });
+
+        if (!user) {
+          throw new Error('User not found or not authenticated');
+        }
+
+        const comment = await prisma.comment.findUnique({
+          where: {
+            id: commentId,
+          },
+        });
+
+        if (!comment) {
+          throw new Error('Comment not found');
+        }
+
+        if (comment.userId !== user.id) {
+          throw new Error('You are not authorized to delete this comment');
+        }
+
+        await prisma.comment.delete({
+          where: {
+            id: commentId,
+          },
+        });
+
+        return true;
+      },
+    },
+    updateComment: {
+      type: CommentType,
+      args: {
+        cityName: { type: new GraphQLNonNull(GraphQLString) }, // Identify the comment by cityId
+        description: { type: GraphQLString },
+        rating: { type: GraphQLInt },
+      },
+      resolve: async (_, { cityName, description, rating }, context) => {
+        const { req, res } = context as { req: Request; res: Response };
+
+        if (!req.cookies.auth_session) {
+          throw new Error('Cannot edit a comment when you are not logged in');
+        }
+
+        const user = await prisma.user.findFirst({
+          where: {
+            sessions: {
+              some: {
+                id: req.cookies.auth_session,
+              },
+            },
+          },
+        });
+
+        if (!user) {
+          throw new Error('User not found or not authenticated');
+        }
+
+        const comment = await prisma.comment.findFirst({
+          where: {
+            userId: user.id,
+            cityId: cityName,
+          },
+        });
+
+        if (!comment) {
+          throw new Error(
+            'Comment not found or you are not authorized to edit this comment'
+          );
+        }
+
+        const updatedComment = await prisma.comment.update({
+          where: {
+            id: comment.id,
+          },
+          data: {
+            ...(description && { description }),
+            ...(rating !== undefined && { rating }),
+          },
+          include: {
+            user: {
+              select: {
+                id: true,
+                username: true,
+              },
+            },
+          },
+        });
+
+        return updatedComment;
       },
     },
   },

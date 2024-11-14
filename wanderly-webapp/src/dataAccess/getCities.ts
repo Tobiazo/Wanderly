@@ -32,9 +32,7 @@ export async function getCities(
   currentPage: number | null = null,
   pageSize: number | null = null,
   continent: string = '',
-  minInhabitants = 0,
-  maxInhabitants = 50000000,
-  sortOrder: 'asc' | 'desc' = 'asc',
+  sortOrder: 'asc' | 'desc' | 'population-desc' | 'population-asc' = 'asc',
   searchTerm = '',
 ) {
   const skip = currentPage && pageSize && (currentPage - 1) * pageSize;
@@ -51,8 +49,6 @@ export async function getCities(
             : ''
         }
         continentId: "${continent}",
-        minInhabitants: ${minInhabitants},
-        maxInhabitants: ${maxInhabitants},
         orderBy: "${sortOrder}",
         searchTerm: "${searchTerm || ''}"
         )
@@ -83,28 +79,23 @@ export async function getCities(
   return (await response.json()) as GetCitiesResponse;
 }
 
-export async function getCity(name: string) {
+export async function getCity(name: string): Promise<GetCityResponse> {
   const query = `
     query {
-      city
-      (
-        name: "${name}",
-        )
-        {
+      city(name: "${name}") {
+        name
+        latitude
+        longitude
+        inhabitants
+        description
+        image
+        country {
           name
-          latitude
-          longitude
-          inhabitants
-          description
-          image
-          country {
-            name
-            isocode
-            continentId
-            }
-          }
+          isocode
+          continentId
         }
-        `;
+      }
+    }`;
 
   const response = await fetch(`${SERVER_URL}/graphql`, {
     method: 'POST',
@@ -114,7 +105,17 @@ export async function getCity(name: string) {
     body: JSON.stringify({ query }),
   });
 
-  return (await response.json()) as GetCityResponse;
+  if (!response.ok) {
+    throw new Error(`Network response was not ok: ${response.status} ${response.statusText}`);
+  }
+
+  const result = await response.json();
+
+  if (result.errors) {
+    throw new Error(`GraphQL error!`);
+  }
+
+  return result as GetCityResponse;
 }
 
 export async function getAllCities() {

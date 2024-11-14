@@ -5,9 +5,9 @@ import { useAppDispatch } from '@/redux/hooks';
 import { userLoggedOut } from '@/redux/features/auth/authSlice';
 import { Menu } from 'lucide-react';
 
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { User } from '@/types/user';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { useState } from 'react';
+import { useSession } from '@/hooks/useSession';
 
 const links = [
   { name: 'Home', url: '/' },
@@ -16,18 +16,19 @@ const links = [
   { name: 'Globus', url: '/globe' },
 ];
 
-export default function NavbarMobile({ user }: { user: User | null }) {
+export default function NavbarMobile() {
   const dispatch = useAppDispatch();
   const [open, setOpen] = useState<boolean>(false);
+  const { user } = useSession();
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" className="h-full mr-4 pt-5 block md:hidden">
+        <Button variant="ghost" size="icon">
           <Menu color="white" size={35} />
         </Button>
       </SheetTrigger>
-      <SheetContent className="font-outfit">
+      <SheetContent>
         <SheetHeader>
           <SheetTitle className="text-2xl">Navigate To</SheetTitle>
         </SheetHeader>
@@ -58,6 +59,7 @@ export default function NavbarMobile({ user }: { user: User | null }) {
           ) : null}
         </ul>
       </SheetContent>
+      <SheetDescription className="sr-only">Links to the different parts of this website.</SheetDescription>
     </Sheet>
   );
 }

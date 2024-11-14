@@ -3,28 +3,29 @@ import { Link } from 'react-router-dom';
 import { pathUrl } from '@/lib/utils';
 import { useAppDispatch } from '@/redux/hooks';
 import { userLoggedOut } from '@/redux/features/auth/authSlice';
-import { User } from '@/types/user';
+import { useSession } from '@/hooks/useSession';
 
-export default function NavbarDesktop({ user }: { user: User | null }) {
+export default function NavbarDesktop() {
   const dispatch = useAppDispatch();
+  const { user } = useSession();
 
   return (
-    <div className="items-center hidden md:flex">
-      <Button asChild className="font-outfit text-2xl text-white mr-4 p-4" variant="link">
+    <div className="items-center flex gap-4">
+      <Button asChild className="text-2xl text-white p-4" variant="link">
         <Link to={pathUrl('/')}>Home</Link>
       </Button>
-      <Button asChild className="font-outfit text-2xl text-white mr-4 p-4" variant="link">
+      <Button asChild className="text-2xl text-white p-4" variant="link">
         <Link to={pathUrl('/globe')}>Globus</Link>
       </Button>
       {user ? (
         <div>
-          <Button asChild className="font-outfit text-2xl text-white p-4" variant="link">
+          <Button asChild className="text-2xl text-white p-4" variant="link">
             <Link to={pathUrl('/profile')}>Profile</Link>
           </Button>
 
           <Button
             asChild
-            className="font-outfit text-2xl text-white p-4"
+            className="text-2xl text-white p-4"
             variant="link"
             onClick={async () => {
               dispatch(userLoggedOut());
@@ -34,7 +35,7 @@ export default function NavbarDesktop({ user }: { user: User | null }) {
           </Button>
         </div>
       ) : (
-        <Button asChild className="font-outfit text-2xl text-white p-4" variant="link">
+        <Button asChild className="text-2xl text-white p-4" variant="link">
           <Link to={pathUrl('/login')}>Login</Link>
         </Button>
       )}
