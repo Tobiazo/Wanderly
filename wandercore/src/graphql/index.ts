@@ -47,6 +47,7 @@ export const RootQuery = new GraphQLObjectType({
         inhabitants: { type: GraphQLInt },
         description: { type: GraphQLString },
         countryId: { type: GraphQLString },
+        countryName: { type: GraphQLString },
         continentId: { type: GraphQLString },
         orderBy: { type: GraphQLString },
         searchTerm: { type: GraphQLString },
@@ -62,6 +63,7 @@ export const RootQuery = new GraphQLObjectType({
           inhabitants,
           description,
           countryId,
+          countryName,
           continentId,
           orderBy,
           searchTerm,
@@ -71,21 +73,23 @@ export const RootQuery = new GraphQLObjectType({
       ) => {
         const filter = {
           ...(name && { name: { contains: name } }),
-          ...(latitude && { latitude }),
-          ...(longitude && { longitude }),
-          ...(inhabitants && { inhabitants }),
-          ...(description && { description: { contains: description } }),
-          ...(countryId && { countryId }),
-          ...(continentId
-            ? {
-                country: {
-                  continentId: continentId ?? undefined,
-                },
-              }
-            : {}),
-          ...(searchTerm && {
+    ...(latitude && { latitude }),
+    ...(longitude && { longitude }),
+    ...(inhabitants && { inhabitants }),
+    ...(description && { description: { contains: description } }),
+    ...(countryName && { country: { name: { contains: countryName } } }),
+    ...(countryId && { countryId }),
+    ...(continentId
+      ? {
+          country: {
+            continentId: continentId ?? undefined,
+          },
+        }
+      : {}),
+    ...(searchTerm && {
             OR: [
               { name: { contains: searchTerm } },
+              { country: { name: { contains: searchTerm } } },
               { description: { contains: searchTerm } },
             ],
           }),

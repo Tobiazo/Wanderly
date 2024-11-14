@@ -13,7 +13,7 @@ describe('Profile Tests', () => {
     cy.contains('Amsterdam').should('be.visible');
     cy.contains('Visited').should('be.visible').click();
     cy.visit('/profile');
-    cy.contains('Total Countries Visited: 1').should('be.visible');
+    cy.contains('Countries Visited: 1').should('be.visible');
 
     // Remove visited country
     cy.contains('Home').click();
