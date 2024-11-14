@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import ProfileMap from '@/components/profileMap/ProfileMap';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { useSession } from '@/hooks/useSession';
@@ -7,12 +7,13 @@ import { pathUrl } from '@/lib/utils';
 import { ContinentChart } from './continentChart';
 import { useTheme } from '@/components/themeProvider';
 import { CityCard } from '@/components/gridViewComponents/CityCard';
+import CityCardSkeleton from '@/components/gridViewComponents/skeleton/CityCardSkeleton';
 
 const LIGHT_COLORS = ['#FF1493', '#FF69B4', '#FF4500', '#FF6347', '#FFA07A', '#FF8C00', '#FFD700'];
 const DARK_COLORS = ['#00008B', '#003366', '#2F4F4F', '#006400', '#228B22', '#4B0082', '#191970'];
 
 const Profile = () => {
-  const { user, isLoading } = useSession();
+  const { user, userStatus } = useSession();
   const { theme } = useTheme();
   const navigate = useNavigate();
   const [stats, setStats] = useState({
@@ -23,24 +24,28 @@ const Profile = () => {
 
   const colors = theme === 'dark' ? LIGHT_COLORS : DARK_COLORS;
 
-  const countriesVisited = user?.visitedCity.map((city) => city.country);
+  const countriesVisited = useMemo(() => user?.visitedCity?.map((city) => city.country) || [], [user?.visitedCity]);
 
-  const continentData = Object.keys(stats.byContinent).map((continent, idx) => ({
-    continent,
-    visited: stats.byContinent[continent],
-    fill: colors[idx % colors.length],
-  }));
+  const continentData = useMemo(
+    () =>
+      Object.keys(stats.byContinent).map((continent, idx) => ({
+        continent,
+        visited: stats.byContinent[continent],
+        fill: colors[idx % colors.length],
+      })),
+    [stats.byContinent, colors],
+  );
 
   useEffect(() => {
-    if (isLoading) return;
-    if (!user) {
+    if (userStatus === 'pending') return;
+    if (!user && userStatus === 'failed') {
       navigate(pathUrl('/login'));
       return;
     }
-  }, [user, isLoading, navigate]);
+  }, [user, userStatus, navigate]);
 
   useEffect(() => {
-    if (!user || !countriesVisited) return;
+    if (!user || !countriesVisited.length) return;
 
     const total = countriesVisited.length;
 
@@ -101,20 +106,30 @@ const Profile = () => {
       <Card className="bg-slate-200 dark:bg-gray-900 mt-4 p-4">
         <CardHeader>
           <CardTitle>Want to visit:</CardTitle>
-          <CardDescription>These are all the countries you want to visit</CardDescription>
+          <CardDescription>
+            {user?.wantToVisitCity && user.wantToVisitCity.length > 0
+              ? 'These are all the countries you want to visit'
+              : 'You have not added any cities to wishlist yet!'}
+          </CardDescription>
         </CardHeader>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
-          {user?.wantToVisitCity.map((city) => <CityCard city={city} key={city.name} />)}
+          {user?.wantToVisitCity.map((city) => city.country && <CityCard city={city} key={city.name} />)}
+          {!user && <CityCardSkeleton />}
         </div>
       </Card>
 
       <Card className="bg-slate-200 dark:bg-gray-900 my-4 p-4">
         <CardHeader>
           <CardTitle>Visited countries:</CardTitle>
-          <CardDescription>These are all the countries you have visited</CardDescription>
+          <CardDescription>
+            {user?.visitedCity && user.visitedCity.length > 0
+              ? 'These are all the countries you want to visit'
+              : 'You have not visited any cities yet!'}
+          </CardDescription>
         </CardHeader>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
-          {user?.visitedCity.map((city) => <CityCard city={city} key={city.name} />)}
+          {user?.visitedCity.map((city) => city.country && <CityCard city={city} key={city.name} />)}
+          {!user && <CityCardSkeleton />}
         </div>
       </Card>
     </div>

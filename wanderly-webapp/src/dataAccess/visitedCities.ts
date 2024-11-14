@@ -17,20 +17,27 @@ export const updateVisitedCity = async (cityName: string) => {
         id
         username
         wantToVisitCity {
-          latitude
-          longitude
-          name
+        latitude
+        longitude
+        name
+        image
+        country {
+        name
+        isocode
+        continentId
         }
-        visitedCity {
-          name
-          country{
-          name
-          isocode
-          continentId
         }
-          latitude
-          longitude
+        visitedCity{
+        latitude
+        longitude
+        name
+        image
+        country{
+        name
+        isocode
+        continentId
         }
+        }      
       }
     }
   `;

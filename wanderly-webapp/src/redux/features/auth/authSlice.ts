@@ -83,9 +83,15 @@ const authSlice = createSlice({
         state.status = 'failed';
         state.error = action.error.message ?? 'Something went wrong';
       })
+      .addCase(userUpdateVisited.pending, (state) => {
+        state.status = 'pending';
+      })
       .addCase(userUpdateVisited.fulfilled, (state, action) => {
         state.status = 'success';
         state.user = action.payload.data.user;
+      })
+      .addCase(userUpdateWantToVisit.pending, (state) => {
+        state.status = 'pending';
       })
       .addCase(userUpdateWantToVisit.fulfilled, (state, action) => {
         state.status = 'success';

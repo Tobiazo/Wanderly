@@ -2,7 +2,6 @@ import NavbarMobile from './NavbarMobile';
 import NavbarDesktop from './NavbarDesktop';
 import { Earth } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { useSession } from '@/hooks/useSession';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { cn, pathUrl } from '@/lib/utils';
 import { Link, useLocation } from 'react-router-dom';
@@ -11,7 +10,6 @@ import { ModeToggle } from './modeToggle';
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const isMobile = useMediaQuery();
-  const { user } = useSession();
   const { pathname } = useLocation();
 
   const handleScroll = () => {
@@ -46,7 +44,7 @@ const Navbar = () => {
           </Link>
         </div>
         <div className="flex items-center gap-4">
-          {isMobile ? <NavbarMobile user={user} /> : <NavbarDesktop user={user} />}
+          {isMobile ? <NavbarMobile /> : <NavbarDesktop />}
           <ModeToggle />
         </div>
       </div>

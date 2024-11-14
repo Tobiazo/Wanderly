@@ -78,6 +78,9 @@ const commentsSlice = createSlice({
         state.status = 'success';
         state.comments.push(action.payload);
       })
+      .addCase(createCommentThunk.rejected, (state) => {
+        state.status = 'pending';
+      })
       .addCase(deleteCommentThunk.fulfilled, (state, action) => {
         state.comments = state.comments.filter((comment) => comment.id !== action.meta.arg.commentId);
       })
