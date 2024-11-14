@@ -97,7 +97,7 @@ const CityGrid = () => {
   }, [continentFilter, dispatch, fetchCityAmount, searchTerm, sortOrder]);
 
   return (
-    <div className="flex flex-col w-full items-center">
+    <div className="flex flex-col w-full items-center min-h-screen">
       <div className="flex flex-col my-4 w-full items-center">
         <CityGridHeader
           setSortOrder={setSortOrder}
@@ -110,7 +110,7 @@ const CityGrid = () => {
           applyFilter={applyFilter}
         />
       </div>
-      { !loading && (<p className='mb-2'> Showing {cityAmount} results </p>)}
+      <p className='mb-2'> Showing {cityAmount} results </p>
 
       {toggleView ? (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
