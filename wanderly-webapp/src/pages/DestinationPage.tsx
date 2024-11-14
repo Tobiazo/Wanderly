@@ -42,8 +42,12 @@ const DestinationPage = () => {
   };
 
   useEffect(() => {
-    if (cityName) {
-      dispatch(fetchCity(cityName));
+    window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
+      if (cityName) {
+        dispatch(fetchCity(cityName));
     }
   }, [dispatch, cityStatus, cityName]);
 
@@ -84,10 +88,10 @@ const DestinationPage = () => {
           )}
         </div>
 
-        <Separator className="w-11/12 mx-auto my-4" />
+        <Separator className="w-11/12 mx-auto my-4 border-t border-gray-200 dark:border-t-2 dark:border-white" />
 
-        <CardHeader className="text-xl font-bold w-max">Facts:</CardHeader>
-        <CardContent className="text-lg space-y-2">
+        <CardHeader className="text-xl font-bold w-max lg:mx-12">Facts:</CardHeader>
+        <CardContent className="text-lg space-y-2 lg:mx-12">
           <span className="flex gap-2">
             <Pin />
             Latitude: {city?.latitude} <br />
@@ -98,10 +102,11 @@ const DestinationPage = () => {
           </span>
         </CardContent>
 
-        <Separator className="w-11/12 mx-auto my-4" />
+        <Separator className="w-11/12 mx-auto my-4 border-t border-gray-200 dark:border-t-2 dark:border-white" />
 
-        <CardHeader className="text-xl font-bold">About {cityName}:</CardHeader>
-        <CardContent className="text-lg">{city?.description}</CardContent>
+        <CardHeader className="text-xl font-bold lg:mx-12">About {cityName}:</CardHeader>
+        <CardContent className="text-lg lg:mx-12">{city?.description}</CardContent>
+        <Separator className="w-11/12 mx-auto my-4 border-t border-gray-200 dark:border-t-2 dark:border-white" />
       </Card>
       <section className="space-y-6 flex flex-col justify-center items-center w-full mt-8 mb-16">
         {isLoggedIn && !comments.some((c) => c.user.username === user?.username) && (
@@ -111,7 +116,7 @@ const DestinationPage = () => {
 
         <div className="space-y-4 flex flex-col w-4/5 lg:w-1/2 justify-center">
           {comments.map((comment) => (
-            <CommentDisplay key={comment.id} comment={comment} />
+              <CommentDisplay key={comment.id} comment={comment} />
           ))}
           {commentsStatus === 'pending' && Array.from({ length: 4 }).map((_, i) => <CommentDisplaySkeleton key={i} />)}
           {comments.length === 0 && cityStatus === 'success' && (

@@ -34,7 +34,8 @@ export function CommentDisplay({ comment }: CommentDisplayProps) {
   };
 
   return (
-    <Card className="p-4 space-y-2 w-full max-w-full">
+
+    <Card className="p-4 space-y-2 w-full max-w-full border-2 dark:border-white">
       <CardHeader>
         <section className="flex flex-col sm:flex-row items-start sm:items-center justify-between space-y-2 sm:space-y-0 w-full">
           <div className="flex-col space-y-2">
