@@ -32,7 +32,6 @@ const CityGrid = () => {
 
   const loading = cityStatus === 'pending';
 
-
   const fetchCityAmount = useCallback(async () => {
     try {
       const cityAmount = await getNumberOfCities(continentFilter, searchTerm);
@@ -41,8 +40,6 @@ const CityGrid = () => {
       console.error('Error fetching city amount:', error);
     }
   }, [continentFilter, searchTerm]);
-  
-
 
   const loadCities = useCallback(
     async (page: number) => {
@@ -84,7 +81,7 @@ const CityGrid = () => {
 
   const applyFilter = useCallback(() => {
     setCurrentPage(1);
-    fetchCityAmount()
+    fetchCityAmount();
     dispatch(
       filterCities({
         pageSize: PAGE_SIZE,
@@ -110,7 +107,7 @@ const CityGrid = () => {
           applyFilter={applyFilter}
         />
       </div>
-      { !loading && (<p className='mb-2'> Showing {cityAmount} results </p>)}
+      {!loading && <p className="mb-2"> Showing {cityAmount} results </p>}
 
       {toggleView ? (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
