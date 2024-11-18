@@ -369,6 +369,92 @@ query{
 }
 ```
 
+## Mutations
+
+### `createComment`
+
+Allows a user to add a comment about a specific city.
+
+#### Arguments
+
+- `description` (String, required): The content of the comment.
+- `rating` (Int, required): The rating of the city (e.g., on a scale from 1 to 5).
+- `cityName` (String, required): The name of the city to which the comment belongs.
+
+#### Example Mutation
+
+```graphql
+mutation {
+  createComment(
+    description: "Beautiful city with amazing landmarks."
+    rating: 5
+    cityName: "Paris"
+  ) {
+    id
+    description
+    rating
+    city {
+      name
+    }
+    user {
+      username
+    }
+  }
+}
+```
+
+---
+
+### `updateComment`
+
+Allows a user to update an existing comment. The user must own the comment to update it.
+
+#### Arguments
+
+- `commentId` (Int, required): The unique ID of the comment to be updated.
+- `description` (String, optional): The new content of the comment.
+- `rating` (Int, optional): The new rating of the city.
+
+#### Example Mutation
+
+```graphql
+mutation {
+  updateComment(
+    commentId: 1
+    description: "Updated description for the comment."
+    rating: 4
+  ) {
+    id
+    description
+    rating
+    city {
+      name
+    }
+    user {
+      username
+    }
+  }
+}
+```
+
+---
+
+### `deleteComment`
+
+Allows a user to delete an existing comment. The user must own the comment to delete it.
+
+#### Arguments
+
+- `commentId` (Int, required): The unique ID of the comment to be deleted.
+
+#### Example Mutation
+
+```graphql
+mutation {
+  deleteComment(commentId: 1)
+}
+```
+
 ## Types
 
 Underneath you can see a list of some of the different types we are using in our backend.
@@ -390,6 +476,7 @@ The `CityType` defines the structure of a `City` object in the GraphQL schema.
 - `continent` (ContinentType): The continent object associated with the city, resolved through the city’s country.
 - `usersVisitedCity`(User[]): A one-to-many relationship where multiple users can indicat if they want to visit the city
 - ´usersWantToVisit´: A one-to-many relationship where multiple users can indicate they want to visit the city.
+- `comments` ([CommentType]): A list of comments associated with the city.
 
 ---
 
@@ -442,5 +529,22 @@ The `UserType` defines the structure of a `User` object in the GraphQL schema, r
 - `visitedCity` ([CityType]): A list of cities that the user has visited.
 - `wantToVisitCity` ([CityType]): A list of cities that the user wants to visit.
 - `session` ([SessionType]): A list of sessions associated with the user.
+- `comments` ([CommentType]): A list of comments associated with the city.
+
+---
+
+### CommentType
+
+The `CommentType` defines the structure of a comment in the GraphQL schema. It represents feedback left by users about specific cities.
+
+#### Fields on CommentType
+
+- `id` (Int): The unique identifier for the comment.
+- `description` (String): The content of the comment.
+- `rating` (Int): The rating provided by the user (e.g., on a scale from 1 to 5).
+- `userId` (String): The ID of the user who wrote the comment.
+- `cityId` (String): The ID of the city the comment is associated with.
+- `city` (CityType): The city object related to the comment.
+- `user` (UserType): The user object related to the comment.
 
 ---
