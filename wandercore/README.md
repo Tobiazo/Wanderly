@@ -455,6 +455,118 @@ mutation {
 }
 ```
 
+### `updateVisitedCity`
+
+Allows a user to update the list of cities they have visited. This toggles a city in the user's visited list.
+
+#### Arguments
+
+- `visitedCityName` (String, required): The name of the city to add or remove from the visited list.
+
+#### Example Mutation
+
+```graphql
+mutation {
+  updateVisitedCity(visitedCityName: "Paris") {
+    username
+    visitedCity {
+      name
+    }
+  }
+}
+```
+
+---
+
+### `updateWantToVisitCity`
+
+Allows a user to update the list of cities they want to visit. This toggles a city in the user's "want to visit" list.
+
+#### Arguments
+
+- `wantToVisitCityName` (String, required): The name of the city to add or remove from the "want to visit" list.
+
+#### Example Mutation
+
+```graphql
+mutation {
+  updateWantToVisitCity(wantToVisitCityName: "Tokyo") {
+    username
+    wantToVisitCity {
+      name
+    }
+  }
+}
+```
+
+---
+
+### `login`
+
+Logs in a user using their username and password. If the user doesn't exist, this mutation throws an error (based on updated behavior).
+
+#### Arguments
+
+- `username` (String, required): The username of the user.
+- `password` (String, required): The password of the user.
+
+#### Example Mutation
+
+```graphql
+mutation {
+  login(username: "johndoe", password: "password123") {
+    username
+    visitedCity {
+      name
+    }
+    wantToVisitCity {
+      name
+    }
+  }
+}
+```
+
+---
+
+### `signup`
+
+Creates a new user account with a username and password.
+
+#### Arguments
+
+- `username` (String, required): The desired username of the user.
+- `password` (String, required): The desired password of the user.
+
+#### Example Mutation
+
+```graphql
+mutation {
+  signup(username: "janedoe", password: "securePassword!") {
+    username
+    visitedCity {
+      name
+    }
+    wantToVisitCity {
+      name
+    }
+  }
+}
+```
+
+---
+
+### `logout`
+
+Logs out the current user by invalidating their session.
+
+#### Example Mutation
+
+```graphql
+mutation {
+  logout
+}
+```
+
 ## Types
 
 Underneath you can see a list of some of the different types we are using in our backend.

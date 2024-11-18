@@ -11,7 +11,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { CommentInput } from '@/components/comments/CommentField';
 import { CommentDisplay } from '@/components/comments/Comment';
-import { fetchCommentsbyCity, selectCommentByCity, selectCommentsStatus } from '@/redux/features/comment/commentSlice';
+import {
+  fetchCommentsbyCity,
+  selectCommentByCity,
+  selectCityCommentsStatus,
+} from '@/redux/features/comment/commentSlice';
 import CommentDisplaySkeleton from '@/components/comments/skeleton/CommentSkeleton';
 
 const DestinationPage = () => {
@@ -24,11 +28,11 @@ const DestinationPage = () => {
   );
 
   const cityStatus = useAppSelector(selectCityStatus);
-  const commentsStatus = useAppSelector(selectCommentsStatus);
+  const commentsStatus = useAppSelector((state) => selectCityCommentsStatus(state, cityName ?? ''));
   const dispatch = useAppDispatch();
   const city = useAppSelector((state) => selectCityByName(state, cityName ?? ''));
 
-  const comments = useAppSelector((state) => selectCommentByCity(cityName ?? '')(state));
+  const comments = useAppSelector((state) => selectCommentByCity(state, cityName ?? ''));
 
   const handleWantToVisitButton = () => {
     dispatch(userUpdateWantToVisit(cityName ?? ''));

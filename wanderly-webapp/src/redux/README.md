@@ -43,10 +43,6 @@ API functions that mangage continent-related state
 
 # Other concerns and choices
 
-### **Normalizing state**
-
-We realize that our state could have been normalized, however, for this project we did not consider it a priority as we focused on other areas of development. This is a potential improvement.
-
 ### **Using createAdapter**
 
 We did not utilize createAdapter in creating the slices. This could have been done, however, with the overhead and the scope of this project in regard, we felt it was unneccesary and chose to write the reducer logic ourselves instead.

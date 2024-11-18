@@ -624,6 +624,72 @@ async function main() {
     });
   }
 
+  const usersData = [
+    { id: "user1", username: "traveler1", password_hash: "hashedpassword1" },
+    { id: "user2", username: "wanderer2", password_hash: "hashedpassword2" },
+    { id: "user3", username: "explorer3", password_hash: "hashedpassword3" },
+    { id: "user4", username: "adventurer4", password_hash: "hashedpassword4" },
+    { id: "user5", username: "nomad5", password_hash: "hashedpassword5" },
+  ];
+
+  for (const userData of usersData) {
+    await prisma.user.upsert({
+      where: { id: userData.id },
+      update: {},
+      create: userData,
+    });
+  }
+
+  const commentsData = [
+    "Amazing city with great culture and landmarks!",
+    "A must-visit destination for any traveler.",
+    "The food and architecture here are stunning.",
+    "Loved the local markets and the vibrant atmosphere.",
+    "An unforgettable experience with so much history.",
+  ];
+
+  const randomCommentsForCities = async () => {
+    const cities = await prisma.city.findMany();
+    const users = await prisma.user.findMany();
+    const citiesToComment = cities.slice(0, Math.ceil(cities.length * 0.6));
+
+    for (const city of citiesToComment) {
+      const numberOfComments = Math.floor(Math.random() * 2) + 2;
+      const usedUsers = new Set();
+
+      for (let i = 0; i < numberOfComments; i++) {
+        let randomUser;
+        do {
+          randomUser = users[Math.floor(Math.random() * users.length)];
+        } while (usedUsers.has(randomUser.id));
+
+        const randomComment =
+          commentsData[Math.floor(Math.random() * commentsData.length)];
+        const randomRating = Math.floor(Math.random() * 5) + 1;
+
+        await prisma.comment.upsert({
+          where: {
+            userId_cityId: {
+              userId: randomUser.id,
+              cityId: city.name,
+            },
+          },
+          update: {},
+          create: {
+            description: randomComment,
+            rating: randomRating,
+            userId: randomUser.id,
+            cityId: city.name,
+          },
+        });
+
+        usedUsers.add(randomUser.id);
+      }
+    }
+  };
+
+  await randomCommentsForCities();
+
   console.log("Database seeded successfully");
 }
 

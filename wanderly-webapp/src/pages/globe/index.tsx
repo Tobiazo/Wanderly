@@ -10,6 +10,8 @@ import { fetchAllCities, selectAllCities } from '@/redux/features/city/citySlice
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import globeImage from '@/assets/earth-blue-marble.jpg';
 import globeBackgroundDark from '@/assets/night-sky.jpg';
+import { Button } from '@/components/ui/button';
+import { Link } from 'react-router-dom';
 
 type GlobeCountry = {
   name: string;
@@ -199,12 +201,15 @@ const GlobePage = () => {
             </Card>
           </div>
           {selectedCountry && flightTime && (
-            <Card className="w-fit max-w-xs mr-4">
+            <Card className="w-fit max-w-xs mr-4 pointer-events-auto">
               <CardHeader className="text-lg font-bold">Oslo to {selectedCountry.name}</CardHeader>
               <CardContent className="flex flex-col gap-1">
                 <span>Flight time from Oslo: {flightTime}</span>
                 <span>Latitude: {selectedCountry.lat}</span>
                 <span>Longitude: {selectedCountry.lng}</span>
+                <Button variant="default">
+                  <Link to={`/project2/${selectedCountry.name}`}>Read more</Link>
+                </Button>
               </CardContent>
             </Card>
           )}
