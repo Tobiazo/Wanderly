@@ -1,7 +1,7 @@
 import { createComment, deleteComment, getCommentsByCity, updateComment } from '@/dataAccess/comments';
 import { RootState } from '@/redux/store';
 import { createAppAsyncThunk, ThunkState } from '@/redux/thunk';
-import { createSelector, createSlice } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
 import { Comment } from '@/types/comment';
 
 export const fetchCommentsbyCity = createAppAsyncThunk(
@@ -11,9 +11,10 @@ export const fetchCommentsbyCity = createAppAsyncThunk(
     return comments;
   },
   {
-    condition(_, api) {
-      const commentStatus = selectCommentsStatus(api.getState());
-      if (commentStatus !== 'idle') {
+    condition(cityId, api) {
+      const state = api.getState();
+      const cityStatus = state.comments.statusByCity[cityId];
+      if (cityStatus === 'pending' || cityStatus === 'success') {
         return false;
       }
     },
@@ -46,12 +47,14 @@ export const deleteCommentThunk = createAppAsyncThunk(
 
 interface CommentState extends ThunkState {
   comments: Comment[];
+  statusByCity: Record<string, 'idle' | 'pending' | 'success' | 'failed'>;
 }
 
 const initialState: CommentState = {
   comments: [],
   status: 'idle',
   error: null,
+  statusByCity: {},
 };
 
 const commentsSlice = createSlice({
@@ -60,32 +63,26 @@ const commentsSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder
-      .addCase(fetchCommentsbyCity.pending, (state) => {
-        state.status = 'pending';
+      .addCase(fetchCommentsbyCity.pending, (state, action) => {
+        const cityId = action.meta.arg;
+        state.statusByCity[cityId] = 'pending';
       })
       .addCase(fetchCommentsbyCity.fulfilled, (state, action) => {
-        state.status = 'success';
-        state.comments = action.payload;
+        const cityId = action.meta.arg;
+        state.statusByCity[cityId] = 'success';
+        state.comments = [...state.comments.filter((comment) => comment.cityId !== cityId), ...action.payload];
       })
       .addCase(fetchCommentsbyCity.rejected, (state, action) => {
-        state.status = 'failed';
-        state.error = action.error.message ?? 'Something went wrong fetching comments';
-      })
-      .addCase(createCommentThunk.pending, (state) => {
-        state.status = 'pending';
+        const cityId = action.meta.arg;
+        state.statusByCity[cityId] = 'failed';
+        state.error = action.error.message ?? `Failed to fetch comments for city ${cityId}`;
       })
       .addCase(createCommentThunk.fulfilled, (state, action) => {
-        state.status = 'success';
         state.comments.push(action.payload);
       })
-      .addCase(createCommentThunk.rejected, (state) => {
-        state.status = 'pending';
-      })
       .addCase(deleteCommentThunk.fulfilled, (state, action) => {
-        state.comments = state.comments.filter((comment) => comment.id !== action.meta.arg.commentId);
-      })
-      .addCase(updateCommentThunk.pending, (state) => {
-        state.status = 'pending';
+        const commentId = action.meta.arg.commentId;
+        state.comments = state.comments.filter((comment) => comment.id !== commentId);
       })
       .addCase(updateCommentThunk.fulfilled, (state, action) => {
         const updatedComment = action.payload;
@@ -93,19 +90,15 @@ const commentsSlice = createSlice({
         if (index !== -1) {
           state.comments[index] = updatedComment;
         }
-        state.status = 'success';
-      })
-      .addCase(updateCommentThunk.rejected, (state, action) => {
-        state.status = 'failed';
-        state.error = action.error.message ?? 'Something went wrong updating comments';
       });
   },
 });
 
 export default commentsSlice.reducer;
 
-export const selectCommentsStatus = (state: RootState) => state.comments.status;
+export const selectCityCommentsStatus = (state: RootState, cityId: string) =>
+  state.comments.statusByCity[cityId] ?? 'idle';
 export const selectCommentsError = (state: RootState) => state.comments.error;
 export const selectAllComments = (state: RootState) => state.comments.comments;
-export const selectCommentByCity = (cityId: string) =>
-  createSelector([selectAllComments], (comments: Comment[]) => comments.filter((comment) => comment.cityId === cityId));
+export const selectCommentByCity = (state: RootState, cityId: string) =>
+  state.comments.comments.filter((comment) => comment.cityId === cityId);

@@ -29,7 +29,7 @@ export function CommentInput({ cityName }: CommentInputProps) {
       onSubmit={handleSubmit}
       className="space-y-4 rounded-lg border bg-card text-card-foreground shadow-sm p-4 w-4/5 md:w-1/2 lg:w-1/2 dark:border-white"
     >
-      <div>
+      <section>
         <Label>Rating</Label>
         <div className="flex space-x-1">
           {[1, 2, 3, 4, 5].map((star) => (
@@ -43,8 +43,8 @@ export function CommentInput({ cityName }: CommentInputProps) {
             </label>
           ))}
         </div>
-      </div>
-      <div>
+      </section>
+      <section>
         <Label htmlFor="description">Review</Label>
         <Input
           id="description"
@@ -54,7 +54,7 @@ export function CommentInput({ cityName }: CommentInputProps) {
           className="border dark:border-white"
           placeholder="Enter your review"
         />
-      </div>
+      </section>
       <Button type="submit">Submit</Button>
     </form>
   );

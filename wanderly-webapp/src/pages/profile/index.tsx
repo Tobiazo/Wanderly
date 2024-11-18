@@ -81,9 +81,9 @@ const Profile = () => {
   }, [user, countriesVisited]);
 
   return (
-    <div className="min-h-screen text-center pt-44 pb-10">
+    <article className="min-h-screen text-center pt-44 pb-10">
       <h1 className="font-bold text-xl">Welcome back, {user?.username}!</h1>
-      <div className="text-center pt-10 flex flex-col md:flex-row gap-4">
+      <article className="text-center pt-10 flex flex-col md:flex-row gap-4">
         <Card className="bg-slate-200 dark:bg-gray-900 flex-1">
           <CardHeader>
             <CardTitle>Statistics</CardTitle>
@@ -98,11 +98,8 @@ const Profile = () => {
         </Card>
 
         <ContinentChart className="bg-slate-200 dark:bg-gray-900 flex-1" chartData={continentData} />
-      </div>
-      <div className="w-full mt-4 container mx-auto">
-        <ProfileMap countries={countriesVisited} />
-      </div>
-
+      </article>
+      <ProfileMap countries={countriesVisited} />
       <Card className="bg-slate-200 dark:bg-gray-900 mt-4 p-4">
         <CardHeader>
           <CardTitle>Want to visit:</CardTitle>
@@ -112,10 +109,10 @@ const Profile = () => {
               : 'You have not added any cities to wishlist yet!'}
           </CardDescription>
         </CardHeader>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
+        <section className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
           {user?.wantToVisitCity.map((city) => city.country && <CityCard city={city} key={city.name} />)}
-          {!user && <CityCardSkeleton />}
-        </div>
+          {!user && Array.from({ length: 3 }).map((_, i) => <CityCardSkeleton key={i} />)}
+        </section>
       </Card>
 
       <Card className="bg-slate-200 dark:bg-gray-900 my-4 p-4">
@@ -127,12 +124,12 @@ const Profile = () => {
               : 'You have not visited any cities yet!'}
           </CardDescription>
         </CardHeader>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
+        <section className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
           {user?.visitedCity.map((city) => city.country && <CityCard city={city} key={city.name} />)}
-          {!user && <CityCardSkeleton />}
-        </div>
+          {!user && Array.from({ length: 3 }).map((_, i) => <CityCardSkeleton key={i} />)}
+        </section>
       </Card>
-    </div>
+    </article>
   );
 };
 

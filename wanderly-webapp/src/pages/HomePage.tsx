@@ -22,9 +22,9 @@ function App() {
     return () => clearInterval(cycleImages);
   }, [imageArray.length]);
   return (
-    <div className="flex flex-col w-full">
-      <section className="w-full h-screen">
-        <div className="bg-transparent dark:bg-black/40 absolute inset-0 w-full h-full">
+    <article className="flex flex-col w-full">
+      <article className="w-full h-screen">
+        <section className="bg-transparent dark:bg-black/40 absolute inset-0 w-full h-full">
           <CrossfadeImage
             src={imageArray[bgIndex]}
             duration={200}
@@ -33,11 +33,11 @@ function App() {
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             containerClass="w-full h-screen -z-10"
           />
-        </div>
+        </section>
 
-        <div className="container relative h-screen">
-          <div className="absolute top-2/3 flex flex-col gap-8 w-full items-center md:items-start">
-            <div className="flex flex-col md:flex-row items-center text-white text-6xl">
+        <section className="container relative h-screen">
+          <section className="absolute top-2/3 flex flex-col gap-8 w-full items-center md:items-start">
+            <section className="flex flex-col md:flex-row items-center text-white text-6xl">
               <p className="mr-2">Discover</p>
               <Typewriter
                 options={{
@@ -47,7 +47,7 @@ function App() {
                   delay: 75,
                 }}
               />
-            </div>
+            </section>
 
             <Button
               asChild
@@ -63,21 +63,21 @@ function App() {
                 duration={500}
                 className="group inline-flex items-center"
               >
-                <div className="flex items-center space-x-2">
+                <section className="flex items-center space-x-2">
                   <span>Explore</span>
                   <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
-                </div>
+                </section>
               </ScrollLink>
             </Button>
-          </div>
-        </div>
-      </section>
+          </section>
+        </section>
+      </article>
       <section className="flex-grow flex justify-center items-start p-4 container mx-auto py-20">
         <Element name="city-grid" className="w-full flex flex-grow items-start">
           <CityGrid />
         </Element>
       </section>
-    </div>
+    </article>
   );
 }
 

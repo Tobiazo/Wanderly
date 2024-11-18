@@ -13,22 +13,22 @@ const CityCard = ({ city }: CityCardProps) => {
   };
 
   return (
-    <div
+    <section
       className="relative w-7/8 h-64 p-3 m-1 rounded-xl text-white"
       style={{
         backgroundImage: `url('${city.image ?? goldenGateImage}')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
+        backgroundBlendMode: 'overlay',
+        backgroundColor: 'rgba(0, 0, 0, 0.15)',
       }}
       data-cy={city.name}
     >
-      <div className="absolute inset-0 bg-black opacity-15 rounded-xl"></div>
-
-      <div className="h-4/5 m-1 relative">
+      <section className="h-4/5 m-1 relative">
         <h2 className="text-3xl leading-3">{city.name}</h2>
         <h3 className="text-lg ml-4">{city.country.name}</h3>
-      </div>
-      
+      </section>
+
       <Button
         className="relative bg-white text-black dark:bg-black dark:text-white hover:bg-slate-200 hover:dark:bg-slate-800"
         onClick={handleButtonClick}
@@ -36,7 +36,7 @@ const CityCard = ({ city }: CityCardProps) => {
       >
         Explore
       </Button>
-    </div>
+    </section>
   );
 };
 

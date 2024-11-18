@@ -12,7 +12,7 @@ const LoginPage = () => {
         className="absolute inset-0 w-auto min-w-full h-full object-cover opacity-80 scale-115 -z-10"
       />
 
-      <div className="relative flex h-full items-center justify-center w-full">
+      <section className="relative flex h-full items-center justify-center w-full">
         <Card className="bg-opacity-90 dark:bg-opacity-80 md:w-1/3 md:min-w-96">
           <CardHeader>
             <CardTitle>Log in</CardTitle>
@@ -28,7 +28,7 @@ const LoginPage = () => {
             </Button>
           </CardFooter>
         </Card>
-      </div>
+      </section>
     </article>
   );
 };

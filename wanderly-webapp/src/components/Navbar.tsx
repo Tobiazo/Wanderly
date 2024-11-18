@@ -36,18 +36,18 @@ const Navbar = () => {
         pathname === '/project2/profile' && 'bg-black',
       )}
     >
-      <div className="flex w-full justify-between container mx-auto">
-        <div className="flex flex-row items-center">
+      <article className="flex w-full justify-between container mx-auto">
+        <section className="flex flex-row items-center">
           <Link to={pathUrl('/')} className="flex items-center text-2xl md:text-3xl p-4">
             <Earth className="mr-2" />
             Wanderly
           </Link>
-        </div>
-        <div className="flex items-center gap-4">
+        </section>
+        <section className="flex items-center gap-4">
           {isMobile ? <NavbarMobile /> : <NavbarDesktop />}
           <ModeToggle />
-        </div>
-      </div>
+        </section>
+      </article>
     </nav>
   );
 };
