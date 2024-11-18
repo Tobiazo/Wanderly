@@ -60,6 +60,10 @@ We have chosen to use Redux as our state management tool. Redux is a state manag
 
 For our next iteration we want to focus on perfecting what we already have, instead of creating new cool features. Firstly we want to improve the Globus page so that it is more responsive and is filtered on "Visited" and "WantToVisit". Secondly we want to add more interesting information and polish the profile page for user.
 
+## Other concerns
+
+We are aware of a warning message in the console saying "three.js was imported more than once". This is due to a library we are using which probably have some improvements to be made, however, we are unable to resolve this issue without remaking the package from scratch.
+
 ## Authentication
 
 As per request of the teachergroup (fagstab) at ED we have tried to implement a login demanding the least amount of work for you. When logging in, type in your name and an account will be created for you. In reality, the form sending in the credentials has a default password. When the login mutation is hit, a user will be created if there no existing user. For more information see [Wandercore docs](/wandercore/README.md#lucia-auth). In a real production, a user should be able to enter their own password and a user should not be created from the login page. All of this is implemented, as the password input DOM is simply hidden. Simply remove this, and set the default to en empty string to see a complete loginpage.
