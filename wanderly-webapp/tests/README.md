@@ -35,6 +35,7 @@ These are:
 ## End to End Tests
 
 We are using [Cypress](https://www.cypress.io/) for our End to End tests. Cypress is a next generation front end testing tool built for the modern web. Cypress allows us to test the entire application flow, simulating real user interactions across multiple components, quickly and easily. Cypress also includes a very useful interactive testing tool.
+These tests are the most important, as they show that everything works, and together.
 
 ### Running End to End Tests
 
