@@ -1,24 +1,51 @@
 /// <reference types="cypress" />
 
 describe('Profile Tests', () => {
-  beforeEach(() => {
-    cy.login('Test Testersen');
-  });
   it('Visit profile page', () => {
-    cy.visit('/profile');
-    cy.contains('Welcome back, Test Testersen!').should('be.visible');
+    // Log in and navigate to the profile page
+    cy.visit('/login');
+    cy.get('input[name="username"]').type('DefaultUser');
+    cy.get('button[type="submit"]').click();
+
+    // Wait for the redirection to /home and ensure it's loaded
+    cy.url().should('include', '/');
+    cy.contains('Home').should('be.visible');
+
+    // Navigate to the profile page
+    cy.contains('Profile').click();
+    cy.url().should('include', '/profile'); // Ensure navigation to profile
+    cy.contains('Welcome back, DefaultUser!').should('be.visible');
   });
-  it('Add visited country', () => {
+
+  it('Add and remove visited country', () => {
+    // Log in and navigate to home page
+    cy.visit('/login');
+    cy.get('input[name="username"]').type('DefaultUser');
+    cy.get('button[type="submit"]').click();
+
+    // Wait for the redirection to /home
+    cy.url().should('include', '/');
+    cy.contains('Home').should('be.visible');
+
+    // Add a visited country
     cy.get('[data-cy="Amsterdam-button"]').click();
     cy.contains('Amsterdam').should('be.visible');
     cy.contains('Visited').should('be.visible').click();
-    cy.visit('/profile');
+    cy.wait(5000);
+    // Navigate to the profile page to verify the visited country
+    cy.contains('Profile').click();
+    cy.url().should('include', '/profile');
     cy.contains('Countries Visited: 1').should('be.visible');
 
-    // Remove visited country
-    cy.contains('Home').click();
+    // Remove the visited country
+    cy.contains('Home').click(); // Navigate back to the home page
+    cy.url().should('include', '/');
     cy.get('[data-cy="Amsterdam-button"]').click();
-    cy.contains('Amsterdam').should('be.visible');
     cy.contains('Visited').should('be.visible').click();
+
+    // Navigate back to the profile page to verify the removal
+    cy.contains('Profile').click();
+    cy.url().should('include', '/profile');
+    cy.contains('Countries Visited: 0').should('be.visible');
   });
 });
