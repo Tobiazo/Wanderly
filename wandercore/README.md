@@ -18,7 +18,7 @@ To set up the core backend:
    cd wandercore
    ```
 
-2. Check Node version: make sure you are using Node^20
+2. Check Node version: make sure you are using Node^20. Using an unsupported version of node may not work correctly.
 
    ```bash
    nvm use 20
