@@ -30,7 +30,7 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
   }, [applyFilter]);
 
   return (
-    <div className="flex items-center" data-testid="desktop-header">
+    <section className="flex items-center" data-testid="desktop-header">
       <Select onValueChange={setContinentFilter}>
         <SelectTrigger className="w-52">
           <SelectValue
@@ -64,7 +64,7 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
           </SelectGroup>
         </SelectContent>
       </Select>
-    </div>
+    </section>
   );
 };
 export { CityGridHeaderDesktop };

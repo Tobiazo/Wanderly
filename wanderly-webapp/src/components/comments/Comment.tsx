@@ -54,7 +54,7 @@ export function CommentDisplay({ comment }: CommentDisplayProps) {
                 ))}
               </CardDescription>
             ) : (
-              <div className="space-y-1">
+              <section className="space-y-1">
                 <Label>Rating</Label>
                 <div className="flex space-x-1">
                   {[1, 2, 3, 4, 5].map((star) => (
@@ -69,18 +69,18 @@ export function CommentDisplay({ comment }: CommentDisplayProps) {
                       />
                       <Star
                         className={`cursor-pointer ${editedRating >= star ? 'text-yellow-500' : 'text-gray-300'}`}
-                        size={16} // Adjusted size for mobile
+                        size={16}
                         fill={editedRating >= star ? 'currentColor' : 'none'}
                       />
                     </label>
                   ))}
                 </div>
-              </div>
+              </section>
             )}
           </div>
 
           {user?.username === comment.user.username && (
-            <div className="flex items-center space-x-2">
+            <section className="flex items-center space-x-2">
               {isEditing ? (
                 <Button variant="save" onClick={handleSave} className="text-sm p-1 sm:p-2">
                   <Save size={16} /> Save
@@ -97,7 +97,7 @@ export function CommentDisplay({ comment }: CommentDisplayProps) {
               >
                 <Trash2 size={16} />
               </Button>
-            </div>
+            </section>
           )}
         </section>
       </CardHeader>

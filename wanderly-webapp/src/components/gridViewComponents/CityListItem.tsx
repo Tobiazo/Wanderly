@@ -17,7 +17,7 @@ const CityListItem = ({ city }: { city: City }) => {
         src={city.image ?? goldenGateImage}
         alt={`View of ${city.name}`}
       />
-      <div className="flex flex-col justify-between w-full p-4">
+      <article className="flex flex-col justify-between w-full p-4">
         <CardHeader className="text-3xl p-4">
           {city.name}, {city.country.name}
         </CardHeader>
@@ -27,7 +27,7 @@ const CityListItem = ({ city }: { city: City }) => {
             Explore
           </Button>
         </CardFooter>
-      </div>
+      </article>
     </Card>
   );
 };

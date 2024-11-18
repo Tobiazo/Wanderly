@@ -6,17 +6,17 @@ import { ThemeProvider } from '@/components/themeProvider';
 const Layout = () => {
   return (
     <ThemeProvider defaultTheme="light" storageKey="vite-ui-theme">
-      <div className="min-h-screen antialiased font-outfit">
+      <main className="min-h-screen antialiased font-outfit">
         <header className="fixed z-40 w-full">
           <Navbar />
         </header>
-        <div className="relative">
-          <main className="container mx-auto">
+        <article className="relative">
+          <section className="container mx-auto">
             <Outlet />
-          </main>
-        </div>
+          </section>
+        </article>
         <Footer />
-      </div>
+      </main>
     </ThemeProvider>
   );
 };

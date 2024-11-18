@@ -13,7 +13,7 @@ const NotFound = () => {
         className="absolute inset-0 w-auto min-w-full h-full object-cover opacity-80 scale-115 -z-10"
       />
 
-      <div className="relative flex h-full items-center justify-center w-full">
+      <article className="relative flex h-full items-center justify-center w-full">
         <Card className="bg-opacity-90 dark:bg-opacity-80 md:w-1/3 md:min-w-96">
           <CardHeader>
             <CardTitle>You seem to be lost. There's nothing here</CardTitle>
@@ -29,7 +29,7 @@ const NotFound = () => {
             </Button>
           </CardContent>
         </Card>
-      </div>
+      </article>
     </article>
   );
 };

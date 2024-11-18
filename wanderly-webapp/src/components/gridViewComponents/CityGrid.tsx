@@ -96,8 +96,8 @@ const CityGrid = () => {
   }, [continentFilter, dispatch, fetchCityAmount, searchTerm, sortOrder]);
 
   return (
-    <div className="flex flex-col w-full items-center min-h-screen">
-      <div className="flex flex-col my-4 w-full items-center">
+    <article className="flex flex-col w-full items-center min-h-screen">
+      <section className="flex flex-col my-4 w-full items-center">
         <CityGridHeader
           setSortOrder={setSortOrder}
           sortOrder={sortOrder}
@@ -108,33 +108,29 @@ const CityGrid = () => {
           setSearchTerm={setSearchTerm}
           applyFilter={applyFilter}
         />
-      </div>
+      </section>
       <p className="mb-2"> Showing {cityAmount} results </p>
 
       {toggleView ? (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
+        <section className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
           {cities.map((city) => (
             <CityCard city={city} key={city.name} />
           ))}
           {loading && Array.from({ length: PAGE_SIZE }).map((_, i) => <CityCardSkeleton key={i} />)}
-        </div>
+        </section>
       ) : (
-        <div className="flex flex-col gap-4 z-20">
+        <section className="flex flex-col gap-4 z-20">
           {cities.map((city) => (
             <CityListItem city={city} key={city.name} />
           ))}
           {loading && Array.from({ length: PAGE_SIZE }).map((_, i) => <CityListItemSkeleton key={i} />)}
-        </div>
+        </section>
       )}
       {cities.length === 0 && !loading && (
-        <div className="text-2xl mt-8">No cities found for the search "{searchTerm}"</div>
+        <span className="text-2xl mt-8">No cities found for the search "{searchTerm}"</span>
       )}
-      {loading && (
-        <div className="my-4">
-          <BeatLoader color="#000000" />
-        </div>
-      )}
-    </div>
+      {loading && <BeatLoader color="#000000" className="my-4" />}
+    </article>
   );
 };
 

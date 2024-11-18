@@ -10,7 +10,7 @@ export default function NavbarDesktop() {
   const { user } = useSession();
 
   return (
-    <div className="items-center flex gap-4">
+    <article className="items-center flex gap-4">
       <Button asChild className="text-2xl text-white p-4" variant="link">
         <Link to={pathUrl('/')}>Home</Link>
       </Button>
@@ -18,7 +18,7 @@ export default function NavbarDesktop() {
         <Link to={pathUrl('/globe')}>Globus</Link>
       </Button>
       {user ? (
-        <div>
+        <section>
           <Button asChild className="text-2xl text-white p-4" variant="link">
             <Link to={pathUrl('/profile')}>Profile</Link>
           </Button>
@@ -33,12 +33,12 @@ export default function NavbarDesktop() {
           >
             <Link to={pathUrl('/')}>Logout</Link>
           </Button>
-        </div>
+        </section>
       ) : (
         <Button asChild className="text-2xl text-white p-4" variant="link">
           <Link to={pathUrl('/login')}>Login</Link>
         </Button>
       )}
-    </div>
+    </article>
   );
 }

@@ -6,7 +6,7 @@ const CommentDisplaySkeleton = () => {
     <Card className="p-4 space-y-2 w-full animate-pulse">
       <CardHeader>
         <section className="flex items-end w-full justify-between align-center">
-          <div className="flex-col">
+          <section className="flex-col">
             <CardTitle className="text-lg font-semibold">
               <Skeleton className="h-6 w-1/2 rounded" />
             </CardTitle>
@@ -16,15 +16,15 @@ const CommentDisplaySkeleton = () => {
               ))}
               <Skeleton className="h-5 w-8 ml-2" />
             </CardDescription>
-          </div>
+          </section>
         </section>
       </CardHeader>
       <CardContent>
-        <div className="space-y-2">
+        <section className="space-y-2">
           <Skeleton className="h-4 w-full rounded" />
           <Skeleton className="h-4 w-5/6 rounded" />
           <Skeleton className="h-4 w-4/5 rounded" />
-        </div>
+        </section>
       </CardContent>
     </Card>
   );

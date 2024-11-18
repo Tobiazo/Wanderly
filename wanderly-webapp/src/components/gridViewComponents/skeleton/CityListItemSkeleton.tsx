@@ -6,7 +6,7 @@ const CityListItemSkeleton = () => {
     <Card className="flex flex-col md:flex-row dark:bg-gray-950 animate-pulse">
       <Skeleton className="md:h-64 md:w-80 md:min-w-80 rounded-t md:rounded-none md:rounded-l object-cover" />
 
-      <div>
+      <article>
         <CardHeader className="text-xl font-semibold">
           <Skeleton className="h-6 w-3/4 rounded" />
         </CardHeader>
@@ -20,7 +20,7 @@ const CityListItemSkeleton = () => {
         <CardFooter>
           <Skeleton className="h-10 w-24 rounded" />
         </CardFooter>
-      </div>
+      </article>
     </Card>
   );
 };
