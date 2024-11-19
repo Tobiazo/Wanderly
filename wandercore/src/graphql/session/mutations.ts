@@ -1,10 +1,10 @@
-import { GraphQLBoolean, GraphQLNonNull, GraphQLString } from 'graphql';
-import { Request, Response } from 'express';
-import { UserType } from '../user/type';
-import { prisma } from '@/db';
-import { verify, hash } from '@node-rs/argon2';
-import { generateId } from 'lucia';
-import { lucia } from '@/auth';
+import { GraphQLBoolean, GraphQLNonNull, GraphQLString } from "graphql";
+import { Request, Response } from "express";
+import { UserType } from "../user/type";
+import { prisma } from "@/db";
+import { verify, hash } from "@node-rs/argon2";
+import { generateId } from "lucia";
+import { lucia } from "@/auth";
 
 export const userLogin = {
   type: UserType,
@@ -15,13 +15,13 @@ export const userLogin = {
   resolve: async (
     _: unknown,
     args: { username: string; password: string },
-    context: { res: Response }
+    context: { res: Response },
   ) => {
     const { username, password } = args;
     const { res } = context;
 
     if (!username || !password) {
-      throw new Error('Invalid credentials');
+      throw new Error("Invalid credentials");
     }
 
     let user = await prisma.user.findUnique({
@@ -59,7 +59,7 @@ export const userLogin = {
         });
       } catch (error) {
         throw new Error(
-          error instanceof Error ? error.message : 'Something went wrong'
+          error instanceof Error ? error.message : "Something went wrong",
         );
       }
     } else {
@@ -71,7 +71,7 @@ export const userLogin = {
       });
 
       if (!validPassword) {
-        throw new Error('Invalid credentials');
+        throw new Error("Invalid credentials");
       }
     }
 
@@ -80,7 +80,7 @@ export const userLogin = {
     res.cookie(
       sessionCookie.name,
       sessionCookie.value,
-      sessionCookie.attributes
+      sessionCookie.attributes,
     );
 
     return user;
@@ -96,15 +96,15 @@ export const userSignUp = {
   resolve: async (
     _: unknown,
     args: { username: string; password: string },
-    context: { res: Response }
+    context: { res: Response },
   ) => {
     const { username, password } = args;
     const { res } = context;
     if (!username) {
-      throw new Error('Invalid credentials');
+      throw new Error("Invalid credentials");
     }
     if (!password) {
-      throw new Error('Invalid credentials');
+      throw new Error("Invalid credentials");
     }
 
     const passwordHash = await hash(password, {
@@ -121,7 +121,7 @@ export const userSignUp = {
         where: { username },
       });
       if (existingUser) {
-        throw new Error('User already exists');
+        throw new Error("User already exists");
       }
 
       const user = await prisma.user.create({
@@ -137,13 +137,13 @@ export const userSignUp = {
       res.cookie(
         sessionCookie.name,
         sessionCookie.value,
-        sessionCookie.attributes
+        sessionCookie.attributes,
       );
 
       return user;
     } catch (error) {
       throw new Error(
-        error instanceof Error ? error.message : 'Something went wrong'
+        error instanceof Error ? error.message : "Something went wrong",
       );
     }
   },
@@ -154,12 +154,12 @@ export const userLogout = {
   resolve: async (
     _: unknown,
     __: unknown,
-    context: { req: Request; res: Response }
+    context: { req: Request; res: Response },
   ) => {
     const { req, res } = context;
 
     if (!req.cookies.auth_session) {
-      throw new Error('Not logged in');
+      throw new Error("Not logged in");
     }
 
     await lucia.invalidateSession(req.cookies.auth_session);
@@ -167,7 +167,7 @@ export const userLogout = {
     res.cookie(
       sessionCookie.name,
       sessionCookie.value,
-      sessionCookie.attributes
+      sessionCookie.attributes,
     );
 
     return true;

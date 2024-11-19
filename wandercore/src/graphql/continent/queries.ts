@@ -1,6 +1,6 @@
-import { GraphQLList } from 'graphql';
-import { ContinentType } from './type';
-import { prisma } from '@/db';
+import { GraphQLList } from "graphql";
+import { ContinentType } from "./type";
+import { prisma } from "@/db";
 
 export const getContinents = {
   type: new GraphQLList(ContinentType),

@@ -57,6 +57,10 @@ const GlobePage = () => {
     }
   }, [dispatch, isLoggedIn]);
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   const handleResize = useDebouncedCallback(() => {
     setWindowSize(window.innerWidth);
     setIsMobile(window.innerWidth < 768);

@@ -67,7 +67,6 @@ describe('CityGridHeaderDesktop', () => {
     await user.keyboard('{ArrowDown}');
     await user.keyboard('{Enter}');
 
-
     expect(mockSetSortOrder).toHaveBeenCalledWith('desc');
   });
 });

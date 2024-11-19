@@ -14,7 +14,7 @@ import BeatLoader from 'react-spinners/BeatLoader';
 import { getNumberOfCities } from '@/dataAccess/cities';
 import CityCardSkeleton from './skeleton/cityCardSkeleton';
 import CityListItemSkeleton from './skeleton/cityListItemSkeleton';
-
+import { useDebouncedCallback } from 'use-debounce';
 const PAGE_SIZE = 12;
 
 const CityGrid = () => {
@@ -24,6 +24,7 @@ const CityGrid = () => {
   const [, setCurrentPage] = useState(0);
   const [toggleView, setToggleView] = useState(true);
   const [cityAmount, setCityAmount] = useState(0);
+  const [showSkeleton, setShowSkeleton] = useState(false);
 
   const morePages = useAppSelector(selectMoreCityPages);
   const cities = useAppSelector(selectAllCities);
@@ -62,6 +63,22 @@ const CityGrid = () => {
     },
     [dispatch, continentFilter, sortOrder],
   );
+
+  //Only show skeletons if the page has been loading for 250 ms, to avoid flickering when searching or filtering (with a good connection).
+  const debouncedSetShowSkeleton = useDebouncedCallback((isLoading) => {
+    if (isLoading) {
+      setShowSkeleton(true);
+    } else {
+      setShowSkeleton(false);
+    }
+  }, 150);
+  useEffect(() => {
+    debouncedSetShowSkeleton(loading);
+
+    return () => {
+      debouncedSetShowSkeleton.cancel();
+    };
+  }, [loading, debouncedSetShowSkeleton]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -116,20 +133,20 @@ const CityGrid = () => {
           {cities.map((city) => (
             <CityCard city={city} key={city.name} />
           ))}
-          {loading && Array.from({ length: PAGE_SIZE }).map((_, i) => <CityCardSkeleton key={i} />)}
+          {showSkeleton && loading && Array.from({ length: PAGE_SIZE }).map((_, i) => <CityCardSkeleton key={i} />)}
         </section>
       ) : (
         <section className="flex flex-col gap-4 z-20">
           {cities.map((city) => (
             <CityListItem city={city} key={city.name} />
           ))}
-          {loading && Array.from({ length: PAGE_SIZE }).map((_, i) => <CityListItemSkeleton key={i} />)}
+          {showSkeleton && loading && Array.from({ length: PAGE_SIZE }).map((_, i) => <CityListItemSkeleton key={i} />)}
         </section>
       )}
       {cities.length === 0 && !loading && (
         <span className="text-2xl mt-8">No cities found for the search "{searchTerm}"</span>
       )}
-      {loading && <BeatLoader color="#000000" className="my-4" />}
+      {showSkeleton && loading && <BeatLoader color="#000000" className="my-4" />}
     </article>
   );
 };

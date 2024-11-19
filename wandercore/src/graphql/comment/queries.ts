@@ -1,6 +1,6 @@
-import { GraphQLList, GraphQLNonNull, GraphQLString } from 'graphql';
-import { CommentType } from './type';
-import { prisma } from '@/db';
+import { GraphQLList, GraphQLNonNull, GraphQLString } from "graphql";
+import { CommentType } from "./type";
+import { prisma } from "@/db";
 
 export const getCommentsByCityId = {
   type: new GraphQLList(CommentType),

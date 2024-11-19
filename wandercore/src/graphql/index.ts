@@ -1,19 +1,19 @@
-import { GraphQLObjectType, GraphQLSchema } from 'graphql';
-import { getCities, getCity, getCityAmount } from './city/queries';
-import { getCountries } from './country/queries';
-import { getContinents } from './continent/queries';
-import { getCommentsByCityId } from './comment/queries';
-import { getUser } from './user/queries';
-import { userLogin, userLogout, userSignUp } from './session/mutations';
-import { updateWantToVisit } from './user/mutations';
+import { GraphQLObjectType, GraphQLSchema } from "graphql";
+import { getCities, getCity, getCityAmount } from "./city/queries";
+import { getCountries } from "./country/queries";
+import { getContinents } from "./continent/queries";
+import { getCommentsByCityId } from "./comment/queries";
+import { getUser } from "./user/queries";
+import { userLogin, userLogout, userSignUp } from "./session/mutations";
+import { updateWantToVisit } from "./user/mutations";
 import {
   createComment,
   deleteComment,
   updateComment,
-} from './comment/mutations';
+} from "./comment/mutations";
 
 export const RootQuery = new GraphQLObjectType({
-  name: 'RootQueryType',
+  name: "RootQueryType",
   fields: {
     continents: getContinents,
     countries: getCountries,
@@ -26,7 +26,7 @@ export const RootQuery = new GraphQLObjectType({
 });
 
 export const Mutation = new GraphQLObjectType({
-  name: 'Mutation',
+  name: "Mutation",
   fields: {
     login: userLogin,
     signup: userSignUp,

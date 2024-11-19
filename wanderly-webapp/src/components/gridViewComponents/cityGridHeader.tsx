@@ -79,7 +79,9 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
             continents={continents}
           />
         )}
-        <Button onClick={() => setToggleView(!toggleView)} data-testid='tw-button'>Toggle View</Button>
+        <Button onClick={() => setToggleView(!toggleView)} data-testid="tw-button">
+          Toggle View
+        </Button>
       </section>
     </section>
   );

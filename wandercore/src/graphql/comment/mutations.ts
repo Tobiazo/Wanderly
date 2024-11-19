@@ -3,10 +3,10 @@ import {
   GraphQLInt,
   GraphQLNonNull,
   GraphQLString,
-} from 'graphql';
-import { CommentType } from './type';
-import { Request } from 'express';
-import { prisma } from '@/db';
+} from "graphql";
+import { CommentType } from "./type";
+import { Request } from "express";
+import { prisma } from "@/db";
 
 export const createComment = {
   type: CommentType,
@@ -18,13 +18,13 @@ export const createComment = {
   resolve: async (
     _: unknown,
     args: { description: string; rating: number; cityName: string },
-    context: { req: Request }
+    context: { req: Request },
   ) => {
     const { description, rating, cityName } = args;
     const { req } = context;
 
     if (!req.cookies.auth_session) {
-      throw new Error('Cannot post a comment when you are not logged in');
+      throw new Error("Cannot post a comment when you are not logged in");
     }
 
     const user = await prisma.user.findFirst({
@@ -38,7 +38,7 @@ export const createComment = {
     });
 
     if (!user) {
-      throw new Error('User not found or not authenticated');
+      throw new Error("User not found or not authenticated");
     }
 
     const city = await prisma.city.findUnique({
@@ -48,7 +48,7 @@ export const createComment = {
     });
 
     if (!city) {
-      throw new Error('City not found');
+      throw new Error("City not found");
     }
 
     const comment = await prisma.comment.create({
@@ -80,13 +80,13 @@ export const deleteComment = {
   resolve: async (
     _: unknown,
     args: { commentId: number },
-    context: { req: Request }
+    context: { req: Request },
   ) => {
     const { commentId } = args;
     const { req } = context;
 
     if (!req.cookies.auth_session) {
-      throw new Error('Cannot delete a comment when you are not logged in');
+      throw new Error("Cannot delete a comment when you are not logged in");
     }
 
     const user = await prisma.user.findFirst({
@@ -100,7 +100,7 @@ export const deleteComment = {
     });
 
     if (!user) {
-      throw new Error('User not found or not authenticated');
+      throw new Error("User not found or not authenticated");
     }
 
     const comment = await prisma.comment.findUnique({
@@ -110,11 +110,11 @@ export const deleteComment = {
     });
 
     if (!comment) {
-      throw new Error('Comment not found');
+      throw new Error("Comment not found");
     }
 
     if (comment.userId !== user.id) {
-      throw new Error('You are not authorized to delete this comment');
+      throw new Error("You are not authorized to delete this comment");
     }
 
     await prisma.comment.delete({
@@ -137,13 +137,13 @@ export const updateComment = {
   resolve: async (
     _: unknown,
     args: { cityName: string; description: string; rating: number },
-    context: { req: Request }
+    context: { req: Request },
   ) => {
     const { cityName, description, rating } = args;
     const { req } = context;
 
     if (!req.cookies.auth_session) {
-      throw new Error('Cannot edit a comment when you are not logged in');
+      throw new Error("Cannot edit a comment when you are not logged in");
     }
 
     const user = await prisma.user.findFirst({
@@ -157,7 +157,7 @@ export const updateComment = {
     });
 
     if (!user) {
-      throw new Error('User not found or not authenticated');
+      throw new Error("User not found or not authenticated");
     }
 
     const comment = await prisma.comment.findFirst({
@@ -169,7 +169,7 @@ export const updateComment = {
 
     if (!comment) {
       throw new Error(
-        'Comment not found or you are not authorized to edit this comment'
+        "Comment not found or you are not authorized to edit this comment",
       );
     }
 
