@@ -6,7 +6,6 @@ import { pathUrl } from '@/lib/utils';
 import { ContinentChart } from './continentChart';
 import { useTheme } from '@/components/themeProvider';
 import { CityCard } from '@/components/gridViewComponents/cityCard';
-import CityCardSkeleton from '@/components/gridViewComponents/skeleton/cityCardSkeleton';
 import ProfileMap from './ProfileMap';
 
 const LIGHT_COLORS = ['#FF1493', '#FF69B4', '#FF4500', '#FF6347', '#FFA07A', '#FF8C00', '#FFD700'];
@@ -102,32 +101,30 @@ const Profile = () => {
       <ProfileMap countries={countriesVisited} />
       <Card className="bg-slate-200 dark:bg-gray-900 mt-4 p-4">
         <CardHeader>
-          <CardTitle>Want to visit:</CardTitle>
+          <CardTitle>Want to visit</CardTitle>
           <CardDescription>
             {user?.wantToVisitCity && user.wantToVisitCity.length > 0
-              ? 'These are all the countries you want to visit'
-              : 'You have not added any cities to wishlist yet!'}
+              ? 'These are all the cities you want to visit.'
+              : 'You have not added any cities to your wishlist yet!'}
           </CardDescription>
         </CardHeader>
-        <section className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
+        <CardContent className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
           {user?.wantToVisitCity.map((city) => city.country && <CityCard city={city} key={city.name} />)}
-          {!user && Array.from({ length: 3 }).map((_, i) => <CityCardSkeleton key={i} />)}
-        </section>
+        </CardContent>
       </Card>
 
       <Card className="bg-slate-200 dark:bg-gray-900 my-4 p-4">
         <CardHeader>
-          <CardTitle>Visited countries:</CardTitle>
+          <CardTitle>Visited cities</CardTitle>
           <CardDescription>
             {user?.visitedCity && user.visitedCity.length > 0
-              ? 'These are all the countries you want to visit'
+              ? 'These are all the cities you want to visit.'
               : 'You have not visited any cities yet!'}
           </CardDescription>
         </CardHeader>
-        <section className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
+        <CardContent className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full">
           {user?.visitedCity.map((city) => city.country && <CityCard city={city} key={city.name} />)}
-          {!user && Array.from({ length: 3 }).map((_, i) => <CityCardSkeleton key={i} />)}
-        </section>
+        </CardContent>
       </Card>
     </article>
   );
