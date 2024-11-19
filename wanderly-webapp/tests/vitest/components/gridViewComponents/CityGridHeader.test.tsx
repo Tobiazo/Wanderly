@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect } from 'vitest';
-import { CityGridHeader } from '@/components/gridViewComponents/CityGridHeader';
+import { CityGridHeader } from '@/components/gridViewComponents/cityGridHeader';
 import { Provider } from 'react-redux';
 import { store } from '@/redux/store';
 

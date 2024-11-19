@@ -1,11 +1,11 @@
-import NavbarMobile from './NavbarMobile';
-import NavbarDesktop from './NavbarDesktop';
+import NavbarMobile from './navbarMobile';
+import NavbarDesktop from './navbarDesktop';
 import { Earth } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { cn, pathUrl } from '@/lib/utils';
 import { Link, useLocation } from 'react-router-dom';
-import { ModeToggle } from './modeToggle';
+import { ModeToggle } from '@/components/modeToggle';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);

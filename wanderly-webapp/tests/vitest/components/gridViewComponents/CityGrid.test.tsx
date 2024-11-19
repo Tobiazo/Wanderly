@@ -1,5 +1,5 @@
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
-import { CityGrid } from '@/components/gridViewComponents/CityGrid';
+import { CityGrid } from '@/components/gridViewComponents/cityGrid';
 import { describe, it, expect, vi, Mock } from 'vitest';
 import '@testing-library/jest-dom';
 import { getCities } from '@/dataAccess/getCities';

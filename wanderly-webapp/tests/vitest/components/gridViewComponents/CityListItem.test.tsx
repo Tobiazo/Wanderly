@@ -1,6 +1,6 @@
 // CityListItem.test.tsx
 import { render, screen } from '@testing-library/react';
-import { CityListItem } from '@/components/gridViewComponents/CityListItem';
+import { CityListItem } from '@/components/gridViewComponents/cityListItem';
 import { describe, expect, test } from 'vitest';
 import '@testing-library/jest-dom';
 import { BrowserRouter } from 'react-router-dom';

@@ -1,13 +1,13 @@
 import { useState, useEffect, useMemo } from 'react';
-import ProfileMap from '@/components/profileMap/ProfileMap';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { useSession } from '@/hooks/useSession';
 import { useNavigate } from 'react-router-dom';
 import { pathUrl } from '@/lib/utils';
 import { ContinentChart } from './continentChart';
 import { useTheme } from '@/components/themeProvider';
-import { CityCard } from '@/components/gridViewComponents/CityCard';
-import CityCardSkeleton from '@/components/gridViewComponents/skeleton/CityCardSkeleton';
+import { CityCard } from '@/components/gridViewComponents/cityCard';
+import CityCardSkeleton from '@/components/gridViewComponents/skeleton/cityCardSkeleton';
+import ProfileMap from './ProfileMap';
 
 const LIGHT_COLORS = ['#FF1493', '#FF69B4', '#FF4500', '#FF6347', '#FFA07A', '#FF8C00', '#FFD700'];
 const DARK_COLORS = ['#00008B', '#003366', '#2F4F4F', '#006400', '#228B22', '#4B0082', '#191970'];

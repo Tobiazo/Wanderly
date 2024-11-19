@@ -1,6 +1,6 @@
-import { CityCard } from './CityCard';
-import { CityListItem } from './CityListItem';
-import { CityGridHeader } from './CityGridHeader';
+import { CityCard } from './cityCard';
+import { CityListItem } from './cityListItem';
+import { CityGridHeader } from './cityGridHeader';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import {
@@ -12,8 +12,8 @@ import {
 } from '@/redux/features/city/citySlice';
 import BeatLoader from 'react-spinners/BeatLoader';
 import { getNumberOfCities } from '@/dataAccess/getNumberOfCities';
-import CityCardSkeleton from './skeleton/CityCardSkeleton';
-import CityListItemSkeleton from './skeleton/CityListItemSkeleton';
+import CityCardSkeleton from './skeleton/cityCardSkeleton';
+import CityListItemSkeleton from './skeleton/cityListItemSkeleton';
 
 const PAGE_SIZE = 12;
 
