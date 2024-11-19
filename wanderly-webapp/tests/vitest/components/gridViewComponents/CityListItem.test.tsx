@@ -11,7 +11,7 @@ describe('CityListItem', () => {
     latitude: 59.9139,
     longitude: 10.7522,
     description: 'A beautiful city in Norway.',
-    innhabitants: 600000,
+    inhabitants: 600000,
     country: { name: 'Norway', isocode: 'NO', continentId: 'EU' },
     continent: { name: 'Europe' },
     image:
@@ -27,6 +27,4 @@ describe('CityListItem', () => {
     expect(screen.getByText(/A beautiful city in Norway/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Explore/i })).toBeInTheDocument();
   });
-
-  // TODO: Test Explore button
 });
