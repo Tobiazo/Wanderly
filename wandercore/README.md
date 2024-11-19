@@ -59,7 +59,7 @@ To set up the core backend:
 
 ## Design choices
 
-Here are our thoughts on design choices done for delivery 2.
+Here are our thoughts on design choices done for delivery 3.
 
 ### Express
 
@@ -83,7 +83,7 @@ We are using Lucia Auth as a helper library for user authentication. We are usin
 
 ## Authentication
 
-As a user, you should be able to add cities you want to visit and has visited. We are able to this bucause we have an authentication process.
+As a user, you should be able to add cities you want to visit and has visited. We are able to do this because we have an authentication process.
 
 Looking at our mutations, we have a login, logout and signup mutation. The login muatation is currently creating a new user if the user does't already exist. This is per the teachers group (fagstab) request. See the [authentication discussion](/wanderly-webapp/README.md#authentication) for more info. In this block, simply throw an error rather than creating the user. This way, you have to hit the signup muattion to create a new user.
 

@@ -5,9 +5,7 @@
 
 ![App frontpage](frontpage.png)
 
-Wanderly is an app designed to help people discover new locations, and collect visited ones.
-
-The front-end is written in react/typescript with vite, and the backend is built using express, typescript, prisma, and serves a graphQL api.
+Wanderly is an app designed to help people discover new locations, and collect visited ones. The **front-end** is written in react/typescript with vite, and the **backend** is built using express, typescript, prisma, and serves a graphQL api.
 
 ## Getting Started - Requirements
 
@@ -124,23 +122,27 @@ Wanderly was created from an idea of a tool we’d love to use ourselves. We env
 
 ### Design
 
-We began with a "crazy eights" brainstorming session to rapidly explore design ideas. This method allowed us to create and iterate on diverse concepts, which we then refined into our final design. This is also a method we have used throughout the project to brainstorm on further ideas and new features.
+In the very beginning of our project the group sat down and began with a  "crazy eights" brainstorming session to rapidly explore design ideas. This method allowed us to create and iterate on diverse concepts, which we then refined into our final design. 
+
+At the start of each sprint, we dedicated time to brainstorming and reviewing the product, offering collective feedback on how we could improve the design. This ensured that we remained focused on the appearance of the application and continuously identified areas for improvement.
 
 ### Project Management
 
-We created issues and linked PRs to them, ensuring traceability and clear objectives. Tasks were delegated based on each member’s strengths.
+We created issues and linked PRs to them, ensuring traceability and clear objectives. Tasks were delegated based on each member’s strengths. We established clear milestones and assigned issues to them, making it easier to track our progress through each milestone. 
 
 ### Meetings
 
-We held weekly meetings for collaboration and alignment, adding extra sessions as deadlines approached. These sessions allowed us to address blockers early and adapt our roadmap as needed.
+We held weekly meetings for collaboration and alignment, adding extra sessions as deadlines approached. These sessions allowed us to address blockers early and adapt our roadmap as needed. By working consistently throughout each sprint, we ensured steady progress and avoided last-minute rushes. This approach also strengthened our collaboration, as it kept us on the same page and made it easier to communicate throughout the sprint.
 
 ### Challenges and improvements
 
-For our next iteration we want to focus on improving our existing work and thoroughly test our application. Also we want to be more proactive on reviewing and merging pull requests to avoid large merge conflict.
+Normalize redux state //TODO
+
+If we were to continue developing this product, we would focus more on expanding the filtering options. Since our data didn’t provide many filtering criteria, and we didn’t want to invest time adding more data, we kept the filtering options simple. Given more time, we could have either searched for a different data API with more comprehensive information or implemented the data ourselves. This would have allowed us to add features like tags for each city (e.g., "beach," "warm"), providing users with more filtering options. 
 
 ### Reflection
 
-Overall, we're proud of our progress. For the next sprint, we’ll focus on cleaning up our code base, implementing more testing, and work on our received feedback. Most importantly we want to make sure that what we have made so far, is "perfect" instead of implementing a bunch of new features.
+We are satisfied with our result and proud of the product we have made. In the end, we successfully improved all the areas we aimed to address from Sprints 1 and 2 and even implemented more features than we initially anticipated.
 
 ### Roadmap
 
@@ -156,17 +158,17 @@ Overall, we're proud of our progress. For the next sprint, we’ll focus on clea
 
 &check; Detail page about cities
 
-&cross; Comments and reviews
+&check;  Comments and reviews
 
 &check; "Your" page with favorite locations
 
-&cross; Globe that filters on "Visited" and "Want to Visit"
+&check; Globe that filters on and "Want to Visit"
 
-&cross; Improve detail page about cities
+&check; Improve detail page about cities
 
-&cross; Improve "Your" page with favorite locations
+&check;  Improve "Profile" page with favorite locations
 
-&cross; (Tests)
+&check;  (Tests)
 
 ## Further Reading
 
