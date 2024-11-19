@@ -11,7 +11,7 @@ import {
   selectMoreCityPages,
 } from '@/redux/features/city/citySlice';
 import BeatLoader from 'react-spinners/BeatLoader';
-import { getNumberOfCities } from '@/dataAccess/getNumberOfCities';
+import { getNumberOfCities } from '@/dataAccess/cities';
 import CityCardSkeleton from './skeleton/cityCardSkeleton';
 import CityListItemSkeleton from './skeleton/cityListItemSkeleton';
 

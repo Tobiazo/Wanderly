@@ -18,3 +18,30 @@ export type MinimalCity = {
   longitude: number;
   image: string;
 };
+
+export interface GetCitiesResponse {
+  data: {
+    cities: City[] | null;
+  };
+  errors?: {
+    message: string;
+  }[];
+}
+
+export interface GetCityResponse {
+  data: {
+    city: City | null;
+  };
+  errors?: {
+    message: string;
+  }[];
+}
+
+export interface GetAllCitiesResponse {
+  data: {
+    cities: MinimalCity[] | null;
+  };
+  errors?: {
+    message: string;
+  }[];
+}

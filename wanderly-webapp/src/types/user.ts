@@ -6,3 +6,12 @@ export type User = {
   wantToVisitCity: City[];
   visitedCity: City[];
 };
+
+export interface UserResponse {
+  data: {
+    user: User | null;
+  };
+  errors?: {
+    message: string;
+  }[];
+}

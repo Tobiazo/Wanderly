@@ -1,8 +1,7 @@
 import { login } from '@/dataAccess/login';
 import { logout } from '@/dataAccess/logout';
 import { verifyUser } from '@/dataAccess/user';
-import { updateVisitedCity } from '@/dataAccess/visitedCities';
-import { updateWantToVisitCity } from '@/dataAccess/wantToVisitCities';
+import { updateVisitedCity, updateWantToVisitCity } from '@/dataAccess/user';
 import { RootState } from '@/redux/store';
 import { createAppAsyncThunk, ThunkState } from '@/redux/thunk';
 import { User } from '@/types/user';

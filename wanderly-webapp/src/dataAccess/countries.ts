@@ -1,10 +1,12 @@
 import { SERVER_URL } from '@/lib/constant';
-import { Continent } from '@/types/continent';
+import { Country } from '@/types/country';
 
-export async function getContinents(): Promise<Continent[]> {
+export async function getCountries(): Promise<Country[]> {
   const query = `{
-      continents {
-        name
+      countries {
+        name,
+        latitude,
+        longtitude
     }
   }
   `;
@@ -15,7 +17,7 @@ export async function getContinents(): Promise<Continent[]> {
       'Access-Control-Allow-Origin': '*',
     },
     body: JSON.stringify({
-      query: query,
+      query,
     }),
   });
 
@@ -26,7 +28,7 @@ export async function getContinents(): Promise<Continent[]> {
     throw new Error('GraphQL query failed');
   }
 
-  if (!response.data || !response.data.continents) {
+  if (!response.data || !response.data.countries) {
     throw new Error('Invalid response format');
   }
 

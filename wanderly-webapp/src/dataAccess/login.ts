@@ -18,16 +18,17 @@ export const login = async ({ username, password }: { username: string; password
         username
         wantToVisitCity {
           name
+          image
           country {
             name
             isocode
-          continentId
-
+            continentId
           }
         }
         visitedCity {
           name
-            country {
+          image
+          country {
             name
             isocode
             continentId

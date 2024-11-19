@@ -2,8 +2,8 @@ import { SERVER_URL } from '@/lib/constant';
 
 export const signup = async ({ username, password }: { username: string; password: string }) => {
   const query = `
-    mutation {
-      signup(username: "${username}", password: "${password}") {
+    mutation ($username: String!, $password: String!) {
+      signup (username: $username, password: $password) {
         id
         username
       }
@@ -16,7 +16,7 @@ export const signup = async ({ username, password }: { username: string; passwor
       'Content-Type': 'application/json',
     },
     credentials: 'include',
-    body: JSON.stringify({ query }),
+    body: JSON.stringify({ query, variables: { username, password } }),
   });
 
   return await response.json();
