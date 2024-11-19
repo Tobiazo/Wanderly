@@ -34,7 +34,14 @@ export function CommentInput({ cityName }: CommentInputProps) {
         <div className="flex space-x-1">
           {[1, 2, 3, 4, 5].map((star) => (
             <label key={star}>
-              <input type="radio" name="rating" value={star} className="hidden" onChange={() => setRating(star)} />
+              <input
+                type="radio"
+                name="rating"
+                aria-label="rating"
+                value={star}
+                className="hidden"
+                onChange={() => setRating(star)}
+              />
               <Star
                 className={`cursor-pointer ${rating >= star ? 'text-yellow-500' : 'text-gray-300'}`}
                 size={24}
