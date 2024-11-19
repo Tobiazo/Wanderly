@@ -1,9 +1,9 @@
-import { GraphQLObjectType, GraphQLString, GraphQLList } from "graphql";
-import { CityType } from "../city";
-import { prisma } from "@/db";
+import { GraphQLObjectType, GraphQLString, GraphQLList } from 'graphql';
+import { CityType } from '../city/type';
+import { prisma } from '@/db';
 
 export const CountryType: GraphQLObjectType = new GraphQLObjectType({
-  name: "Country",
+  name: 'Country',
   fields: () => ({
     name: { type: GraphQLString },
     isocode: { type: GraphQLString },
