@@ -1,38 +1,41 @@
 import { CityGrid } from '../components/gridViewComponents/CityGrid';
 import { FaArrowRight } from 'react-icons/fa6';
-import CrossfadeImage from 'react-crossfade-image';
 import { Button } from '../components/ui/button';
 import Typewriter from 'typewriter-effect';
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Element, Link as ScrollLink } from 'react-scroll';
 import icelandImage from '@/assets/iceland.jpg';
 import norwayImage from '@/assets/norway.jpg';
 import indiaImage from '@/assets/india.jpg';
+import { cn } from '@/lib/utils';
 
 function App() {
-  const imageArray = [icelandImage, norwayImage, indiaImage];
+  const images = [icelandImage, norwayImage, indiaImage];
   const textArray = ['Iceland', 'Norway', 'India'];
   const [bgIndex, setBgIndex] = useState(0);
 
   useEffect(() => {
-    const cycleImages = setInterval(() => {
-      setBgIndex((prevIndex) => (prevIndex + 1) % imageArray.length);
+    const interval = setInterval(() => {
+      setBgIndex((prevIndex) => (prevIndex + 1) % images.length);
     }, 5200);
 
-    return () => clearInterval(cycleImages);
-  }, [imageArray.length]);
+    return () => clearInterval(interval);
+  }, [images.length]);
+
   return (
     <div className="flex flex-col w-full">
       <section className="w-full h-screen">
         <div className="bg-transparent dark:bg-black/40 absolute inset-0 w-full h-full">
-          <CrossfadeImage
-            src={imageArray[bgIndex]}
-            duration={200}
-            timingFunction="ease-in-out"
-            alt={textArray[bgIndex]}
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-            containerClass="w-full h-screen -z-10"
-          />
+          {images.map((image, idx) => (
+            <img
+              src={image}
+              alt={`A scenic view of ${textArray[bgIndex]}`}
+              className={cn(
+                'absolute inset-0 w-full h-screen object-cover transition-opacity duration-1000',
+                idx === bgIndex ? 'opacity-100' : 'opacity-0',
+              )}
+            />
+          ))}
         </div>
 
         <div className="container relative h-screen">
@@ -56,6 +59,7 @@ function App() {
             >
               <ScrollLink
                 activeClass="active"
+                href="city-grid"
                 to="city-grid"
                 spy={true}
                 smooth={true}
@@ -72,11 +76,13 @@ function App() {
           </div>
         </div>
       </section>
-      <section className="flex-grow flex justify-center items-start p-4 container mx-auto py-20">
-        <Element name="city-grid" className="w-full flex flex-grow items-start">
-          <CityGrid />
-        </Element>
-      </section>
+      <Suspense fallback={<>Loading</>}>
+        <section className="flex-grow flex justify-center items-start p-4 container mx-auto py-20">
+          <Element name="city-grid" className="w-full flex flex-grow items-start">
+            <CityGrid />
+          </Element>
+        </section>
+      </Suspense>
     </div>
   );
 }

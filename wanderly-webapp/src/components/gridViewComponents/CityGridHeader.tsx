@@ -52,6 +52,7 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
   return (
     <div className="flex items-center gap-4 w-full z-20">
       <Input
+        name="Search field"
         placeholder="Search"
         className="flex-grow"
         onChange={(e) => {

@@ -23,8 +23,8 @@ const LoginPage = () => {
           </CardContent>
           <CardFooter className="flex justify-center">
             Don&apos;t have an account?
-            <Button asChild variant="link" className="text-md">
-              <p>Sign up here</p>
+            <Button asChild variant="link" className="text-md cursor-not-allowed">
+              Sign up here
             </Button>
           </CardFooter>
         </Card>
