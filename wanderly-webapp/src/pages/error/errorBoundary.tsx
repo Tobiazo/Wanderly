@@ -31,10 +31,10 @@ const ErrorBoundary: React.FC<ErrorBoundaryProps> = ({ children }) => {
 
   if (hasError) {
     return (
-      <div>
+      <section>
         <h1>Oops! Something went wrong. Please try again later.</h1>
         <button onClick={resetError}>Retry</button>
-      </div>
+      </section>
     );
   }
 

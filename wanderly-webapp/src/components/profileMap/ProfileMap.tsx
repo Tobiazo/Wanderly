@@ -10,7 +10,7 @@ const ProfileMap = ({ countries }: { countries?: Country[] }) => {
   const { theme } = useTheme();
 
   return (
-    <Card className="bg-slate-200 dark:bg-gray-900 flex justify-center">
+    <Card className="bg-slate-200 dark:bg-gray-900 flex justify-center w-full mt-4 container mx-auto">
       <WorldMap
         color={theme === 'dark' ? 'white' : 'black'}
         backgroundColor="transparent"

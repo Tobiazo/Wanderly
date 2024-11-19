@@ -40,7 +40,7 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
   continents,
 }) => {
   return (
-    <div className="flex flex-row items-center space-x-2 w-3/4 my-2" data-testid="mobile-header">
+    <section className="flex flex-row items-center space-x-2 w-3/4 my-2" data-testid="mobile-header">
       <Drawer>
         <DrawerTrigger asChild>
           <Button aria-label="filter">
@@ -54,7 +54,7 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
           </DrawerHeader>
 
           <Separator className="m-1" />
-          <div className="py-2">
+          <section className="py-2">
             <Select onValueChange={setSortOrder}>
               <SelectTrigger className="w-11/12 m-auto">
                 <SelectValue
@@ -72,11 +72,11 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
                 </SelectGroup>
               </SelectContent>
             </Select>
-          </div>
+          </section>
 
           <Separator />
 
-          <div className="py-2">
+          <section className="py-2">
             <Select onValueChange={setContinentFilter}>
               <SelectTrigger className="w-11/12 m-auto">
                 <SelectValue
@@ -94,7 +94,7 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
                 </SelectGroup>
               </SelectContent>
             </Select>
-          </div>
+          </section>
 
           <Separator className="" />
           <DrawerFooter className="pt-2">
@@ -106,7 +106,7 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
           </DrawerFooter>
         </DrawerContent>
       </Drawer>
-    </div>
+    </section>
   );
 };
 export { CityGridHeaderMobile };

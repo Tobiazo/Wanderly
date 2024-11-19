@@ -11,7 +11,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { CommentInput } from '@/components/comments/CommentField';
 import { CommentDisplay } from '@/components/comments/Comment';
-import { fetchCommentsbyCity, selectCommentByCity, selectCommentsStatus } from '@/redux/features/comment/commentSlice';
+import {
+  fetchCommentsbyCity,
+  selectCommentByCity,
+  selectCityCommentsStatus,
+} from '@/redux/features/comment/commentSlice';
 import CommentDisplaySkeleton from '@/components/comments/skeleton/CommentSkeleton';
 
 const DestinationPage = () => {
@@ -24,11 +28,11 @@ const DestinationPage = () => {
   );
 
   const cityStatus = useAppSelector(selectCityStatus);
-  const commentsStatus = useAppSelector(selectCommentsStatus);
+  const commentsStatus = useAppSelector((state) => selectCityCommentsStatus(state, cityName ?? ''));
   const dispatch = useAppDispatch();
   const city = useAppSelector((state) => selectCityByName(state, cityName ?? ''));
 
-  const comments = useAppSelector((state) => selectCommentByCity(cityName ?? '')(state));
+  const comments = useAppSelector((state) => selectCommentByCity(state, cityName ?? ''));
 
   const handleWantToVisitButton = () => {
     dispatch(userUpdateWantToVisit(cityName ?? ''));
@@ -62,19 +66,19 @@ const DestinationPage = () => {
 
   return (
     <article className="min-h-screen flex flex-col gap-8">
-      <div className="absolute inset-0 w-full h-[300px] bg-black/30">
+      <section className="absolute inset-0 w-full h-[300px] bg-black/30">
         <img
           src={city?.image}
           alt={'The scenery of' + cityName}
           className="w-full relative -z-10 h-[300px] object-cover"
         />
-      </div>
+      </section>
 
       <Card className="mt-80 border-none shadow-none">
-        <div className="flex flex-col items-center gap-2 my-4">
+        <section className="flex flex-col items-center gap-2 my-4">
           <CardTitle className="font-bold text-3xl">{cityName}</CardTitle>
           {isLoggedIn && (
-            <div className="flex gap-2">
+            <section className="flex gap-2">
               <Button className="w-40" onClick={handleVisitedButton}>
                 {visited ? <FlagOff className="mr-4" /> : <Flag className="mr-2" />}
                 Visited
@@ -83,9 +87,9 @@ const DestinationPage = () => {
                 <Heart className={cn('mr-4', wantsToVisit && 'fill-white dark:fill-black')} />
                 Want to visit
               </Button>
-            </div>
+            </section>
           )}
-        </div>
+        </section>
 
         <Separator className="w-11/12 mx-auto my-4 border-t border-gray-200 dark:border-t-2 dark:border-white" />
 
@@ -113,7 +117,7 @@ const DestinationPage = () => {
         )}
         {!user && <p className="text-center text-gray-500">You need to be logged in to leave a review!</p>}
 
-        <div className="space-y-4 flex flex-col w-4/5 lg:w-1/2 justify-center">
+        <section className="space-y-4 flex flex-col w-4/5 lg:w-1/2 justify-center">
           {comments.map((comment) => (
             <CommentDisplay key={comment.id} comment={comment} />
           ))}
@@ -124,7 +128,7 @@ const DestinationPage = () => {
               <p className="text-center text-gray-500">No comments to show</p>
             </>
           )}
-        </div>
+        </section>
       </section>
     </article>
   );

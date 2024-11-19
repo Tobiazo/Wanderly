@@ -35,16 +35,24 @@ These are:
 ## End to End Tests
 
 We are using [Cypress](https://www.cypress.io/) for our End to End tests. Cypress is a next generation front end testing tool built for the modern web. Cypress allows us to test the entire application flow, simulating real user interactions across multiple components, quickly and easily. Cypress also includes a very useful interactive testing tool.
+These tests are the most important, as they show that everything works, and together.
 
 ### Running End to End Tests
 
 To run the End-2-end tests:
 
 1. Make sure the development server is running. From the wanderly-webapp folder run
+
+   ```bash
+   npm run dev
+
+   ```
+
+2. Make sure the backend server is running. From the wandercore folder run
    ```bash
    npm run dev
    ```
-2. Open another terminal window and run the following command:
+3. Open another terminal window and run the following command:
    ```bash
    npx cypress run
    ```

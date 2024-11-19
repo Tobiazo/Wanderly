@@ -38,9 +38,9 @@ function App() {
           ))}
         </div>
 
-        <div className="container relative h-screen">
-          <div className="absolute top-2/3 flex flex-col gap-8 w-full items-center md:items-start">
-            <div className="flex flex-col md:flex-row items-center text-white text-6xl">
+        <section className="container relative h-screen">
+          <section className="absolute top-2/3 flex flex-col gap-8 w-full items-center md:items-start">
+            <section className="flex flex-col md:flex-row items-center text-white text-6xl">
               <p className="mr-2">Discover</p>
               <Typewriter
                 options={{
@@ -50,7 +50,7 @@ function App() {
                   delay: 75,
                 }}
               />
-            </div>
+            </section>
 
             <Button
               asChild
@@ -67,10 +67,10 @@ function App() {
                 duration={500}
                 className="group inline-flex items-center"
               >
-                <div className="flex items-center space-x-2">
+                <section className="flex items-center space-x-2">
                   <span>Explore</span>
                   <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
-                </div>
+                </section>
               </ScrollLink>
             </Button>
           </div>

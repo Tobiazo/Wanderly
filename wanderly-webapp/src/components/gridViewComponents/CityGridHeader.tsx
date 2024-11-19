@@ -50,7 +50,7 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
   }, 200);
 
   return (
-    <div className="flex items-center gap-4 w-full z-20">
+    <section className="flex items-center gap-4 w-full z-20">
       <Input
         name="Search field"
         placeholder="Search"
@@ -60,7 +60,7 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
         }}
         data-cy="search-input"
       />
-      <div className="flex gap-2 items-center">
+      <section className="flex gap-2 items-center">
         {isMobile ? (
           <CityGridHeaderMobile
             setSortOrder={setSortOrder}
@@ -80,8 +80,8 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
           />
         )}
         <Button onClick={() => setToggleView(!toggleView)}>Toggle View</Button>
-      </div>
-    </div>
+      </section>
+    </section>
   );
 };
 
