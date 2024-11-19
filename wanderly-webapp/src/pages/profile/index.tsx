@@ -36,6 +36,10 @@ const Profile = () => {
   );
 
   useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
     if (userStatus === 'pending') return;
     if (!user && userStatus === 'failed') {
       navigate(pathUrl('/login'));

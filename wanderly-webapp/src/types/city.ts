@@ -2,7 +2,7 @@ export type City = {
   name: string;
   latitude: number;
   longitude: number;
-  innhabitants: number;
+  inhabitants: number;
   description: string;
   image: string;
   country: {

@@ -11,7 +11,7 @@ describe('CityCard', () => {
     latitude: 59.9139,
     longitude: 10.7522,
     description: 'A beautiful city in Sweden.',
-    innhabitants: 600000,
+    inhabitants: 600000,
     country: { name: 'Sweden', isocode: 'SE', continentId: 'Europe' },
 
     continent: { name: 'Europe' },
@@ -28,6 +28,4 @@ describe('CityCard', () => {
     expect(screen.getByText(/Sweden/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Explore/i })).toBeInTheDocument();
   });
-
-  // TODO: Test Explore button
 });
