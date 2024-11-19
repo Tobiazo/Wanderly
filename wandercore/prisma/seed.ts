@@ -61,7 +61,7 @@ async function main() {
         "Tokyo, the bustling capital of Japan, is known for its blend of modernity and tradition. It hosts famous landmarks such as the Tokyo Tower, Senso-ji Temple, and the Imperial Palace. Tokyo is also a global financial center and renowned for its world-class cuisine, vibrant fashion scene, and advanced technology.",
       countryName: "Japan",
       image:
-        "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8dG9reW98ZW58MHx8MHx8fDA%3D",
+        "https://i.ibb.co/PGcwM5v/photo-1540959733332-eab4deabeeaf-fm-jpg-q-60-w-3000-ixlib-rb-4-0.webp",
     },
     {
       name: "Jakarta",
@@ -71,8 +71,7 @@ async function main() {
       description:
         "Jakarta, the capital city of Indonesia, is a sprawling metropolis known for its rich culture and history. The city has vibrant markets, traditional Betawi culture, and colonial architecture. Jakarta is the economic, political, and cultural center of Indonesia and one of Southeast Asia's fastest-growing urban centers.",
       countryName: "Indonesia",
-      image:
-        "https://vacationspotindonesia.wordpress.com/wp-content/uploads/2015/06/green-canyon-pangandaran-12.jpg?w=768",
+      image: "https://i.ibb.co/6b3dvRd/green-canyon-pangandaran-12.webp",
     },
     {
       name: "Delhi",
@@ -82,8 +81,7 @@ async function main() {
       description:
         "Delhi, the capital city of India, is known for its historical landmarks, including the Red Fort, India Gate, and Humayun's Tomb. As one of the oldest cities in the world, Delhi blends ancient history with a rapidly modernizing landscape. It is a major cultural, political, and economic hub of India.",
       countryName: "India",
-      image:
-        "https://images.ctfassets.net/bth3mlrehms2/Xc9cLrDA3NX1W9mvcuCzQ/2521938a3a8d0d172dcc49d3e6f371fe/Inde_New_Dehli_Humayun_Tomb.jpg?w=1408&h=744&fl=progressive&q=50&fm=jpg",
+      image: "https://i.ibb.co/r6QThLF/Inde-New-Dehli-Humayun-Tomb.webp",
     },
     {
       name: "Guangzhou",
@@ -94,7 +92,7 @@ async function main() {
         "Guangzhou, a city in southern China, is famous for its vibrant economy and being a key port city. Known historically as Canton, Guangzhou is a cultural melting pot with a rich history of trade and diverse culinary heritage. It also hosts the Canton Fair, China's largest trade fair.",
       countryName: "China",
       image:
-        "https://media.istockphoto.com/id/579219156/photo/skyline-of-modern-city-with-cloudscape-in-guangzhou.jpg?s=612x612&w=0&k=20&c=3NZCYaXJi6Xw428_gQHowfZA5zBVDUNsxmMNdw5S9Co=",
+        "https://i.ibb.co/yQLM83B/skyline-of-modern-city-with-cloudscape-in-guangzhou.webp",
     },
     {
       name: "Mumbai",
@@ -104,8 +102,7 @@ async function main() {
       description:
         "Mumbai, the financial capital of India, is known for its fast-paced life, Bollywood film industry, and iconic landmarks such as the Gateway of India and Marine Drive. Mumbai is also a melting pot of cultures, offering a mix of colonial architecture, vibrant street life, and diverse cuisine.",
       countryName: "India",
-      image:
-        "https://cms.finnair.com/resource/blob/2574050/a14e037941fbe6646a68cd56a8fea9d0/mumbai-main-data.jpg?impolicy=crop&width=3555&height=2666&x=223&y=0&imwidth=768",
+      image: "https://i.ibb.co/hZMYhsW/mumbai-main-data.webp",
     },
     {
       name: "Manila",
@@ -126,8 +123,7 @@ async function main() {
       description:
         "Shanghai, China’s largest city, is known for its stunning skyline along the Bund, which includes the futuristic Oriental Pearl Tower. As a global financial hub, Shanghai combines modern skyscrapers with traditional Chinese gardens, historic temples, and bustling markets.",
       countryName: "China",
-      image:
-        "https://cdn.silverdoor.com/blog/sd-media/2024-01/image_65b28a15f2fc80_90391344.jpg?ooMediaId=12024",
+      image: "https://i.ibb.co/FXyLnyS/Manila-BLang-010.webp",
     },
     {
       name: "São Paulo",
@@ -138,7 +134,7 @@ async function main() {
         "São Paulo, the largest city in Brazil, is known for its multiculturalism and economic influence in South America. The city offers an extensive arts scene, vibrant nightlife, and a rich gastronomic landscape. São Paulo is a global financial center and a major player in commerce, finance, and the arts.",
       countryName: "Brazil",
       image:
-        "https://www.worldtravelguide.net/wp-content/uploads/2017/04/Think-Brazil-SaoPaulo-Cathedral-518722015-filipefrazao-copy.jpg",
+        "https://i.ibb.co/VvgKTTz/Think-Brazil-Sao-Paulo-Cathedral-518722015-filipefrazao-copy.webp",
     },
     {
       name: "Seoul",
@@ -148,8 +144,7 @@ async function main() {
       description:
         "Seoul, the capital city of South Korea, is famous for its K-pop music, high-tech industry, and ancient palaces such as Gyeongbokgung. It’s a bustling city where traditional culture meets cutting-edge technology, and home to thriving fashion and culinary scenes.",
       countryName: "Korea, South",
-      image:
-        "https://149990825.v2.pressablecdn.com/wp-content/uploads/2023/09/Seoul1.jpg",
+      image: "https://i.ibb.co/vjn42Lz/Seoul1.webp",
     },
     {
       name: "Mexico City",
@@ -159,8 +154,7 @@ async function main() {
       description:
         "Mexico City, the capital of Mexico, is a vibrant and historic city with roots going back to the Aztec Empire. Known for its grand colonial architecture, historic landmarks, and world-class museums, Mexico City is a major cultural and economic center in Latin America.",
       countryName: "Mexico",
-      image:
-        "https://www.spottedbylocals.com/wp-content/uploads/2024/07/Mexico-City.jpeg",
+      image: "https://i.ibb.co/0tHV7S5/Mexico-City.webp",
     },
     {
       name: "Cairo",
@@ -171,7 +165,7 @@ async function main() {
         "Cairo, the capital of Egypt, is known as the gateway to the ancient world, with landmarks like the Great Pyramids of Giza and the Sphinx. This bustling metropolis sits along the Nile River and is also famous for its Islamic architecture and vibrant culture.",
       countryName: "Egypt",
       image:
-        "https://www.touristegypt.com/wp-content/uploads/2023/03/giza-pyramids-cairo-egypt-with-palm-1024x634.jpg",
+        "https://i.ibb.co/DM6JK7Y/giza-pyramids-cairo-egypt-with-palm-1024x634.webp",
     },
     {
       name: "New York",
@@ -182,7 +176,7 @@ async function main() {
         "New York City, the most populous city in the United States, is known for its towering skyscrapers, iconic landmarks like Times Square, Central Park, and the Statue of Liberty, and its diverse cultural scene. It is a global center for finance, media, fashion, and entertainment.",
       countryName: "United States",
       image:
-        "https://media.cntraveller.com/photos/64f4fc5f663208f83a21af16/16:9/w_1280%2Cc_limit/New%2520York%2520City_GettyImages-1347979016.jpg",
+        "https://i.ibb.co/c2gT4qX/New-York-City-Getty-Images-1347979016.webp",
     },
     {
       name: "Dhaka",
@@ -192,8 +186,7 @@ async function main() {
       description:
         "Dhaka, the capital of Bangladesh, is known for its bustling streets, rich history, and vibrant culture. Located along the Buriganga River, Dhaka is an important economic and political hub in South Asia with a diverse cultural heritage and rapid urban development.",
       countryName: "Bangladesh",
-      image:
-        "https://i.guim.co.uk/img/media/a6fd9508fe930b3d16d06e18ee1ff465c05c736d/0_333_5329_3198/master/5329.jpg?width=1200&height=1200&quality=85&auto=format&fit=crop&s=ff5e448792fed0e946f6ba2b1c9dd4d6",
+      image: "https://i.ibb.co/6Bkk0GZ/5329.webp",
     },
     {
       name: "Beijing",
@@ -203,8 +196,7 @@ async function main() {
       description:
         "Beijing, the capital city of China, is known for its historic landmarks, including the Forbidden City, Tiananmen Square, and the Great Wall. A city of political and cultural significance, Beijing is a major hub for business, technology, and the arts in China.",
       countryName: "China",
-      image:
-        "https://images.nationalgeographic.org/image/upload/t_edhub_resource_key_image/v1638892506/EducationHub/photos/the-great-wall-of-china.jpg",
+      image: "https://i.ibb.co/hL7wvxL/the-great-wall-of-china.webp",
     },
     {
       name: "Buenos Aires",
@@ -214,8 +206,7 @@ async function main() {
       description:
         "Buenos Aires, the capital city of Argentina, is known for its European-style architecture, tango music, and vibrant cultural scene. It’s a bustling port city with historic neighborhoods, lively arts, and world-renowned cuisine.",
       countryName: "Argentina",
-      image:
-        "https://www.latinroutes.co.uk/news/wp-content/uploads/2021/06/800x600_argentina_iguazu_falls.jpg",
+      image: "https://i.ibb.co/Pj42mQ5/800x600-argentina-iguazu-falls.webp",
     },
     {
       name: "Lagos",
@@ -226,7 +217,7 @@ async function main() {
         "Lagos, Nigeria’s largest city, is known for its thriving music scene, beaches, and bustling markets. A major financial center, Lagos is fast-growing with a dynamic economy and vibrant urban life.",
       countryName: "Nigeria",
       image:
-        "https://images.unsplash.com/photo-1493558103817-58b2924bce98?q=80&w=1026&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+        "https://i.ibb.co/VS3VmdJ/photo-1493558103817-58b2924bce98-q-80-w-1026-auto-format-fit-crop-ixlib-rb-4-0.webp",
     },
     {
       name: "Cape Town",
@@ -237,7 +228,7 @@ async function main() {
         "Cape Town, a coastal city in South Africa, is famous for its Table Mountain, scenic landscapes, and cultural diversity. It’s a popular tourist destination offering rich history, beaches, and beautiful vineyards.",
       countryName: "South Africa",
       image:
-        "https://images.unsplash.com/photo-1576485290814-1c72aa4bbb8e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+        "https://i.ibb.co/Smdr6cn/photo-1576485290814-1c72aa4bbb8e-q-80-w-1170-auto-format-fit-crop-ixlib-rb-4-0.webp",
     },
     {
       name: "Toronto",
@@ -248,7 +239,7 @@ async function main() {
         "Toronto, Canada’s largest city, is known for its multiculturalism, CN Tower, and vibrant arts scene. It’s a financial and cultural hub offering a mix of modernity and green spaces.",
       countryName: "Canada",
       image:
-        "https://images.unsplash.com/photo-1503206557829-9a9979ad1227?q=80&w=1025&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+        "https://i.ibb.co/XC6TSTL/photo-1503206557829-9a9979ad1227-q-80-w-1025-auto-format-fit-crop-ixlib-rb-4-0.webp",
     },
     {
       name: "Sydney",
@@ -259,7 +250,7 @@ async function main() {
         "Sydney, Australia’s largest city, is known for its iconic Opera House, Harbour Bridge, and beaches. It’s a global city with a lively cultural scene, beautiful coastal areas, and a diverse economy.",
       countryName: "Australia",
       image:
-        "https://plus.unsplash.com/premium_photo-1697730198238-48ee2f2fe1b7?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+        "https://i.ibb.co/fdrvhFW/premium-photo-1697730198238-48ee2f2fe1b7-q-80-w-1032-auto-format-fit-crop-ixlib-rb-4-0.webp",
     },
     {
       name: "Kyoto",
@@ -269,8 +260,7 @@ async function main() {
       description:
         "Kyoto, a city in Japan, is renowned for its classical Buddhist temples, gardens, imperial palaces, and Shinto shrines. As a cultural heart of Japan, it offers a deep dive into traditional arts like tea ceremonies and geisha performances.",
       countryName: "Japan",
-      image:
-        "https://content.r9cdn.net/rimg/dimg/10/dd/c1632a46-city-20339-15873436110.jpg?width=1366&height=768&xhint=792&yhint=1072&crop=true",
+      image: "https://i.ibb.co/4ZLnM7W/c1632a46-city-20339-15873436110.webp",
     },
     {
       name: "Quito",
@@ -280,7 +270,7 @@ async function main() {
       description:
         "Quito, the capital of Ecuador, is one of the highest capital cities in the world. It's known for its well-preserved historic center, a UNESCO World Heritage site, and its stunning views of the Andes.",
       countryName: "Ecuador",
-      image: "https://media.nomadicmatt.com/2024/quitothings.jpeg",
+      image: "https://i.ibb.co/4Y3MpBY/quitothings.webp",
     },
     {
       name: "Vienna",
@@ -291,7 +281,7 @@ async function main() {
         "Vienna, Austria's capital, is celebrated for its classical music heritage, imperial palaces, and vibrant cultural life. It consistently ranks as one of the world’s most livable cities.",
       countryName: "Austria",
       image:
-        "https://images.panoramatours.com/pt/crop-resize/3870/1935/1/255/1920/960/user_upload/Sehenswuerdigkeiten/Wien/Vienna_Sightseeing_Tours/Historische_Stadtrundfahrt_Wien_-_Schloss_Schoenbrunn_mit_Brunnen__c__Vienna_Sightseeing_Tours_-_Bernhard_Luck.jpg",
+        "https://i.ibb.co/4SXrdK1/Historische-Stadtrundfahrt-Wien-Schloss-Schoenbrunn-mit-Brunnen-c-Vienna-Sightseeing-Tours-Bernhard.webp",
     },
     {
       name: "Lima",
@@ -301,8 +291,7 @@ async function main() {
       description:
         "Lima, the capital of Peru, is known for its colonial architecture, vibrant culinary scene, and historic landmarks such as the Plaza Mayor.",
       countryName: "Peru",
-      image:
-        "https://img.delicious.com.au/CUQ1XYkN/del/2018/12/lima-peru-97406-2.jpg",
+      image: "https://i.ibb.co/HXZYgX0/lima-peru-97406-2.webp",
     },
     {
       name: "Rio de Janeiro",
@@ -312,8 +301,7 @@ async function main() {
       description:
         "Rio de Janeiro, in Brazil, is famous for its Copacabana and Ipanema beaches, Christ the Redeemer statue, and the annual Carnival festival.",
       countryName: "Brazil",
-      image:
-        "https://img.delicious.com.au/JkpxIMZo/del/2018/12/rio-de-janeiro-brazil-97399-2.jpg",
+      image: "https://i.ibb.co/0tTsMBD/rio-de-janeiro-brazil-97399-2.webp",
     },
     {
       name: "Las Vegas",
@@ -323,8 +311,7 @@ async function main() {
       description:
         "Las Vegas, known for its vibrant nightlife centered around 24-hour casinos and other entertainment options, is a major resort city in the Nevada desert.",
       countryName: "United States",
-      image:
-        "https://img.delicious.com.au/r2iDWaS5/del/2018/12/las-vegas-usa-97395-2.jpg",
+      image: "https://i.ibb.co/2FpKSN2/las-vegas-usa-97395-2.webp",
     },
     {
       name: "Ubud",
@@ -334,8 +321,7 @@ async function main() {
       description:
         "Ubud, located in Bali, Indonesia, is famous for its arts scene, traditional crafts, and lush tropical surroundings including rice terraces and monkey forests.",
       countryName: "Indonesia",
-      image:
-        "https://img.delicious.com.au/0UYOAZzI/del/2018/12/ubud-bali-indonesia-97392-2.jpg",
+      image: "https://i.ibb.co/qgctQZg/ubud-bali-indonesia-97392-2.webp",
     },
     {
       name: "Helsinki",
@@ -345,8 +331,7 @@ async function main() {
       description:
         "Helsinki, the capital of Finland, is known for its design scene, seafront promenades, and unique architecture, blending modern and neoclassical styles.",
       countryName: "Finland",
-      image:
-        "https://img.delicious.com.au/zYT2qxH4/del/2018/12/helsinki-finland-97391-2.jpg",
+      image: "https://i.ibb.co/qCnnKC0/helsinki-finland-97391-2.webp",
     },
     {
       name: "Bangkok",
@@ -356,8 +341,7 @@ async function main() {
       description:
         "Bangkok, the capital of Thailand, is known for its vibrant street life, ornate temples, and bustling markets like Chatuchak Weekend Market.",
       countryName: "Thailand",
-      image:
-        "https://img.delicious.com.au/QvcF4Hu0/del/2018/12/bangkok-thailand-97383-2.jpg",
+      image: "https://i.ibb.co/Xztg3bM/bangkok-thailand-97383-2.webp",
     },
     {
       name: "Istanbul",
@@ -367,8 +351,7 @@ async function main() {
       description:
         "Istanbul, straddling Europe and Asia, is a city of rich history with famous landmarks like the Hagia Sophia, Blue Mosque, and Topkapi Palace.",
       countryName: "Turkey",
-      image:
-        "https://img.delicious.com.au/WIXeICQZ/del/2018/12/istanbul-turkey-97382-2.jpg",
+      image: "https://i.ibb.co/L57zmxV/istanbul-turkey-97382-2.webp",
     },
     {
       name: "London",
@@ -378,8 +361,7 @@ async function main() {
       description:
         "London, the capital of the United Kingdom, is a global financial hub and historic city known for landmarks such as the Tower of London, Buckingham Palace, and the British Museum.",
       countryName: "United Kingdom",
-      image:
-        "https://img.delicious.com.au/ZOmI5Coz/del/2018/12/london-uk-97375-2.jpg",
+      image: "https://i.ibb.co/bsFXCPp/london-uk-97375-2.webp",
     },
     {
       name: "Honolulu",
@@ -389,8 +371,7 @@ async function main() {
       description:
         "Honolulu, the capital of Hawaii, is known for its stunning beaches, historical landmarks like Pearl Harbor, and as a popular destination for surfing and snorkeling.",
       countryName: "United States",
-      image:
-        "https://img.delicious.com.au/x0_XXdmh/del/2018/12/honolulu-hawaii-97380-2.jpg",
+      image: "https://i.ibb.co/4mcpDRW/honolulu-hawaii-97380-2.webp",
     },
     {
       name: "Geneva",
@@ -400,10 +381,8 @@ async function main() {
       description:
         "Geneva, a city in Switzerland, is renowned as a global center for diplomacy. It is home to numerous international organizations, including the UN and Red Cross.",
       countryName: "Switzerland",
-      image:
-        "https://pipr.restplass.no/rg/resized/980x/http://www.restplass.no/guide/sveits/geneve/gallery/shutterstock_418408996.jpg",
+      image: "https://i.ibb.co/gtN4fGf/shutterstock-418408996.webp",
     },
-    //herfra nytt
     {
       name: "Edinburgh",
       latitude: 55.9533,
@@ -412,8 +391,7 @@ async function main() {
       description:
         "Edinburgh, the capital of Scotland, is renowned for its historic and cultural attractions, including the iconic Edinburgh Castle and annual festivals such as the Edinburgh Fringe.",
       countryName: "Scotland",
-      image:
-        "https://img.delicious.com.au/NSk5SvLt/del/2018/12/edinburgh-scotland-97409-2.jpg",
+      image: "https://i.ibb.co/4M47vyq/edinburgh-scotland-97409-2.webp",
     },
     {
       name: "Copenhagen",
@@ -423,8 +401,7 @@ async function main() {
       description:
         "Copenhagen, Denmark's capital, is celebrated for its cycling culture, waterfront areas, and attractions like the Tivoli Gardens and the Little Mermaid statue.",
       countryName: "Denmark",
-      image:
-        "https://img.delicious.com.au/IfD4cIOg/del/2018/12/copenhagen-denmark-97411-2.jpg",
+      image: "https://i.ibb.co/yN4PZrk/copenhagen-denmark-97411-2.webp",
     },
     {
       name: "Los Angeles",
@@ -434,8 +411,7 @@ async function main() {
       description:
         "Los Angeles, the entertainment capital of the world, is famous for its film and television industry, beautiful beaches, and vibrant cultural diversity.",
       countryName: "United States",
-      image:
-        "https://img.delicious.com.au/y8WbXmoN/del/2018/12/los-angeles-97410-2.jpg",
+      image: "https://i.ibb.co/8BBrL8Q/los-angeles-97410-2.webp",
     },
     {
       name: "Auckland",
@@ -445,19 +421,7 @@ async function main() {
       description:
         "Auckland, New Zealand's largest city, is known for its stunning harbors, volcanic islands, and vibrant mix of Polynesian and European cultures.",
       countryName: "New Zealand",
-      image:
-        "https://img.delicious.com.au/h5ocbm6d/del/2018/12/auckland-new-zealand-97413-2.jpg",
-    },
-    {
-      name: "Mumbai",
-      latitude: 19.076,
-      longitude: 72.8777,
-      inhabitants: 20411000,
-      description:
-        "Mumbai, India's bustling financial hub, is famous for Bollywood, the Gateway of India, and its rich cultural and culinary scene.",
-      countryName: "India",
-      image:
-        "https://img.delicious.com.au/tJbFHPBs/del/2018/12/mumbai-india-97414-2.jpg",
+      image: "https://i.ibb.co/1z0ySy9/auckland-new-zealand-97413-2.webp",
     },
     {
       name: "Dubai",
@@ -467,8 +431,7 @@ async function main() {
       description:
         "Dubai is known for its modern architecture, luxury shopping, and vibrant nightlife, featuring landmarks like the Burj Khalifa and Palm Jumeirah.",
       countryName: "United Arab Emirates",
-      image:
-        "https://img.delicious.com.au/JRqPDi6I/del/2018/12/dubai-united-arab-emirates-97416-2.jpg",
+      image: "https://i.ibb.co/MMDMjkM/dubai-united-arab-emirates-97416-2.webp",
     },
     {
       name: "Munich",
@@ -478,8 +441,7 @@ async function main() {
       description:
         "Munich, Germany’s beer capital, is celebrated for its Oktoberfest, historical buildings, and rich Bavarian culture.",
       countryName: "Germany",
-      image:
-        "https://img.delicious.com.au/Pq5tF1id/del/2019/01/munich-germany-99993-3.jpg",
+      image: "https://i.ibb.co/74nJsMD/munich-germany-99993-3.webp",
     },
     {
       name: "Hong Kong",
@@ -489,8 +451,7 @@ async function main() {
       description:
         "Hong Kong is known for its impressive skyline, vibrant markets, and fusion of Eastern and Western cultures.",
       countryName: "China",
-      image:
-        "https://img.delicious.com.au/RKkLKri4/del/2018/12/hong-kong-china-97417-2.jpg",
+      image: "https://i.ibb.co/MZNSMf6/hong-kong-china-97417-2.webp",
     },
     {
       name: "Seattle",
@@ -500,8 +461,7 @@ async function main() {
       description:
         "Seattle, surrounded by mountains and water, is famous for the Space Needle, tech industry, and a rich coffee culture.",
       countryName: "United States",
-      image:
-        "https://img.delicious.com.au/dUsJaCMv/del/2018/12/seattle-usa-97420-2.jpg",
+      image: "https://i.ibb.co/Nnk2Xw8/seattle-usa-97420-2.webp",
     },
     {
       name: "Oslo",
@@ -511,8 +471,7 @@ async function main() {
       description:
         "Oslo, Norway’s capital, is known for its green spaces, museums, and proximity to beautiful fjords.",
       countryName: "Norway",
-      image:
-        "https://img.delicious.com.au/HXG-5zOx/del/2018/12/oslo-norway-97421-2.jpg",
+      image: "https://i.ibb.co/v1V4gBg/oslo-norway-97421-2.webp",
     },
     {
       name: "Athens",
@@ -522,8 +481,7 @@ async function main() {
       description:
         "Athens, the historical capital of Greece, is home to ancient landmarks such as the Acropolis and Parthenon.",
       countryName: "Greece",
-      image:
-        "https://img.delicious.com.au/po-s_ja5/del/2018/11/athens-greece-92871-3.jpg",
+      image: "https://i.ibb.co/Wg9tr7r/athens-greece-92871-3.webp",
     },
     {
       name: "Dublin",
@@ -533,8 +491,7 @@ async function main() {
       description:
         "Dublin, Ireland's vibrant capital, is famous for its historic pubs, literary heritage, and landmarks like the Guinness Storehouse.",
       countryName: "Ireland",
-      image:
-        "https://img.delicious.com.au/MmaZLcyU/del/2018/12/dublin-republic-of-ireland-97428-2.jpg",
+      image: "https://i.ibb.co/sKxkqJt/dublin-republic-of-ireland-97428-2.webp",
     },
     {
       name: "Florence",
@@ -544,8 +501,7 @@ async function main() {
       description:
         "Florence, the heart of Italy's Tuscany region, is celebrated for its Renaissance art, architecture, and rich cultural heritage.",
       countryName: "Italy",
-      image:
-        "https://img.delicious.com.au/E6jO20Oq/del/2018/12/florence-italy-97429-2.jpg",
+      image: "https://i.ibb.co/RTBJ9Jw/florence-italy-97429-2.webp",
     },
     {
       name: "Bruges",
@@ -555,8 +511,7 @@ async function main() {
       description:
         "Bruges, Belgium’s medieval town, is known for its picturesque canals, cobbled streets, and historical buildings.",
       countryName: "Belgium",
-      image:
-        "https://img.delicious.com.au/w0ZIWSz6/del/2018/12/bruges-belgium-97430-2.jpg",
+      image: "https://i.ibb.co/WsKKG5g/bruges-belgium-97430-2.webp",
     },
     {
       name: "Krakow",
@@ -566,8 +521,7 @@ async function main() {
       description:
         "Krakow, Poland’s historic city, is known for its medieval core, Wawel Castle, and the Jewish quarter of Kazimierz.",
       countryName: "Poland",
-      image:
-        "https://img.delicious.com.au/sRlG9Yqa/del/2018/12/krakow-poland-97431-2.jpg",
+      image: "https://i.ibb.co/sgfVjWg/krakow-poland-97431-2.webp",
     },
     {
       name: "Amsterdam",
@@ -577,8 +531,7 @@ async function main() {
       description:
         "Amsterdam, the capital of the Netherlands, is known for its canals, art museums, and cycling culture.",
       countryName: "Netherlands",
-      image:
-        "https://img.delicious.com.au/qNXdJPqd/del/2018/12/amsterdam-holland-97432-2.jpg",
+      image: "https://i.ibb.co/wSfhRyK/amsterdam-holland-97432-2.webp",
     },
   ];
 
