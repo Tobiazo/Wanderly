@@ -109,7 +109,7 @@ const Profile = () => {
           <CardTitle>Want to visit:</CardTitle>
           <CardDescription>
             {user?.wantToVisitCity && user.wantToVisitCity.length > 0
-              ? 'These are all the countries you want to visit'
+              ? 'These are all the cities you want to visit'
               : 'You have not added any cities to wishlist yet!'}
           </CardDescription>
         </CardHeader>
@@ -124,7 +124,7 @@ const Profile = () => {
           <CardTitle>Visited countries:</CardTitle>
           <CardDescription>
             {user?.visitedCity && user.visitedCity.length > 0
-              ? 'These are all the countries you want to visit'
+              ? 'These are all the cities you want to visit'
               : 'You have not visited any cities yet!'}
           </CardDescription>
         </CardHeader>
