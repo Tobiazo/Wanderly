@@ -178,4 +178,10 @@ You can read more about the modules in the README.md file in each module. For do
 
 ## Sustainabilty
 
-We are using Redux as a state management tool, wich lets us do less requests, and store the data we are fetching.
+We are using Redux as a state management tool, which lets us do less requests, and store the data we are fetching.
+This results in less data transmitted overall, and less energy required to run the servers.
+Additionally, images are bundled as static files and pre-compressed using JPG compression, reducing energy-costs further.
+
+## Accessibility
+
+According to chrome's accessibility tests we are scoring 100/100 on accessibility. We are using a combination of aria-labels and title to ensure the website is functional on screen-readers as well. We are also using a variety of css selectors to ensure the website works on smaller viewports. Additionally we have implemented a hamburger menu, and changed the grid-display on mobile to ensure it works smooth.
