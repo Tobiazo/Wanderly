@@ -2,7 +2,7 @@ import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import { CityGrid } from '@/components/gridViewComponents/cityGrid';
 import { describe, it, expect, vi, Mock } from 'vitest';
 import '@testing-library/jest-dom';
-import { getCities } from '@/dataAccess/getCities';
+import { getCities } from '@/dataAccess/cities';
 import { BrowserRouter } from 'react-router-dom';
 import { Provider } from 'react-redux';
 import { store } from '@/redux/store';
