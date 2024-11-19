@@ -1,6 +1,5 @@
-import { CityGrid } from '../components/gridViewComponents/CityGrid';
 import { FaArrowRight } from 'react-icons/fa6';
-import { Button } from '../components/ui/button';
+import { Button } from '../../components/ui/button';
 import Typewriter from 'typewriter-effect';
 import { useEffect, useState } from 'react';
 import { Element, Link as ScrollLink } from 'react-scroll';
@@ -8,6 +7,7 @@ import icelandImage from '@/assets/iceland.jpg';
 import norwayImage from '@/assets/norway.jpg';
 import indiaImage from '@/assets/india.jpg';
 import { cn } from '@/lib/utils';
+import { CityGrid } from '@/components/gridViewComponents/cityGrid';
 
 function App() {
   const images = [icelandImage, norwayImage, indiaImage];

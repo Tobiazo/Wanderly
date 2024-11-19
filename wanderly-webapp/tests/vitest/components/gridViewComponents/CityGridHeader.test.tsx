@@ -1,9 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
-import { CityGridHeader } from '@/components/gridViewComponents/CityGridHeader';
+import { CityGridHeader } from '@/components/gridViewComponents/cityGridHeader';
 import { Provider } from 'react-redux';
 import { store } from '@/redux/store';
-
 
 describe('CityGridHeader', () => {
   const mockSetSearchTerm = vi.fn();
@@ -25,7 +24,7 @@ describe('CityGridHeader', () => {
     setSearchTerm: mockSetSearchTerm,
     applyFilter: mockApplyFilter,
   };
-  
+
   it('renders the mobile header on small screens', () => {
     window.innerWidth = 400;
     window.dispatchEvent(new Event('resize'));
@@ -58,7 +57,7 @@ describe('CityGridHeader', () => {
         <CityGridHeader {...mockProps} />
       </Provider>,
     );
-    
+
     const searchInput = screen.getByPlaceholderText('Search');
     fireEvent.change(searchInput, { target: { value: 'Oslo' } });
 

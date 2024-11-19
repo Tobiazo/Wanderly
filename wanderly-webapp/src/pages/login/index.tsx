@@ -1,5 +1,5 @@
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { LoginForm } from '@/components/login/loginForm';
+import { LoginForm } from '@/pages/login/loginForm';
 import { Button } from '@/components/ui/button';
 import loginBg from '@/assets/login_bg.jpg';
 

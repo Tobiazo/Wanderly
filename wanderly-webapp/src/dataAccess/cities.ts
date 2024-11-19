@@ -1,43 +1,16 @@
 import { SERVER_URL } from '@/lib/constant';
-import { City, MinimalCity } from '@/types/city';
-
-interface GetCitiesResponse {
-  data: {
-    cities: City[] | null;
-  };
-  errors?: {
-    message: string;
-  }[];
-}
-
-interface GetCityResponse {
-  data: {
-    city: City | null;
-  };
-  errors?: {
-    message: string;
-  }[];
-}
-
-interface GetAllCitiesResponse {
-  data: {
-    cities: MinimalCity[] | null;
-  };
-  errors?: {
-    message: string;
-  }[];
-}
+import { GetAllCitiesResponse, GetCitiesResponse, GetCityResponse } from '@/types/city';
 
 export async function getCities(
   currentPage: number | null = null,
   pageSize: number | null = null,
-  continent: string = '',
+  continentId: string = '',
   sortOrder: 'asc' | 'desc' | 'population-desc' | 'population-asc' = 'asc',
   searchTerm = '',
 ) {
   const skip = currentPage && pageSize && (currentPage - 1) * pageSize;
   const query = `
-    query {
+    query ($sortOrder: String!, $searchTerm: String!, $continentId: String!) {
       cities
       (
         ${
@@ -48,9 +21,9 @@ export async function getCities(
     `
             : ''
         }
-        continentId: "${continent}",
-        orderBy: "${sortOrder}",
-        searchTerm: "${searchTerm || ''}"
+        continentId: $continentId,
+        orderBy: $sortOrder,
+        searchTerm: $searchTerm
         )
         {
           name
@@ -73,7 +46,7 @@ export async function getCities(
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ query }),
+    body: JSON.stringify({ query, variables: { continentId, sortOrder, searchTerm } }),
   });
 
   return (await response.json()) as GetCitiesResponse;
@@ -81,8 +54,8 @@ export async function getCities(
 
 export async function getCity(name: string): Promise<GetCityResponse> {
   const query = `
-    query {
-      city(name: "${name}") {
+    query ($name: String!) {
+      city(name: $name) {
         name
         latitude
         longitude
@@ -102,7 +75,7 @@ export async function getCity(name: string): Promise<GetCityResponse> {
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ query }),
+    body: JSON.stringify({ query, variables: { name } }),
   });
 
   if (!response.ok) {
@@ -147,4 +120,42 @@ export async function getAllCities() {
   });
 
   return (await response.json()) as GetAllCitiesResponse;
+}
+
+export async function getNumberOfCities(continentId: string, searchTerm = ''): Promise<number> {
+  if (continentId === 'none') {
+    continentId = '';
+  }
+  const query = `
+    query ($continentId: String!, $searchTerm: String!) {
+      cityAmount(continentId: $continentId, searchTerm: $searchTerm)
+    }
+  `;
+
+  try {
+    const response = await fetch(`${SERVER_URL}/graphql`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ query, variables: { continentId, searchTerm } }),
+    });
+
+    if (!response.ok) {
+      console.error('Network response was not ok:', response.statusText);
+      throw new Error(`Network response was not ok: ${response.statusText}`);
+    }
+
+    const result = await response.json();
+
+    if (result.errors) {
+      console.error('GraphQL errors:', result.errors);
+      throw new Error('Failed to fetch data from the GraphQL endpoint.');
+    }
+
+    return result.data.cityAmount ?? 0;
+  } catch (error) {
+    console.error('Error fetching city amount:', error);
+    return 0;
+  }
 }

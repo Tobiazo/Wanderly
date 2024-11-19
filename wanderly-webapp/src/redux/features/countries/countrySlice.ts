@@ -1,4 +1,4 @@
-import { getCountries } from '@/dataAccess/getCountries';
+import { getCountries } from '@/dataAccess/countries';
 import { RootState } from '@/redux/store';
 import { createAppAsyncThunk, ThunkState } from '@/redux/thunk';
 import { Country } from '@/types/country';

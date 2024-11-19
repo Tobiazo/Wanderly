@@ -1,4 +1,4 @@
-import { getContinents } from '@/dataAccess/getContinents';
+import { getContinents } from '@/dataAccess/continents';
 import { RootState } from '@/redux/store';
 import { createAppAsyncThunk, ThunkState } from '@/redux/thunk';
 import { Continent } from '@/types/continent';

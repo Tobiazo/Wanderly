@@ -1,7 +1,7 @@
 import { Country } from '@/types/country';
 import WorldMap from 'react-svg-worldmap';
-import { useTheme } from '../themeProvider';
-import { Card } from '../ui/card';
+import { useTheme } from '@/components/themeProvider';
+import { Card } from '@/components/ui/card';
 
 const ProfileMap = ({ countries }: { countries?: Country[] }) => {
   const displayVisited = countries?.map((element) => {

@@ -1,4 +1,4 @@
-import { getAllCities, getCities, getCity } from '@/dataAccess/getCities';
+import { getAllCities, getCities, getCity } from '@/dataAccess/cities';
 import { RootState } from '@/redux/store';
 import { createAppAsyncThunk, ThunkState } from '@/redux/thunk';
 import { City } from '@/types/city';

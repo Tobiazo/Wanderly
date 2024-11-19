@@ -7,4 +7,5 @@ export default defineConfig({
     supportFile: 'tests/cypress/support/e2e.ts',
     specPattern: 'tests/cypress/e2e/**/*.cy.{js,jsx,ts,tsx}',
   },
+  screenshotsFolder: 'tests/cypress/screenshots',
 });

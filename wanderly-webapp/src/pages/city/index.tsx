@@ -9,14 +9,14 @@ import { userUpdateVisited, userUpdateWantToVisit } from '@/redux/features/auth/
 import { useSession } from '@/hooks/useSession';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { CommentInput } from '@/components/comments/CommentField';
-import { CommentDisplay } from '@/components/comments/Comment';
+import { CommentInput } from '@/components/comments/commentField';
+import { CommentDisplay } from '@/components/comments/comment';
 import {
   fetchCommentsbyCity,
   selectCommentByCity,
   selectCityCommentsStatus,
 } from '@/redux/features/comment/commentSlice';
-import CommentDisplaySkeleton from '@/components/comments/skeleton/CommentSkeleton';
+import CommentDisplaySkeleton from '@/components/comments/skeleton/commentSkeleton';
 
 const DestinationPage = () => {
   const { user, isLoggedIn } = useSession();

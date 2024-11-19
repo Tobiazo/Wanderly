@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { CityGridHeaderDesktop } from '@/components/gridViewComponents/CityGridHeaderDesktop';
+import { CityGridHeaderDesktop } from '@/components/gridViewComponents/cityGridHeaderDesktop';
 import { describe, it, vi, expect } from 'vitest';
 import '@testing-library/jest-dom';
 

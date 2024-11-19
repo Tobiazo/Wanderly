@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { CityGridHeaderDesktop } from './CityGridHeaderDesktop';
-import { CityGridHeaderMobile } from './CityGridHeaderMobile';
+import { CityGridHeaderDesktop } from './cityGridHeaderDesktop';
+import { CityGridHeaderMobile } from './cityGridHeaderMobile';
 import { useAppDispatch, useAppSelector } from '@/redux/hooks';
 import { Input } from '@/components/ui/input';
 import {
