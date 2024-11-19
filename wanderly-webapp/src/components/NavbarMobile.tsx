@@ -24,7 +24,7 @@ export default function NavbarMobile() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon">
+        <Button variant="ghost" title="Open menubar" size="icon">
           <Menu color="white" size={35} />
         </Button>
       </SheetTrigger>
