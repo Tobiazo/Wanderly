@@ -103,6 +103,10 @@ const DestinationPage = () => {
             <Pin />
             Longitude: {city?.longitude} <br />
           </span>
+          <span className="flex gap-2">
+            <Pin />
+            Country: {city?.country.name} <br />
+          </span>
         </CardContent>
 
         <Separator className="w-11/12 mx-auto my-4 border-t border-gray-200 dark:border-t-2 dark:border-white" />

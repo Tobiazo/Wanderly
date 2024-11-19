@@ -39,7 +39,7 @@ To begin working with the webapp, follow these steps:
 
 ## Design choices
 
-Here are our thoughts on the design choices we made for delivery 1 and 2, and our justifications for the choices of technologies.
+Here are our thoughts on the design choices we made for delivery 1, 2 and 3, and our justifications for the choices of technologies.
 
 ### shadcn
 

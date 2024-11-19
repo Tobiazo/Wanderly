@@ -82,11 +82,23 @@ export function CommentDisplay({ comment }: CommentDisplayProps) {
           {user?.username === comment.user.username && (
             <section className="flex items-center space-x-2">
               {isEditing ? (
-                <Button variant="save" onClick={handleSave} className="text-sm p-1 sm:p-2">
+                <Button
+                  variant="save"
+                  title="save"
+                  aria-label="save"
+                  onClick={handleSave}
+                  className="text-sm p-1 sm:p-2"
+                >
                   <Save size={16} /> Save
                 </Button>
               ) : (
-                <Button variant="save" onClick={handleEditToggle} className="text-sm p-1 sm:p-2">
+                <Button
+                  variant="save"
+                  title="edit"
+                  aria-label="edit"
+                  onClick={handleEditToggle}
+                  className="text-sm p-1 sm:p-2"
+                >
                   <Edit2 size={16} /> Edit
                 </Button>
               )}
@@ -94,6 +106,8 @@ export function CommentDisplay({ comment }: CommentDisplayProps) {
                 variant="danger"
                 onClick={() => dispatch(deleteCommentThunk({ commentId: comment.id }))}
                 className="text-sm p-1 sm:p-2"
+                title="Delete"
+                aria-label="Delete"
               >
                 <Trash2 size={16} />
               </Button>
