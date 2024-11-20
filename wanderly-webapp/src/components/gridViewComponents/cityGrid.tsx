@@ -9,9 +9,9 @@ import {
   selectAllCities,
   selectCityStatus,
   selectMoreCityPages,
+  selectCityQuerySize,
 } from '@/redux/features/city/citySlice';
 import BeatLoader from 'react-spinners/BeatLoader';
-import { getNumberOfCities } from '@/dataAccess/cities';
 import CityCardSkeleton from './skeleton/cityCardSkeleton';
 import CityListItemSkeleton from './skeleton/cityListItemSkeleton';
 import { useDebouncedCallback } from 'use-debounce';
@@ -23,26 +23,17 @@ const CityGrid = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [, setCurrentPage] = useState(0);
   const [toggleView, setToggleView] = useState(true);
-  const [cityAmount, setCityAmount] = useState(0);
   const [showSkeleton, setShowSkeleton] = useState(false);
 
   const morePages = useAppSelector(selectMoreCityPages);
   const cities = useAppSelector(selectAllCities);
   const cityStatus = useAppSelector(selectCityStatus);
+  const cityAmount = useAppSelector(selectCityQuerySize);
   const dispatch = useAppDispatch();
 
   const loadingRef = useRef(false);
 
   const loading = cityStatus === 'pending';
-
-  const fetchCityAmount = useCallback(async () => {
-    try {
-      const cityAmount = await getNumberOfCities(continentFilter, searchTerm);
-      setCityAmount(cityAmount);
-    } catch (error) {
-      console.error('Error fetching city amount:', error);
-    }
-  }, [continentFilter, searchTerm]);
 
   const loadCities = useCallback(
     async (page: number) => {
@@ -100,7 +91,6 @@ const CityGrid = () => {
 
   const applyFilter = useCallback(() => {
     setCurrentPage(1);
-    fetchCityAmount();
     dispatch(
       filterCities({
         pageSize: PAGE_SIZE,
@@ -110,7 +100,7 @@ const CityGrid = () => {
         searchTerm,
       }),
     );
-  }, [continentFilter, dispatch, fetchCityAmount, searchTerm, sortOrder]);
+  }, [continentFilter, dispatch, searchTerm, sortOrder]);
 
   return (
     <article className="flex flex-col w-full items-center min-h-screen">

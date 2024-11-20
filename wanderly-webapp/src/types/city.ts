@@ -21,7 +21,11 @@ export type MinimalCity = {
 
 export interface GetCitiesResponse {
   data: {
-    cities: City[] | null;
+    cities: {
+      cities: City[] | null;
+      filters: Filters;
+      amount: number;
+    };
   };
   errors?: {
     message: string;
@@ -44,4 +48,13 @@ export interface GetAllCitiesResponse {
   errors?: {
     message: string;
   }[];
+}
+
+export interface Filters {
+  continents?: ContinentFilter[];
+}
+
+export interface ContinentFilter {
+  continentId: string;
+  count: number;
 }

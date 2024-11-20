@@ -1,7 +1,7 @@
 import { getAllCities, getCities, getCity } from '@/dataAccess/cities';
 import { RootState } from '@/redux/store';
 import { createAppAsyncThunk, ThunkState } from '@/redux/thunk';
-import { City } from '@/types/city';
+import { City, Filters } from '@/types/city';
 import { createSlice } from '@reduxjs/toolkit';
 
 export const fetchCities = createAppAsyncThunk(
@@ -16,7 +16,12 @@ export const fetchCities = createAppAsyncThunk(
     const { currentPage, pageSize, continent, searchTerm, sortOrder } = filters;
 
     const cities = await getCities(currentPage, pageSize, continent, sortOrder, searchTerm);
-    return { cities, morePages: cities.data.cities?.length === pageSize };
+    return {
+      cities,
+      morePages: cities.data.cities.cities?.length === pageSize,
+      filters: cities.data?.cities.filters,
+      resultSize: cities.data.cities.amount,
+    };
   },
   {
     condition(_, api) {
@@ -75,13 +80,20 @@ export const filterCities = createAppAsyncThunk(
     const { currentPage, pageSize, continent, searchTerm, sortOrder } = filters;
 
     const cities = await getCities(currentPage, pageSize, continent, sortOrder, searchTerm);
-    return { cities, morePages: cities.data.cities?.length === pageSize };
+    return {
+      cities,
+      morePages: cities.data.cities.cities?.length === pageSize,
+      filters: cities.data?.cities.filters,
+      resultSize: cities.data.cities.amount,
+    };
   },
 );
 
 interface CityState extends ThunkState {
   cities: City[];
   morePages: boolean;
+  filters: Filters;
+  resultSize: number;
 }
 
 const initialState: CityState = {
@@ -89,6 +101,8 @@ const initialState: CityState = {
   morePages: true,
   status: 'idle',
   error: null,
+  resultSize: 0,
+  filters: {},
 };
 
 const citySlice = createSlice({
@@ -103,7 +117,9 @@ const citySlice = createSlice({
       .addCase(fetchCities.fulfilled, (state, action) => {
         state.status = 'idle';
         state.morePages = action.payload.morePages;
-        state.cities.push(...(<[]>action.payload.cities.data.cities));
+        state.cities.push(...(<[]>action.payload.cities.data.cities.cities));
+        state.resultSize = action.payload.cities.data.cities.amount;
+        state.filters = action.payload.cities.data.cities.filters;
       })
       .addCase(fetchCities.rejected, (state, action) => {
         state.status = 'failed';
@@ -115,7 +131,9 @@ const citySlice = createSlice({
       .addCase(filterCities.fulfilled, (state, action) => {
         state.status = 'idle';
         state.morePages = action.payload.morePages;
-        state.cities = <[]>action.payload.cities.data.cities;
+        state.cities = <[]>action.payload.cities.data.cities.cities;
+        state.resultSize = action.payload.cities.data.cities.amount;
+        state.filters = action.payload.cities.data.cities.filters;
       })
       .addCase(filterCities.rejected, (state, action) => {
         state.status = 'failed';
@@ -159,3 +177,5 @@ export const selectCityByName = (state: RootState, cityName: string) =>
 export const selectCityStatus = (state: RootState) => state.cities.status;
 export const selectCityError = (state: RootState) => state.cities.error;
 export const selectMoreCityPages = (state: RootState) => state.cities.morePages;
+export const selectCityQuerySize = (state: RootState) => state.cities.resultSize;
+export const selectAllowedQueryFilters = (state: RootState) => state.cities.filters;

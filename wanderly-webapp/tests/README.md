@@ -2,12 +2,13 @@
 
 We are using [Testing Library](https://testing-library.com/docs/react-testing-library/intro/) and [Vitest](https://vitest.dev/) to write our component tests. These tools allow us to test components in isolation, ensuring that they behave as expected.
 
-We are using [Cypress](https://www.cypress.io/) for our End to End  (E2E) tests. Cypress is a next generation front end testing tool built for the modern web. Cypress allows us to test the entire application flow, simulating real user interactions across multiple components, quickly and easily. Cypress also includes a very useful interactive testing tool.
+We are using [Cypress](https://www.cypress.io/) for our End to End (E2E) tests. Cypress is a next generation front end testing tool built for the modern web. Cypress allows us to test the entire application flow, simulating real user interactions across multiple components, quickly and easily. Cypress also includes a very useful interactive testing tool.
 These tests are the most important, as they show that everything works, and together.
 
 ### Running the Tests
 
 1. Make sure the backend server is running. From the **wandercore** folder run (Node version 22)
+
    ```bash
    npm run dev
    ```
