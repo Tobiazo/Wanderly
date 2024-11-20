@@ -89,7 +89,7 @@ const CityGrid = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [morePages, loadCities]);
 
-  const applyFilter = useCallback(() => {
+  const debouncedApplyFilter = useDebouncedCallback(() => {
     setCurrentPage(1);
     dispatch(
       filterCities({
@@ -100,7 +100,10 @@ const CityGrid = () => {
         searchTerm,
       }),
     );
-  }, [continentFilter, dispatch, searchTerm, sortOrder]);
+  }, 25);
+  {
+    /*This looks a little weird but solves the race condition and double dispatch */
+  }
 
   return (
     <article className="flex flex-col w-full items-center min-h-screen">
@@ -113,7 +116,7 @@ const CityGrid = () => {
           toggleView={toggleView}
           setToggleView={setToggleView}
           setSearchTerm={setSearchTerm}
-          applyFilter={applyFilter}
+          applyFilter={debouncedApplyFilter}
         />
       </section>
       <p className="mb-2"> Showing {cityAmount} results </p>
