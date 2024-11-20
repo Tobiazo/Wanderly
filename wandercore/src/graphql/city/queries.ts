@@ -35,7 +35,7 @@ const FiltersType = new GraphQLObjectType({
             continentId: { type: GraphQLString },
             count: { type: GraphQLInt },
           },
-        }),
+        })
       ),
     },
   },
@@ -73,9 +73,9 @@ export const getCities = {
       longitude,
       inhabitants,
       description,
+      continentId,
       countryName,
       countryId,
-      continentId,
       searchTerm,
       skip,
       take,
@@ -135,6 +135,10 @@ export const getCities = {
 
     const cities = await prisma.city.findMany(queryOptions);
 
+    const amount = await prisma.city.count({
+      where: filter,
+    });
+
     const filterForFilters = {
       ...(searchTerm && {
         OR: [
@@ -156,8 +160,6 @@ export const getCities = {
       },
     });
 
-    const amount = allCitiesForFilters.length;
-
     const continentCounts: Record<string, number> = allCitiesForFilters.reduce(
       (acc, city) => {
         const continent = city.country?.continentId;
@@ -166,7 +168,7 @@ export const getCities = {
         }
         return acc;
       },
-      {} as Record<string, number>,
+      {} as Record<string, number>
     );
 
     const continents = Object.keys(continentCounts).map((continent) => ({
