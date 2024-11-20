@@ -13,6 +13,7 @@ import globeBackgroundDark from '@/assets/night-sky.jpg';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import { PAGE_SIZE } from '@/components/gridViewComponents/cityGrid';
+import BeatLoader from 'react-spinners/BeatLoader';
 
 type GlobeCountry = {
   name: string;
@@ -141,7 +142,15 @@ const GlobePage = () => {
 
     return minAltitude + (Math.min(distance, maxDistance) / maxDistance) * (maxAltitude - minAltitude);
   };
-  if (userStatus === 'pending') return <>Loading</>;
+
+  if (userStatus === 'pending') {
+    return (
+      <article className="flex flex-col h-screen w-full overflow-hidden items-center justify-center">
+        Getting things ready...
+        {<BeatLoader />}
+      </article>
+    );
+  }
 
   return (
     <article className="flex flex-col h-screen w-full overflow-hidden">
