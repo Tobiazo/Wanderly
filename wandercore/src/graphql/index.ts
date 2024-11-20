@@ -5,7 +5,7 @@ import { getContinents } from "./continent/queries";
 import { getCommentsByCityId } from "./comment/queries";
 import { getUser } from "./user/queries";
 import { userLogin, userLogout, userSignUp } from "./session/mutations";
-import { updateWantToVisit } from "./user/mutations";
+import { updateVisitedCities, updateWantToVisit } from "./user/mutations";
 import {
   createComment,
   deleteComment,
@@ -31,7 +31,7 @@ export const Mutation = new GraphQLObjectType({
     login: userLogin,
     signup: userSignUp,
     logout: userLogout,
-    updateVisitedCity: updateWantToVisit,
+    updateVisitedCity: updateVisitedCities,
     updateWantToVisitCity: updateWantToVisit,
     createComment: createComment,
     deleteComment: deleteComment,
