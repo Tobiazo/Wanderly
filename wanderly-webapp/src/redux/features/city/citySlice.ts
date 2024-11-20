@@ -158,7 +158,7 @@ const citySlice = createSlice({
       })
       .addCase(fetchAllCities.fulfilled, (state, action) => {
         state.status = 'idle';
-        state.cities.push(...(<[]>action.payload.data.cities));
+        state.cities.push(...(<[]>action.payload.data.cities.cities));
       })
       .addCase(fetchAllCities.rejected, (state, action) => {
         state.status = 'failed';
