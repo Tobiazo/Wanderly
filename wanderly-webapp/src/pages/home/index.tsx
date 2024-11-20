@@ -27,6 +27,7 @@ function App() {
       <div className="bg-transparent dark:bg-black/40 absolute inset-0 w-full h-full">
         {images.map((image, idx) => (
           <img
+            key={image}
             src={image}
             alt={`A scenic view of ${textArray[bgIndex]}`}
             className={cn(
