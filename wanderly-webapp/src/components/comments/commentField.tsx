@@ -1,68 +1,120 @@
-import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Form, FormField, FormItem, FormLabel, FormControl, FormDescription, FormMessage } from '@/components/ui/form';
 import { useAppDispatch } from '@/redux/hooks';
-import { createCommentThunk } from '@/redux/features/comment/commentSlice';
+import { createCommentThunk, updateCommentThunk } from '@/redux/features/comment/commentSlice';
 import { Star } from 'lucide-react';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { cn } from '@/lib/utils';
+import { Textarea } from '@/components/ui/textarea';
 
 interface CommentInputProps {
   cityName: string;
+  review?: {
+    rating: number;
+    description: string;
+    handleEditToggle: () => void;
+  };
 }
 
-export function CommentInput({ cityName }: CommentInputProps) {
-  const [description, setDescription] = useState<string>('');
-  const [rating, setRating] = useState<number>(0);
+const formSchema = z.object({
+  rating: z
+    .number()
+    .min(1, {
+      message: 'You have to give a rating between 1 and 5',
+    })
+    .max(5, {
+      message: 'You have to give a rating between 1 and 5',
+    }),
+  description: z.string(),
+});
 
+export function CommentInput({ cityName, review }: CommentInputProps) {
   const dispatch = useAppDispatch();
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      rating: review?.rating ?? 0,
+      description: review?.description ?? '',
+    },
+  });
 
-  const handleSubmit = (event: React.FormEvent) => {
-    event.preventDefault();
-    if (rating < 0 || rating > 5) return;
-    dispatch(createCommentThunk({ description, rating, cityName }));
-    setDescription('');
-    setRating(0);
-  };
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    const submitValues = { cityName, ...values };
+    if (review) {
+      dispatch(updateCommentThunk(submitValues));
+      review.handleEditToggle();
+    } else {
+      dispatch(createCommentThunk(submitValues));
+    }
+  }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="space-y-4 rounded-lg border bg-card text-card-foreground shadow-sm p-4 w-4/5 md:w-1/2 lg:w-1/2 dark:border-white"
-    >
-      <section>
-        <Label>Rating</Label>
-        <div className="flex space-x-1">
-          {[1, 2, 3, 4, 5].map((star) => (
-            <label key={star}>
-              <input
-                type="radio"
-                name="rating"
-                aria-label="rating"
-                value={star}
-                className="hidden"
-                onChange={() => setRating(star)}
-              />
-              <Star
-                className={`cursor-pointer ${rating >= star ? 'text-yellow-500' : 'text-gray-300'}`}
-                size={24}
-                fill={rating >= star ? 'currentColor' : 'none'}
-              />
-            </label>
-          ))}
-        </div>
-      </section>
-      <section>
-        <Label htmlFor="description">Review</Label>
-        <Input
-          id="description"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          required
-          className="border dark:border-white"
-          placeholder="Enter your review"
-        />
-      </section>
-      <Button type="submit">Submit</Button>
-    </form>
+    <Card className="dark:border-white">
+      <CardHeader>
+        <CardTitle>Review of {cityName}</CardTitle>
+        <CardDescription className="sr-only">
+          {review ? <>Update your review of {cityName}</> : <>Leave a review for {cityName}</>}
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+            <FormField
+              control={form.control}
+              name="rating"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Rating</FormLabel>
+                  <FormControl>
+                    <RadioGroup
+                      className="flex gap-1"
+                      onValueChange={(value) => field.onChange(Number(value))}
+                      defaultValue={String(field.value)}
+                    >
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <FormControl key={star}>
+                          <Label>
+                            <RadioGroupItem value={String(star)} className="hidden" />
+                            <Star
+                              className={cn(
+                                'cursor-pointer',
+                                form.getValues().rating >= star ? 'text-yellow-500' : 'text-gray-300',
+                              )}
+                              size={24}
+                              fill={form.getValues().rating >= star ? 'currentColor' : 'none'}
+                            />
+                          </Label>
+                        </FormControl>
+                      ))}
+                    </RadioGroup>
+                  </FormControl>
+                  <FormDescription className="sr-only">This is your rating of {cityName}.</FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="description"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Review</FormLabel>
+                  <FormControl>
+                    <Textarea className="resize-none" placeholder="Enter your review" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <Button type="submit">Submit</Button>
+          </form>
+        </Form>
+      </CardContent>
+    </Card>
   );
 }
