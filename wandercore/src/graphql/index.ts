@@ -1,5 +1,5 @@
 import { GraphQLObjectType, GraphQLSchema } from "graphql";
-import { getCities, getCity, getCityAmount } from "./city/queries";
+import { getCities, getCity } from "./city/queries";
 import { getCountries } from "./country/queries";
 import { getContinents } from "./continent/queries";
 import { getCommentsByCityId } from "./comment/queries";
@@ -19,7 +19,6 @@ export const RootQuery = new GraphQLObjectType({
     countries: getCountries,
     cities: getCities,
     city: getCity,
-    cityAmount: getCityAmount,
     comments: getCommentsByCityId,
     user: getUser,
   },

@@ -3,6 +3,7 @@ import {
   GraphQLInt,
   GraphQLList,
   GraphQLNonNull,
+  GraphQLObjectType,
   GraphQLString,
 } from "graphql";
 import { CityType } from "./type";
@@ -23,8 +24,34 @@ interface GetCitiesArgs {
   take?: number;
 }
 
+const FiltersType = new GraphQLObjectType({
+  name: "Filters",
+  fields: {
+    continents: {
+      type: new GraphQLList(
+        new GraphQLObjectType({
+          name: "ContinentInfo",
+          fields: {
+            continentId: { type: GraphQLString },
+            count: { type: GraphQLInt },
+          },
+        }),
+      ),
+    },
+  },
+});
+
+const CitiesResponseType = new GraphQLObjectType({
+  name: "CitiesResponse",
+  fields: {
+    amount: { type: GraphQLInt },
+    filters: { type: FiltersType },
+    cities: { type: new GraphQLList(CityType) },
+  },
+});
+
 export const getCities = {
-  type: new GraphQLList(CityType),
+  type: CitiesResponseType,
   args: {
     name: { type: GraphQLString },
     latitude: { type: GraphQLFloat },
@@ -46,14 +73,15 @@ export const getCities = {
       longitude,
       inhabitants,
       description,
-      continentId,
       countryName,
       countryId,
+      continentId,
       searchTerm,
       skip,
       take,
       orderBy,
     } = args;
+
     const filter = {
       ...(name && { name: { contains: name } }),
       ...(latitude && { latitude }),
@@ -81,7 +109,13 @@ export const getCities = {
     const queryOptions: any = {
       where: filter,
       include: {
-        country: true,
+        country: {
+          select: {
+            name: true,
+            isocode: true,
+            continentId: true,
+          },
+        },
       },
       skip: skip || 0,
       take: take || 12,
@@ -99,7 +133,54 @@ export const getCities = {
       };
     }
 
-    return await prisma.city.findMany(queryOptions);
+    const cities = await prisma.city.findMany(queryOptions);
+
+    const filterForFilters = {
+      ...(searchTerm && {
+        OR: [
+          { name: { contains: searchTerm } },
+          { country: { name: { contains: searchTerm } } },
+          { description: { contains: searchTerm } },
+        ],
+      }),
+    };
+
+    const allCitiesForFilters = await prisma.city.findMany({
+      where: filterForFilters,
+      include: {
+        country: {
+          select: {
+            continentId: true,
+          },
+        },
+      },
+    });
+
+    const amount = allCitiesForFilters.length;
+
+    const continentCounts: Record<string, number> = allCitiesForFilters.reduce(
+      (acc, city) => {
+        const continent = city.country?.continentId;
+        if (continent) {
+          acc[continent] = (acc[continent] || 0) + 1;
+        }
+        return acc;
+      },
+      {} as Record<string, number>,
+    );
+
+    const continents = Object.keys(continentCounts).map((continent) => ({
+      continentId: continent,
+      count: continentCounts[continent],
+    }));
+
+    return {
+      amount,
+      filters: {
+        continents,
+      },
+      cities,
+    };
   },
 };
 
@@ -121,38 +202,5 @@ export const getCity = {
       throw new Error("City not found");
     }
     return city;
-  },
-};
-
-export const getCityAmount = {
-  type: GraphQLInt,
-  args: {
-    continentId: { type: GraphQLString },
-    searchTerm: { type: GraphQLString },
-  },
-  resolve: async (
-    _: unknown,
-    args: { continentId: string; searchTerm: string },
-  ) => {
-    const { continentId, searchTerm } = args;
-    const filter = {
-      ...(continentId
-        ? {
-            country: {
-              continentId: continentId ?? undefined,
-            },
-          }
-        : {}),
-      ...(searchTerm && {
-        OR: [
-          { name: { contains: searchTerm } },
-          { description: { contains: searchTerm } },
-        ],
-      }),
-    };
-
-    return await prisma.city.count({
-      where: filter,
-    });
   },
 };

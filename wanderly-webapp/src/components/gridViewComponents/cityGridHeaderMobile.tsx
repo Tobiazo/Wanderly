@@ -21,6 +21,8 @@ import {
   DrawerTrigger,
 } from '@/components/ui/drawer';
 import { Continent } from '@/types/continent';
+import { useAppSelector } from '@/redux/hooks';
+import { selectAllowedQueryFilters } from '@/redux/features/city/citySlice';
 
 interface CityGridHeaderMobileProps {
   setSortOrder: (value: 'asc' | 'desc' | 'population-asc' | 'population-desc') => void;
@@ -39,6 +41,7 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
   applyFilter,
   continents,
 }) => {
+  const allowedFilters = useAppSelector(selectAllowedQueryFilters);
   return (
     <section className="flex flex-row items-center space-x-2 w-3/4 my-2" data-testid="mobile-header">
       <Drawer>
@@ -87,8 +90,13 @@ const CityGridHeaderMobile: React.FC<CityGridHeaderMobileProps> = ({
                 <SelectGroup>
                   <SelectItem value="none">All Continents</SelectItem>
                   {continents.map((continent) => (
-                    <SelectItem key={continent.name} value={continent.name}>
-                      {continent.name}
+                    <SelectItem
+                      key={continent.name}
+                      value={continent.name}
+                      disabled={!allowedFilters.continents?.map((e) => e.continentId).includes(continent.name)}
+                    >
+                      {continent.name} (
+                      {allowedFilters.continents?.find((e) => e.continentId === continent.name)?.count ?? 0})
                     </SelectItem>
                   ))}
                 </SelectGroup>

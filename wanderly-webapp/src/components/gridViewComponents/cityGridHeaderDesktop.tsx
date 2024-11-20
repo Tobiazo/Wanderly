@@ -7,6 +7,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { selectAllowedQueryFilters } from '@/redux/features/city/citySlice';
+import { useAppSelector } from '@/redux/hooks';
 import { Continent } from '@/types/continent';
 import { useEffect } from 'react';
 
@@ -28,6 +30,7 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
   useEffect(() => {
     applyFilter();
   }, [applyFilter]);
+  const allowedFilters = useAppSelector(selectAllowedQueryFilters);
 
   return (
     <section className="flex items-center" data-testid="desktop-header">
@@ -41,8 +44,13 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
           <SelectGroup>
             <SelectItem value="none">All Continents</SelectItem>
             {continents.map((continent) => (
-              <SelectItem key={continent.name} value={continent.name}>
-                {continent.name}
+              <SelectItem
+                key={continent.name}
+                value={continent.name}
+                disabled={!allowedFilters.continents?.map((e) => e.continentId).includes(continent.name)}
+              >
+                {continent.name} ({allowedFilters.continents?.find((e) => e.continentId === continent.name)?.count ?? 0}
+                )
               </SelectItem>
             ))}
           </SelectGroup>
