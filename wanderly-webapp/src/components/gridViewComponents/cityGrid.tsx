@@ -101,9 +101,11 @@ const CityGrid = () => {
       }),
     );
   }, 25);
-  {
-    /*This looks a little weird but solves the race condition and double dispatch */
-  }
+
+  useEffect(() => {
+    debouncedApplyFilter.cancel();
+    debouncedApplyFilter();
+  }, [continentFilter, sortOrder, searchTerm, debouncedApplyFilter]);
 
   return (
     <article className="flex flex-col w-full items-center min-h-screen">
