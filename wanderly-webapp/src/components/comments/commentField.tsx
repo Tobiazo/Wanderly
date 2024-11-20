@@ -71,11 +71,15 @@ export function CommentInput({ cityName, review }: CommentInputProps) {
                 <FormItem>
                   <FormLabel>Rating</FormLabel>
                   <FormControl>
-                    <RadioGroup className="flex gap-1" onValueChange={field.onChange} defaultValue={field.value}>
+                    <RadioGroup
+                      className="flex gap-1"
+                      onValueChange={(value) => field.onChange(Number(value))}
+                      defaultValue={String(field.value)}
+                    >
                       {[1, 2, 3, 4, 5].map((star) => (
                         <FormControl key={star}>
                           <Label>
-                            <RadioGroupItem value={star} className="hidden" />
+                            <RadioGroupItem value={String(star)} className="hidden" />
                             <Star
                               className={cn(
                                 'cursor-pointer',
