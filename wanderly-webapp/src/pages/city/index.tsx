@@ -69,91 +69,93 @@ const DestinationPage = () => {
     }
   }, [dispatch, commentsStatus, cityName]);
 
-  if (!city || !cityName) {
+  if (cityStatus === 'failed') {
     return <Navigate to="/project2/404/404" replace />;
   }
 
   return (
-    <article className="min-h-screen flex flex-col gap-8">
-      <section className="absolute inset-0 w-full h-[300px] bg-black/30">
-        <img
-          src={city?.image}
-          alt={'The scenery of' + cityName}
-          className="w-full relative -z-10 h-[300px] object-cover"
-        />
-      </section>
+    city && (
+      <article className="min-h-screen flex flex-col gap-8">
+        <section className="absolute inset-0 w-full h-[300px] bg-black/30">
+          <img
+            src={city?.image}
+            alt={'The scenery of' + cityName}
+            className="w-full relative -z-10 h-[300px] object-cover"
+          />
+        </section>
 
-      <section className="flex flex-col items-center gap-2 mt-80">
-        <h1 className="font-bold text-3xl">{cityName}</h1>
-        {isLoggedIn && (
-          <section className="flex gap-2">
-            <Button className="w-40" onClick={handleVisitedButton}>
-              {visited ? <FlagOff className="mr-4" /> : <Flag className="mr-2" />}
-              Visited
-            </Button>
-            <Button className="w-40" onClick={handleWantToVisitButton}>
-              <Heart className={cn('mr-4', wantsToVisit && 'fill-white dark:fill-black')} />
-              Want to visit
-            </Button>
-          </section>
-        )}
-      </section>
+        <section className="flex flex-col items-center gap-2 mt-80">
+          <h1 className="font-bold text-3xl">{cityName}</h1>
+          {isLoggedIn && (
+            <section className="flex gap-2">
+              <Button className="w-40" onClick={handleVisitedButton}>
+                {visited ? <FlagOff className="mr-4" /> : <Flag className="mr-2" />}
+                Visited
+              </Button>
+              <Button className="w-40" onClick={handleWantToVisitButton}>
+                <Heart className={cn('mr-4', wantsToVisit && 'fill-white dark:fill-black')} />
+                Want to visit
+              </Button>
+            </section>
+          )}
+        </section>
 
-      <Separator className="w-11/12 mx-auto my-4 bg-gray-200 dark:bg-white" />
+        <Separator className="w-11/12 mx-auto my-4 bg-gray-200 dark:bg-white" />
 
-      <Card className="border-none shadow-none w-11/12 mx-auto">
-        <CardHeader>
-          <CardTitle>Facts</CardTitle>
-          <CardDescription className="sr-only">Different fun facts about {cityName}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ul className="flex flex-col gap-4">
-            <li className="flex gap-2">
-              <Pin />
-              Latitude: {city?.latitude}
-            </li>
-            <li className="flex gap-2">
-              <Pin />
-              Longitude: {city?.longitude}
-            </li>
-            <li className="flex gap-2">
-              <Pin />
-              Country: {city?.country.name}
-            </li>
-          </ul>
-        </CardContent>
-      </Card>
+        <Card className="border-none shadow-none w-11/12 mx-auto">
+          <CardHeader>
+            <CardTitle>Facts</CardTitle>
+            <CardDescription className="sr-only">Different fun facts about {cityName}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ul className="flex flex-col gap-4">
+              <li className="flex gap-2">
+                <Pin />
+                Latitude: {city?.latitude}
+              </li>
+              <li className="flex gap-2">
+                <Pin />
+                Longitude: {city?.longitude}
+              </li>
+              <li className="flex gap-2">
+                <Pin />
+                Country: {city?.country.name}
+              </li>
+            </ul>
+          </CardContent>
+        </Card>
 
-      <Separator className="w-11/12 mx-auto my-4 bg-gray-200 dark:bg-white" />
+        <Separator className="w-11/12 mx-auto my-4 bg-gray-200 dark:bg-white" />
 
-      <Card className="border-none shadow-none w-11/12 mx-auto">
-        <CardHeader>
-          <CardTitle>About {cityName}</CardTitle>
-          <CardDescription className="sr-only">A short description of {cityName}.</CardDescription>
-        </CardHeader>
-        <CardContent>{city.description}</CardContent>
-      </Card>
+        <Card className="border-none shadow-none w-11/12 mx-auto">
+          <CardHeader>
+            <CardTitle>About {cityName}</CardTitle>
+            <CardDescription className="sr-only">A short description of {cityName}.</CardDescription>
+          </CardHeader>
+          <CardContent>{city.description}</CardContent>
+        </Card>
 
-      <Separator className="w-11/12 mx-auto my-4 bg-gray-200 dark:bg-white" />
+        <Separator className="w-11/12 mx-auto my-4 bg-gray-200 dark:bg-white" />
 
-      <section className="flex flex-col gap-4 mx-auto w-4/5 mb-4">
-        {!user ? (
-          <p className="text-center text-gray-500">You need to be logged in to leave a review!</p>
-        ) : (
-          !comments.some((c) => c.user.username === user?.username) && <CommentInput cityName={cityName ?? ''} />
-        )}
+        <section className="flex flex-col gap-4 mx-auto w-4/5 mb-4">
+          {!user ? (
+            <p className="text-center text-gray-500">You need to be logged in to leave a review!</p>
+          ) : (
+            !comments.some((c) => c.user.username === user?.username) && <CommentInput cityName={cityName ?? ''} />
+          )}
 
-        {comments.length === 0 && cityStatus === 'success' ? (
-          <>
-            <Separator className="w-11/12 mx-auto my-4" />
-            <p className="text-center text-gray-500">No comments to show</p>
-          </>
-        ) : (
-          comments.map((comment) => <CommentDisplay key={comment.id} comment={comment} />)
-        )}
-        {commentsStatus === 'pending' && Array.from({ length: 2 }).map((_, i) => <CommentDisplaySkeleton key={i} />)}
-      </section>
-    </article>
+          {comments.length === 0 && cityStatus === 'success' ? (
+            <>
+              <Separator className="w-11/12 mx-auto my-4" />
+              <p className="text-center text-gray-500">No comments to show</p>
+            </>
+          ) : (
+            comments.map((comment) => <CommentDisplay key={comment.id} comment={comment} />)
+          )}
+          {commentsStatus === 'pending' && Array.from({ length: 2 }).map((_, i) => <CommentDisplaySkeleton key={i} />)}
+        </section>
+      </article>
+    )
   );
 };
 
