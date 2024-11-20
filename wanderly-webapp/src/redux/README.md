@@ -62,3 +62,12 @@ We did not utilize createAdapter in creating the slices. This could have been do
 ### **Multiple status messages for a slice/action**
 
 We only have one status for each slice with the exception of comments. It is possible to have a more granular status system where each action has its' own status message, or a status message on a per-action-dispatch basis. Again, we felt the overhead was not worth it for this project but it is something that was considered. This could be implemented on the ThunkState interface for re-usable code.
+
+### **Debugging**
+
+If you are interested in seeing how the state behaves and changes, we recommend [redux devtools]("https://chromewebstore.google.com/detail/redux-devtools/lmhkpmbekcpmknklioeibfkpmmfibljd).
+You can also do a playback of different states, to see how the site looks at different states.
+
+Here is an example while loading, to see skeleton components:
+
+![Skeleton components loading](skeleton.gif)

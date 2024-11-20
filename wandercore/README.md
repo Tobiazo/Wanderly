@@ -89,6 +89,100 @@ Looking at our mutations, we have a login, logout and signup mutation. The login
 
 This authentiaction process also alows us to verify the user both on the frontend and in the backend, only allowing certain mutations if you are logged in.
 
+## GraphQL Query Types
+
+Underneath you can see a list of the different types we are using in our backend.
+
+### CityType
+
+The `CityType` defines the structure of a `City` object in the GraphQL schema.
+
+### Fields on CityType
+
+- `name` (String): The name of the city.
+- `latitude` (Float): The latitude coordinate of the city.
+- `longitude` (Float): The longitude coordinate of the city.
+- `inhabitants` (Int): The number of inhabitants in the city.
+- `description` (String): A brief description of the city.
+- `image` (String): Url of image.
+- `countryId` (String): The ID of the country the city belongs to.
+- `country` (CountryType): The country object associated with the city. Resolved via the `countryId`.
+- `continent` (ContinentType): The continent object associated with the city, resolved through the city’s country.
+- `usersVisitedCity`(User[]): A one-to-many relationship where multiple users can indicat if they want to visit the city
+- ´usersWantToVisit´: A one-to-many relationship where multiple users can indicate they want to visit the city.
+- `comments` ([CommentType]): A list of comments associated with the city.
+
+---
+
+### ContinentType
+
+The `ContinentType` defines the structure of a Continent object in the GraphQL schema. It represents a continent and includes fields that provide the continent's name and a list of associated countries.
+
+### Fields on ContinentType
+
+- `name` (String): The name of the continent.
+- `countries` ([CountryType]): A list of countries within the continent. This is resolved by fetching countries where the continentId matches the name of the continent.
+
+---
+
+### CountryType
+
+The `CountryType` defines the structure of a `Country` object in the GraphQL schema.
+
+### Fields on CountryType
+
+- `name` (String): The name of the country.
+- `isocode` (String): The ISO code of the country.
+- `continentId` (String): The ID of the continent the country belongs to.
+- `continent` (ContinentType): The continent object associated with the country, resolved through continentId.
+- `cities` ([CityType]): A list of cities that are within the country. Resolved by matching the countryId of each city to the name of the country.
+
+---
+
+### SessionType
+
+The `SessionType` defines the structure of a `Session` object in the GraphQL schema, representing a user's login session.
+
+#### Fields on SessionType
+
+- `id` (String): The unique identifier for the session.
+- `userId` (String): The ID of the user associated with the session.
+- `expiresAt` (String): The timestamp when the session expires.
+- `user` (UserType): The user associated with the session, resolved via userId.
+
+---
+
+### UserType
+
+The `UserType` defines the structure of a `User` object in the GraphQL schema, representing a user with details about their cities and sessions.
+
+#### Fields on UserType
+
+- `username` (String): The username of the user.
+- `id` (String): The unique identifier for the user.
+- `visitedCity` ([CityType]): A list of cities that the user has visited.
+- `wantToVisitCity` ([CityType]): A list of cities that the user wants to visit.
+- `session` ([SessionType]): A list of sessions associated with the user.
+- `comments` ([CommentType]): A list of comments associated with the city.
+
+---
+
+### CommentType
+
+The `CommentType` defines the structure of a comment in the GraphQL schema. It represents feedback left by users about specific cities.
+
+#### Fields on CommentType
+
+- `id` (Int): The unique identifier for the comment.
+- `description` (String): The content of the comment.
+- `rating` (Int): The rating provided by the user (e.g., on a scale from 1 to 5).
+- `userId` (String): The ID of the user who wrote the comment.
+- `cityId` (String): The ID of the city the comment is associated with.
+- `city` (CityType): The city object related to the comment.
+- `user` (UserType): The user object related to the comment.
+
+---
+
 ## GraphQL Query Specification
 
 GraphQL only uses one endpoint, /graphql.
@@ -110,12 +204,14 @@ query {
     username
     visitedCity {
       name
+      image
       country {
         name
       }
     }
     wantToVisitCity {
       name
+      image
       country {
         name
       }
@@ -134,6 +230,7 @@ query {
       "visitedCity": [
         {
           "name": "Paris",
+          "image": "/source/to/image",
           "country": {
             "name": "France"
           }
@@ -142,6 +239,7 @@ query {
       "wantToVisitCity": [
         {
           "name": "Tokyo",
+          "image": "http://source.to.image",
           "country": {
             "name": "Japan"
           }
@@ -210,9 +308,11 @@ query {
 
 ### `cities`
 
-Returns CityType [ ]
+Returns CityType[]
 
 The `cities` query allows you to retrieve a list of cities with optional filtering parameters. You can search cities based on name, geographical data, population, and other attributes.
+
+The _search term_ filters on all the city name, country name and city description. We find this to be the most natural and useful for the user, as it gives the user the most flexibility. If you where to search for beer, Munich would be a result. In this way it is possible to search for personal interests and get results based on these. We find this flexibilty more useful, than it hurts evven though it can create some unexpecteed results. For instance giving Sao Paulo as a result for searching for cape. This happens die to the fact that the description conatins lands**cape**. We do however find the pros to be grater than the cons.
 
 #### Arguments
 
@@ -220,11 +320,13 @@ The `cities` query allows you to retrieve a list of cities with optional filteri
 - `latitude` (Float): Optional. Filter cities by their exact latitude.
 - `longitude` (Float): Optional. Filter cities by their exact longitude.
 - `inhabitants` (Int): Optional. Filter cities by the exact number of inhabitants.
-- `minInhabitants` (Int): Optional. Filter cities with a minimum number of inhabitants.
-- `maxInhabitants` (Int): Optional. Filter cities with a maximum number of inhabitants.
 - `description` (String): Optional. Filter cities by description. Uses partial match (case insensitive).
 - `countryId` (String): Optional. Filter cities by the country they belong to.
 - `continentId` (String): Optional. Filter cities by the continent they are located in (via country relationship).
+- `searchTerm` (String): Optional. Filter cities by a search term. Filters on cityname, countryname and citydescription.
+- `orderBy` (String): Optional. Defaults to ascending. Order your query based on A-Z or population.
+- `skip` (Int): Optional. Skips the amount of already queried data in order to avoid unnecessary refetching.
+- `take` (Int): Optional. Defaults to 12. Represents the max size of the response.
 
 #### Example Query With Arguments
 
@@ -375,13 +477,13 @@ query{
 
 Allows a user to add a comment about a specific city.
 
-#### Arguments
+#### Arguments for creating comments
 
 - `description` (String, required): The content of the comment.
 - `rating` (Int, required): The rating of the city (e.g., on a scale from 1 to 5).
 - `cityName` (String, required): The name of the city to which the comment belongs.
 
-#### Example Mutation
+#### Example mutation for createComment
 
 ```graphql
 mutation {
@@ -409,13 +511,13 @@ mutation {
 
 Allows a user to update an existing comment. The user must own the comment to update it.
 
-#### Arguments
+#### Arguments for updating comment
 
 - `commentId` (Int, required): The unique ID of the comment to be updated.
 - `description` (String, optional): The new content of the comment.
 - `rating` (Int, optional): The new rating of the city.
 
-#### Example Mutation
+#### Example mutation for updateComment
 
 ```graphql
 mutation {
@@ -443,11 +545,11 @@ mutation {
 
 Allows a user to delete an existing comment. The user must own the comment to delete it.
 
-#### Arguments
+#### Arguments for deleting a comment
 
 - `commentId` (Int, required): The unique ID of the comment to be deleted.
 
-#### Example Mutation
+#### Example mutation for deleteComment
 
 ```graphql
 mutation {
@@ -459,7 +561,7 @@ mutation {
 
 Allows a user to update the list of cities they have visited. This toggles a city in the user's visited list.
 
-#### Arguments
+#### Argument for updating visited citites
 
 - `visitedCityName` (String, required): The name of the city to add or remove from the visited list.
 
@@ -482,11 +584,11 @@ mutation {
 
 Allows a user to update the list of cities they want to visit. This toggles a city in the user's "want to visit" list.
 
-#### Arguments
+#### Argument for updating your wishlist
 
 - `wantToVisitCityName` (String, required): The name of the city to add or remove from the "want to visit" list.
 
-#### Example Mutation
+#### Example mutation for updateWantToVisitCity
 
 ```graphql
 mutation {
@@ -503,14 +605,14 @@ mutation {
 
 ### `login`
 
-Logs in a user using their username and password. If the user doesn't exist, this mutation throws an error (based on updated behavior).
+Logs in a user using their username and password. If the user doesn't exist, this mutation throws an error (based on updated behavior). However, for your ease, the login muataion and signup mutation has been merged to make the signin process as fast and easy as possible. See the [authentication section](#authentication) for more information.
 
-#### Arguments
+#### Arguments for logging in
 
 - `username` (String, required): The username of the user.
 - `password` (String, required): The password of the user.
 
-#### Example Mutation
+#### Example mutation for login
 
 ```graphql
 mutation {
@@ -518,9 +620,11 @@ mutation {
     username
     visitedCity {
       name
+      image
     }
     wantToVisitCity {
       name
+      image
     }
   }
 }
@@ -532,12 +636,12 @@ mutation {
 
 Creates a new user account with a username and password.
 
-#### Arguments
+#### Arguments for siging up
 
 - `username` (String, required): The desired username of the user.
 - `password` (String, required): The desired password of the user.
 
-#### Example Mutation
+#### Example mutation for signup
 
 ```graphql
 mutation {
@@ -559,104 +663,10 @@ mutation {
 
 Logs out the current user by invalidating their session.
 
-#### Example Mutation
+#### Example mutation for logout
 
 ```graphql
 mutation {
   logout
 }
 ```
-
-## Types
-
-Underneath you can see a list of some of the different types we are using in our backend.
-
-### CityType
-
-The `CityType` defines the structure of a `City` object in the GraphQL schema.
-
-### Fields on CityType
-
-- `name` (String): The name of the city.
-- `latitude` (Float): The latitude coordinate of the city.
-- `longitude` (Float): The longitude coordinate of the city.
-- `inhabitants` (Int): The number of inhabitants in the city.
-- `description` (String): A brief description of the city.
-- `image` (String): Url of image.
-- `countryId` (String): The ID of the country the city belongs to.
-- `country` (CountryType): The country object associated with the city. Resolved via the `countryId`.
-- `continent` (ContinentType): The continent object associated with the city, resolved through the city’s country.
-- `usersVisitedCity`(User[]): A one-to-many relationship where multiple users can indicat if they want to visit the city
-- ´usersWantToVisit´: A one-to-many relationship where multiple users can indicate they want to visit the city.
-- `comments` ([CommentType]): A list of comments associated with the city.
-
----
-
-### ContinentType
-
-The `ContinentType` defines the structure of a Continent object in the GraphQL schema. It represents a continent and includes fields that provide the continent's name and a list of associated countries.
-
-### Fields on ContinentType
-
-- `name` (String): The name of the continent.
-- `countries` ([CountryType]): A list of countries within the continent. This is resolved by fetching countries where the continentId matches the name of the continent.
-
----
-
-### CountryType
-
-The `CountryType` defines the structure of a `Country` object in the GraphQL schema.
-
-### Fields on CountryType
-
-- `name` (String): The name of the country.
-- `isocode` (String): The ISO code of the country.
-- `continentId` (String): The ID of the continent the country belongs to.
-- `continent` (ContinentType): The continent object associated with the country, resolved through continentId.
-- `cities` ([CityType]): A list of cities that are within the country. Resolved by matching the countryId of each city to the name of the country.
-
----
-
-### SessionType
-
-The `SessionType` defines the structure of a `Session` object in the GraphQL schema, representing a user's login session.
-
-#### Fields on SessionType
-
-- `id` (String): The unique identifier for the session.
-- `userId` (String): The ID of the user associated with the session.
-- `expiresAt` (String): The timestamp when the session expires.
-- `user` (UserType): The user associated with the session, resolved via userId.
-
----
-
-### UserType
-
-The `UserType` defines the structure of a `User` object in the GraphQL schema, representing a user with details about their cities and sessions.
-
-#### Fields on UserType
-
-- `username` (String): The username of the user.
-- `id` (String): The unique identifier for the user.
-- `visitedCity` ([CityType]): A list of cities that the user has visited.
-- `wantToVisitCity` ([CityType]): A list of cities that the user wants to visit.
-- `session` ([SessionType]): A list of sessions associated with the user.
-- `comments` ([CommentType]): A list of comments associated with the city.
-
----
-
-### CommentType
-
-The `CommentType` defines the structure of a comment in the GraphQL schema. It represents feedback left by users about specific cities.
-
-#### Fields on CommentType
-
-- `id` (Int): The unique identifier for the comment.
-- `description` (String): The content of the comment.
-- `rating` (Int): The rating provided by the user (e.g., on a scale from 1 to 5).
-- `userId` (String): The ID of the user who wrote the comment.
-- `cityId` (String): The ID of the city the comment is associated with.
-- `city` (CityType): The city object related to the comment.
-- `user` (UserType): The user object related to the comment.
-
----

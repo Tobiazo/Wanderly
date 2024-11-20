@@ -1,7 +1,7 @@
-import { GraphQLNonNull, GraphQLString } from 'graphql';
-import { UserType } from '../user/type';
-import { Request } from 'express';
-import { prisma } from '@/db';
+import { GraphQLNonNull, GraphQLString } from "graphql";
+import { UserType } from "../user/type";
+import { Request } from "express";
+import { prisma } from "@/db";
 
 export const updateVisitedCities = {
   type: UserType,
@@ -11,13 +11,13 @@ export const updateVisitedCities = {
   resolve: async (
     _: unknown,
     args: { visitedCityName: string },
-    context: { req: Request }
+    context: { req: Request },
   ) => {
     const { visitedCityName } = args;
     const { req } = context;
 
     if (!req.cookies.auth_session) {
-      throw new Error('Cannot change preference when you are not logged in');
+      throw new Error("Cannot change preference when you are not logged in");
     }
 
     let user = await prisma.user.findFirst({
@@ -35,7 +35,7 @@ export const updateVisitedCities = {
     });
 
     if (!user) {
-      throw new Error('User not found or not authenticated');
+      throw new Error("User not found or not authenticated");
     }
 
     const userWithCity = await prisma.user.findUnique({
@@ -49,7 +49,7 @@ export const updateVisitedCities = {
     });
 
     if (!userWithCity) {
-      throw new Error('User not found or the city does not exist');
+      throw new Error("User not found or the city does not exist");
     }
 
     user = await prisma.user.update({
@@ -77,13 +77,13 @@ export const updateWantToVisit = {
   resolve: async (
     _: unknown,
     args: { wantToVisitCityName: string },
-    context: { req: Request }
+    context: { req: Request },
   ) => {
     const { wantToVisitCityName } = args;
     const { req } = context;
 
     if (!req.cookies.auth_session) {
-      throw new Error('Cannot change preference when you are not logged in');
+      throw new Error("Cannot change preference when you are not logged in");
     }
 
     let user = await prisma.user.findFirst({
@@ -101,7 +101,7 @@ export const updateWantToVisit = {
     });
 
     if (!user) {
-      throw new Error('User not found or not authenticated');
+      throw new Error("User not found or not authenticated");
     }
 
     const userWithCity = await prisma.user.findUnique({
@@ -115,7 +115,7 @@ export const updateWantToVisit = {
     });
 
     if (!userWithCity) {
-      throw new Error('User not found or the city does not exist');
+      throw new Error("User not found or the city does not exist");
     }
 
     user = await prisma.user.update({

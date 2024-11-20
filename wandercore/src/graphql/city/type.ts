@@ -4,13 +4,13 @@ import {
   GraphQLFloat,
   GraphQLInt,
   GraphQLList,
-} from 'graphql';
-import { CountryType } from '../country/type';
-import { prisma } from '@/db';
-import { CommentType } from '../comment/type';
+} from "graphql";
+import { CountryType } from "../country/type";
+import { prisma } from "@/db";
+import { CommentType } from "../comment/type";
 
 export const CityType: GraphQLObjectType = new GraphQLObjectType({
-  name: 'City',
+  name: "City",
   fields: () => ({
     name: { type: GraphQLString },
     latitude: { type: GraphQLFloat },

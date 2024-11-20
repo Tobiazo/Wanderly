@@ -4,9 +4,9 @@ import {
   GraphQLList,
   GraphQLNonNull,
   GraphQLString,
-} from 'graphql';
-import { CityType } from './type';
-import { prisma } from '@/db';
+} from "graphql";
+import { CityType } from "./type";
+import { prisma } from "@/db";
 
 interface GetCitiesArgs {
   name?: string;
@@ -87,15 +87,15 @@ export const getCities = {
       take: take || 12,
     };
 
-    if (orderBy === 'asc' || orderBy === 'desc') {
+    if (orderBy === "asc" || orderBy === "desc") {
       queryOptions.orderBy = {
         name: orderBy,
       };
     }
 
-    if (orderBy === 'population-asc' || orderBy === 'population-desc') {
+    if (orderBy === "population-asc" || orderBy === "population-desc") {
       queryOptions.orderBy = {
-        inhabitants: orderBy === 'population-asc' ? 'asc' : 'desc',
+        inhabitants: orderBy === "population-asc" ? "asc" : "desc",
       };
     }
 
@@ -118,7 +118,7 @@ export const getCity = {
     });
 
     if (!city) {
-      throw new Error('City not found');
+      throw new Error("City not found");
     }
     return city;
   },
@@ -132,7 +132,7 @@ export const getCityAmount = {
   },
   resolve: async (
     _: unknown,
-    args: { continentId: string; searchTerm: string }
+    args: { continentId: string; searchTerm: string },
   ) => {
     const { continentId, searchTerm } = args;
     const filter = {

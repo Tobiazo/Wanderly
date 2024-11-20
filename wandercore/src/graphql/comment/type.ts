@@ -1,10 +1,10 @@
-import { GraphQLInt, GraphQLObjectType, GraphQLString } from 'graphql';
-import { prisma } from '@/db';
-import { UserType } from '../user/type';
-import { CityType } from '../city/type';
+import { GraphQLInt, GraphQLObjectType, GraphQLString } from "graphql";
+import { prisma } from "@/db";
+import { UserType } from "../user/type";
+import { CityType } from "../city/type";
 
 export const CommentType: GraphQLObjectType = new GraphQLObjectType({
-  name: 'Comment',
+  name: "Comment",
   fields: () => ({
     id: { type: GraphQLInt },
     description: { type: GraphQLString },

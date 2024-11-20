@@ -120,27 +120,37 @@ To set up the core backend:
 
 Wanderly was created from an idea of a tool we’d love to use ourselves. We envisioned a platform that blends travel inspiration with practical details, making exploration engaging and accessible.
 
-### Design
+## Design
 
-In the very beginning of our project the group sat down and began with a  "crazy eights" brainstorming session to rapidly explore design ideas. This method allowed us to create and iterate on diverse concepts, which we then refined into our final design. 
+In the very beginning of our project the group sat down and began with a "crazy eights" brainstorming session to rapidly explore design ideas. This method allowed us to create and iterate on diverse concepts, which we then refined into our final design.
 
 At the start of each sprint, we dedicated time to brainstorming and reviewing the product, offering collective feedback on how we could improve the design. This ensured that we remained focused on the appearance of the application and continuously identified areas for improvement.
 
-### Project Management
+## Sustainabilty
 
-We created issues and linked PRs to them, ensuring traceability and clear objectives. Tasks were delegated based on each member’s strengths. We established clear milestones and assigned issues to them, making it easier to track our progress through each milestone. 
+We are using Redux as a state management tool, which lets us do less requests, and store the data we are fetching.
+This results in less data transmitted overall, and less energy required to run the servers.Additionally, images are bundled as static files and pre-compressed using WEBP compression, reducing energy-costs further.
 
-### Meetings
+Pagination supports sustainability by reducing the computational and energy resources needed to process and transmit large datasets. By delivering only small, relevant chunks of data at a time, it minimizes server load, network bandwidth usage, and client-side processing. This efficiency helps lower energy consumption, contributing to a more sustainable digital ecosystem.
+
+## Accessibility
+
+According to chrome's accessibility tests we are scoring 100/100 on accessibility. We are using a combination of aria-labels and title to ensure the website is functional on screen-readers as well. We are also using a variety of css selectors to ensure the website works on smaller viewports. Additionally we have implemented a hamburger menu, and changed the grid-display on mobile to ensure it works smooth.
+
+
+## Project Management
+
+We created issues and linked PRs to them, ensuring traceability and clear objectives. Tasks were delegated based on each member’s strengths. We established clear milestones and assigned issues to them, making it easier to track our progress through each milestone.
+
+## Meetings
 
 We held weekly meetings for collaboration and alignment, adding extra sessions as deadlines approached. These sessions allowed us to address blockers early and adapt our roadmap as needed. By working consistently throughout each sprint, we ensured steady progress and avoided last-minute rushes. This approach also strengthened our collaboration, as it kept us on the same page and made it easier to communicate throughout the sprint.
 
-### Challenges and improvements
+## Challenges and improvements
 
-Normalize redux state //TODO
+If we were to continue developing this product, we would focus more on expanding the filtering options. Since our data didn’t provide many filtering criteria, and we didn’t want to invest time adding more data, we kept the filtering options simple. Given more time, we could have either searched for a different data API with more comprehensive information or implemented the data ourselves. This would have allowed us to add features like tags for each city (e.g., "beach," "warm"), providing users with more filtering options.
 
-If we were to continue developing this product, we would focus more on expanding the filtering options. Since our data didn’t provide many filtering criteria, and we didn’t want to invest time adding more data, we kept the filtering options simple. Given more time, we could have either searched for a different data API with more comprehensive information or implemented the data ourselves. This would have allowed us to add features like tags for each city (e.g., "beach," "warm"), providing users with more filtering options. 
-
-### Reflection
+## Reflection
 
 We are satisfied with our result and proud of the product we have made. In the end, we successfully improved all the areas we aimed to address from Sprints 1 and 2 and even implemented more features than we initially anticipated.
 
@@ -158,7 +168,7 @@ We are satisfied with our result and proud of the product we have made. In the e
 
 &check; Detail page about cities
 
-&check;  Comments and reviews
+&check; Comments and reviews
 
 &check; "Your" page with favorite locations
 
@@ -166,9 +176,9 @@ We are satisfied with our result and proud of the product we have made. In the e
 
 &check; Improve detail page about cities
 
-&check;  Improve "Profile" page with favorite locations
+&check; Improve "Profile" page with favorite locations
 
-&check;  (Tests)
+&check; (Tests)
 
 ## Further Reading
 
@@ -177,13 +187,3 @@ You can read more about the modules in the README.md file in each module. For do
 - wandercore documentation: [README.md](/wandercore/README.md)
 
 - wanderly-webapp documentation: [README.md](/wanderly-webapp/README.md)
-
-## Sustainabilty
-
-We are using Redux as a state management tool, which lets us do less requests, and store the data we are fetching.
-This results in less data transmitted overall, and less energy required to run the servers.
-Additionally, images are bundled as static files and pre-compressed using JPG compression, reducing energy-costs further.
-
-## Accessibility
-
-According to chrome's accessibility tests we are scoring 100/100 on accessibility. We are using a combination of aria-labels and title to ensure the website is functional on screen-readers as well. We are also using a variety of css selectors to ensure the website works on smaller viewports. Additionally we have implemented a hamburger menu, and changed the grid-display on mobile to ensure it works smooth.

@@ -51,7 +51,7 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
 
       <Select onValueChange={setSortOrder}>
         <SelectTrigger className="m-2 w-32">
-          <SelectValue placeholder="Sort By"/>
+          <SelectValue placeholder="Sort By" />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
