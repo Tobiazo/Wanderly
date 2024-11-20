@@ -33,21 +33,11 @@ export const fetchCities = createAppAsyncThunk(
   },
 );
 
-export const fetchAllCities = createAppAsyncThunk(
-  'cities/fetchAllCities',
-  async () => {
-    const cities = await getAllCities();
-    return cities;
-  },
-  {
-    condition(_, api) {
-      const cityStatus = selectCityStatus(api.getState());
-      if (cityStatus !== 'idle') {
-        return false;
-      }
-    },
-  },
-);
+export const fetchAllCities = createAppAsyncThunk('cities/fetchAllCities', async () => {
+  const cities = await getAllCities();
+  return cities;
+});
+
 export const fetchCity = createAppAsyncThunk(
   'cities/fetchCity',
   async (name: string, { rejectWithValue }) => {
