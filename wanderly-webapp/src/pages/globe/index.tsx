@@ -41,7 +41,7 @@ const GlobePage = () => {
             lng: city.longitude,
             color: 'yellow',
           }))
-        : allCities.map((city) => ({
+        : allCities.slice(0, 12).map((city) => ({
             name: city.name,
             lat: city.latitude,
             lng: city.longitude,
