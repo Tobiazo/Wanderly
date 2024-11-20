@@ -136,7 +136,7 @@ const DestinationPage = () => {
 
       <Separator className="w-11/12 mx-auto my-4 bg-gray-200 dark:bg-white" />
 
-      <section className="flex flex-col gap-4 mx-auto w-4/5">
+      <section className="flex flex-col gap-4 mx-auto w-4/5 mb-4">
         {!user ? (
           <p className="text-center text-gray-500">You need to be logged in to leave a review!</p>
         ) : (
