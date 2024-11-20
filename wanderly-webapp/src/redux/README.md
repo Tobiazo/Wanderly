@@ -28,7 +28,7 @@ Authentication functions:
 Managing city-state functions:
 
 - `fetchCities`: Fetches a paginated list of cities based on specified filters.
-- `fetchAllCities`: Fetches all available cities without pagination.
+- `fetchAllCities`: Fetches all available cities without pagination if specified.
 - `fetchCity`Fetches detailed information about a specific city by its name.
 - `filterCities`: Similar to fetchCities, but specifically designed to fetch and filter cities based on the provided parameters.
 

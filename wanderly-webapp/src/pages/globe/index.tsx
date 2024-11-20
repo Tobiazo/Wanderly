@@ -12,6 +12,7 @@ import globeImage from '@/assets/earth-blue-marble.jpg';
 import globeBackgroundDark from '@/assets/night-sky.jpg';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
+import { PAGE_SIZE } from '@/components/gridViewComponents/cityGrid';
 
 type GlobeCountry = {
   name: string;
@@ -41,7 +42,7 @@ const GlobePage = () => {
             lng: city.longitude,
             color: 'yellow',
           }))
-        : allCities.slice(0, 12).map((city) => ({
+        : allCities.slice(0, PAGE_SIZE).map((city) => ({
             name: city.name,
             lat: city.latitude,
             lng: city.longitude,
@@ -52,10 +53,10 @@ const GlobePage = () => {
   }, [isLoggedIn, user, allCities]);
 
   useEffect(() => {
-    if (!isLoggedIn) {
+    if (!isLoggedIn && allCities?.length < PAGE_SIZE) {
       dispatch(fetchAllCities());
     }
-  }, [dispatch, isLoggedIn]);
+  }, [dispatch, isLoggedIn, allCities]);
 
   useEffect(() => {
     window.scrollTo(0, 0);

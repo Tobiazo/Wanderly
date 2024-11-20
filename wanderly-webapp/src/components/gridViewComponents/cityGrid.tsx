@@ -15,7 +15,7 @@ import BeatLoader from 'react-spinners/BeatLoader';
 import CityCardSkeleton from './skeleton/cityCardSkeleton';
 import CityListItemSkeleton from './skeleton/cityListItemSkeleton';
 import { useDebouncedCallback } from 'use-debounce';
-const PAGE_SIZE = 12;
+export const PAGE_SIZE = 12;
 
 const CityGrid = () => {
   const [continentFilter, setContinentFilter] = useState('');
