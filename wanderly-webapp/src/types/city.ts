@@ -43,7 +43,9 @@ export interface GetCityResponse {
 
 export interface GetAllCitiesResponse {
   data: {
-    cities: MinimalCity[] | null;
+    cities: {
+      cities: MinimalCity[] | null;
+    };
   };
   errors?: {
     message: string;
