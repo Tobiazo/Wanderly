@@ -14,6 +14,7 @@ import { useEffect } from 'react';
 
 interface CityGridHeaderDesktopProps {
   setSortOrder: (value: 'asc' | 'desc' | 'population-asc' | 'population-desc') => void;
+  sortOrder: 'asc' | 'desc' | 'population-asc' | 'population-desc';
   setContinentFilter: (value: string) => void;
   continentFilter: string;
   continents: Continent[];
@@ -23,6 +24,7 @@ interface CityGridHeaderDesktopProps {
 const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
   continents,
   setSortOrder,
+  sortOrder,
   setContinentFilter,
   continentFilter,
   applyFilter,
@@ -34,7 +36,7 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
 
   return (
     <section className="flex items-center" data-testid="desktop-header">
-      <Select onValueChange={setContinentFilter} aria-label="Select Continent">
+      <Select onValueChange={setContinentFilter} defaultValue={continentFilter} aria-label="Select Continent">
         <SelectTrigger
           className="w-52"
           aria-haspopup="listbox"
@@ -42,9 +44,7 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
           aria-controls="continent-listbox"
           aria-label="Select Continent"
         >
-          <SelectValue
-            placeholder={continentFilter && continentFilter !== 'none' ? continentFilter : 'Select Continent'}
-          />
+          <SelectValue placeholder="Select Continent" />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
@@ -66,7 +66,7 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
         </SelectContent>
       </Select>
 
-      <Select onValueChange={setSortOrder} aria-label="Select Sorting">
+      <Select onValueChange={setSortOrder} defaultValue={sortOrder} aria-label="Select Sorting">
         <SelectTrigger className="m-2 w-32" aria-label="Select Sorting">
           <SelectValue placeholder="Sort By" />
         </SelectTrigger>
