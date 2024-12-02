@@ -36,6 +36,7 @@ const GlobePage = () => {
   const globeRef = useRef<GlobeMethods | undefined>();
   const [selectedCountry, setSelectedCountry] = useState<GlobeCountry | null>(null);
   const [flightTime, setFlightTime] = useState<string | null>(null);
+  const [distance, setDistance] = useState<number | null>(null);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 1024);
   const [windowSize, setWindowSize] = useState<number>(window.innerWidth);
   const [showWantToVisit, setShowWantToVisit] = useState(false);
@@ -106,6 +107,7 @@ const GlobePage = () => {
     setSelectedCountry(label);
 
     const distance = haversineDistance(59.9139, 10.7522, label.lat, label.lng);
+    setDistance(distance);
     const flightTimeEstimate = distance / 900;
     const hours = Math.floor(flightTimeEstimate);
     const minutes = Math.round((flightTimeEstimate - hours) * 60);
@@ -115,6 +117,7 @@ const GlobePage = () => {
   const resetSelection = () => {
     setSelectedCountry(null);
     setFlightTime(null);
+    setDistance(null);
     if (globeRef.current) {
       globeRef.current.pointOfView({ lat: 0, lng: 0, altitude: 2 }, 700);
     }
@@ -204,6 +207,7 @@ const GlobePage = () => {
                     <DialogTitle className="text-lg font-bold w-full">Oslo to {selectedCountry.name}</DialogTitle>
                     <DialogDescription className="flex flex-col gap-1 w-full">
                       <span>Flight time from Oslo: {flightTime}</span>
+                      <span>Distance from Oslo: {distance?.toFixed(0)}km</span>
                       <span>Latitude: {selectedCountry.lat}</span>
                       <span>Longitude: {selectedCountry.lng}</span>
                       <Link to={`/project2/${selectedCountry.name}`}>
@@ -236,6 +240,7 @@ const GlobePage = () => {
                           const selectedCity = destinations.find((city) => city.name === value);
                           handleLabelClick(selectedCity as GlobeCountry);
                         }
+                        setIsDrawerOpen(false);
                       }}
                     >
                       <SelectTrigger>{selectedCountry ? selectedCountry.name : 'Select a city'}</SelectTrigger>
@@ -361,6 +366,7 @@ const GlobePage = () => {
                 <CardHeader className="text-lg font-bold">Oslo to {selectedCountry.name}</CardHeader>
                 <CardContent className="flex flex-col gap-1">
                   <span>Flight time from Oslo: {flightTime}</span>
+                  <span>Distance from Oslo: {distance?.toFixed(0)}km</span>
                   <span>Latitude: {selectedCountry.lat}</span>
                   <span>Longitude: {selectedCountry.lng}</span>
                   <Link to={`/project2/${selectedCountry.name}`}>
