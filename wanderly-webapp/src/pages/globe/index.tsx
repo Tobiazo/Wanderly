@@ -247,7 +247,7 @@ const GlobePage = () => {
                         {destinations
                           .filter((dest) => dest.name !== 'Oslo')
                           .map((city) => (
-                            <SelectItem key={city.name} value={city.name}>
+                            <SelectItem key={city.name} value={city.name} aria-label={city.name}>
                               {city.name}
                             </SelectItem>
                           ))}
@@ -316,7 +316,7 @@ const GlobePage = () => {
                       {destinations
                         .filter((dest) => dest.name !== 'Oslo')
                         .map((city) => (
-                          <SelectItem key={city.name} value={city.name}>
+                          <SelectItem key={city.name} value={city.name} aria-label={city.name}>
                             {city.name}
                           </SelectItem>
                         ))}
