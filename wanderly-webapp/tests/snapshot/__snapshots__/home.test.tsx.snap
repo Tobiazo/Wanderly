@@ -110,8 +110,10 @@ exports[`App Component > should match the snapshot 1`] = `
                 >
                   <button
                     aria-autocomplete="none"
-                    aria-controls="radix-:r0:"
+                    aria-controls="continent-listbox"
                     aria-expanded="false"
+                    aria-haspopup="listbox"
+                    aria-label="Select Continent"
                     class="flex h-10 items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 w-52"
                     data-placeholder=""
                     data-state="closed"
@@ -146,6 +148,7 @@ exports[`App Component > should match the snapshot 1`] = `
                     aria-autocomplete="none"
                     aria-controls="radix-:r1:"
                     aria-expanded="false"
+                    aria-label="Select Sorting"
                     class="flex h-10 items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 m-2 w-32"
                     data-placeholder=""
                     data-state="closed"
