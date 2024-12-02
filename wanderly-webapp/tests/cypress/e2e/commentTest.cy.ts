@@ -22,7 +22,7 @@ describe('Comment tests', () => {
     cy.contains('Amsterdam').should('be.visible');
 
     // Write a comment
-    cy.get('input#description').type(commentText);
+    cy.get('textarea[name="description"]').type(commentText);
 
     // Click the correct rating star
     cy.get('label')
@@ -38,20 +38,20 @@ describe('Comment tests', () => {
     cy.contains('DefaultUser').should('be.visible');
 
     // Edit the comment
-    cy.get('button[aria-label="edit"]').click();
-    cy.get('input#edit-description').clear().type(updatedCommentText);
+    cy.get('button[title="edit"]').click();
+    cy.get('textarea[name="description"]').clear().type(updatedCommentText);
     cy.get('label')
       .eq(updatedRatingValue - 1)
       .find('svg')
       .click();
-    cy.get('button[aria-label="save"]').click();
+    cy.get('button[type="submit"]').click();
 
     // Verify the updated comment exists
     cy.contains(updatedCommentText).should('be.visible');
     cy.contains('DefaultUser').should('be.visible');
 
     // Delete the comment
-    cy.get('button[aria-label="Delete"]').click();
+    cy.get('button[title="delete"]').click();
 
     // Verify the comment is removed
     cy.contains(updatedCommentText).should('not.exist');
