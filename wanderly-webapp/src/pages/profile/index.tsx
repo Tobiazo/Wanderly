@@ -95,17 +95,18 @@ const Profile = () => {
         <h1 className="md:text-3xl text-2xl ">
           Welcome back, <span className="font-semibold">{user?.username}</span>!
         </h1>
-        {!isMobile && (<Button
-          asChild
-          className="w-40"
-          variant="destructive"
-          onClick={async () => {
-            dispatch(userLoggedOut());
-          }}
-        >
-          <Link to={pathUrl('/')}>Logout</Link>
-        </Button>
-      )}
+        {!isMobile && (
+          <Button
+            asChild
+            className="w-40"
+            variant="destructive"
+            onClick={async () => {
+              dispatch(userLoggedOut());
+            }}
+          >
+            <Link to={pathUrl('/')}>Logout</Link>
+          </Button>
+        )}
       </section>
       <article className="text-center pt-4 md:pt-10 flex flex-col md:flex-row gap-4">
         <Card className="bg-slate-200 dark:bg-gray-900 flex-1">

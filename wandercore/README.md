@@ -89,6 +89,12 @@ Looking at our mutations, we have a login, logout and signup mutation. The login
 
 This authentiaction process also alows us to verify the user both on the frontend and in the backend, only allowing certain mutations if you are logged in.
 
+## Size of the seed-file
+
+The seed file and current production environment contain 47 destinations. The application is fully scalable to accommodate a much larger dataset. However, we deliberately kept the initial dataset relatively small due to specific constraints in formatting and the unavailability of high-quality, consistent image data for all potential destinations that fit our needs.
+
+A larger dataset would require comprehensive image resources to ensure an engaging and cohesive user experience, and should probably be integrated with the dataset we already used for the other parts of the city-data. Without sufficient visual data, maintaining the same aesthetical level across the platform would be difficult. While AI-generated images could fill this gap, we opted not to rely on them to ensure authenticity.
+
 ## GraphQL Query Types
 
 Underneath you can see a list of the different types we are using in our backend.
@@ -330,7 +336,7 @@ The _search term_ filters on all the city name, country name and city descriptio
 
 #### Example Query With Arguments
 
-```json
+```graphql
 query {
   cities(
     name: "Paris",
@@ -388,7 +394,7 @@ Retrieves a list of all countries.
 
 #### Example Query of Countries
 
-```json
+```graphql
 query {
   countries {
     name
@@ -434,7 +440,7 @@ Returns ContinentsType [ ]
 
 #### Example Query of Continents
 
-```json
+```graphql
 query{
   continents {
     name

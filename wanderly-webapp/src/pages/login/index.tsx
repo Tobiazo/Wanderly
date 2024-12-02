@@ -6,11 +6,14 @@ import loginBg from '@/assets/login_bg.jpg';
 const LoginPage = () => {
   return (
     <article className="overflow-hidden h-screen">
-      <img
-        alt="City nightscape"
-        src={loginBg}
-        className="absolute inset-0 w-auto min-w-full h-full object-cover opacity-80 scale-115 -z-10"
-      />
+      <div className="absolute inset-0 -z-10">
+        <img
+          alt="City nightscape"
+          src={loginBg}
+          className="w-auto min-w-full h-full object-cover opacity-60 scale-115"
+        />
+        <div className="absolute inset-0 bg-black bg-opacity-30"></div>
+      </div>
 
       <section className="relative flex h-full items-center justify-center w-full">
         <Card className="bg-opacity-90 dark:bg-opacity-80 md:w-1/3 md:min-w-96">
