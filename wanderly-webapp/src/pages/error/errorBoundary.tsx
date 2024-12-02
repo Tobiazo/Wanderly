@@ -2,7 +2,7 @@ import { ReactNode } from 'react';
 import { useErrorBoundary } from '@/hooks/useErrorBoundary';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import loginBg from '@/assets/login_bg.jpg';
+import loginBg from '@/assets/login-bg.jpg';
 
 interface ErrorBoundaryProps {
   children: ReactNode;

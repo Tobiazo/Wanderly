@@ -3,7 +3,7 @@ import { SignUpForm } from '@/pages/signup/signupForm';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import { pathUrl } from '@/lib/utils';
-import loginBg from '@/assets/login_bg.jpg';
+import loginBg from '@/assets/login-bg.jpg';
 
 const SignupPage = () => {
   return (

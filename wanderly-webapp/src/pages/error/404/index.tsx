@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useNavigate } from 'react-router-dom';
-import loginBg from '@/assets/login_bg.jpg';
+import loginBg from '@/assets/login-bg.jpg';
 
 const NotFound = () => {
   const navigate = useNavigate();

@@ -46,6 +46,7 @@ const GlobePage = () => {
   const dispatch = useAppDispatch();
   const allCities = useAppSelector(selectAllCities);
 
+  //Set destinations based on radio button if logged in, or show as many as page_size otherwise.
   const destinations = useMemo(() => {
     const userDestinations =
       isLoggedIn && user?.wantToVisitCity && showWantToVisit
@@ -65,6 +66,7 @@ const GlobePage = () => {
     return [{ name: 'Oslo', lat: 59.911491, lng: 10.757933, color: 'red' }, ...userDestinations];
   }, [isLoggedIn, user, allCities, showWantToVisit]);
 
+  //Only dispatch if the state does not have enough cities already.
   useEffect(() => {
     if (allCities?.length < PAGE_SIZE) {
       dispatch(fetchAllCities());
@@ -75,6 +77,7 @@ const GlobePage = () => {
     window.scrollTo(0, 0);
   }, []);
 
+  //Update window size due to canvas having to dirty resize
   const handleResize = useDebouncedCallback(() => {
     setWindowSize(window.innerWidth);
     setIsMobile(window.innerWidth < 1024);
@@ -96,6 +99,7 @@ const GlobePage = () => {
     }
   }, [isMobile]);
 
+  //Handle clicks on the globe the same as an update to the select menu.
   const handleLabelClick = (label: GlobeCountry) => {
     if (!label) return;
 
@@ -147,6 +151,7 @@ const GlobePage = () => {
       ]
     : [];
 
+  //Avoid arcs clipping through the globe.
   const arcAltitude = (arc: ArcData) => {
     const minAltitude = 0.1;
     const maxAltitude = 0.5;
@@ -192,6 +197,7 @@ const GlobePage = () => {
         />
       </section>
 
+      {/*We want to show different overlays to avoid covering the globe on mobile due to small viewport*/}
       {isMobile ? (
         <>
           <div className="w-full flex flex-col absolute z-50  bottom-4">

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { City } from '@/types/city';
-import goldenGateImage from '@/assets/goldenGateBridge.jpg';
+import goldenGateImage from '@/assets/golden-gate-bridge.jpg';
 import CityCardSkeleton from './skeleton/cityCardSkeleton';
 
 interface CityCardProps {
