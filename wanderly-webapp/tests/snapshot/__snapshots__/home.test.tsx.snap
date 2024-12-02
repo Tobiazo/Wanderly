@@ -1,0 +1,207 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`App Component > should match the snapshot 1`] = `
+<DocumentFragment>
+  <div
+    class="flex flex-col w-full"
+  >
+    <div
+      class="bg-transparent dark:bg-black/40 absolute inset-0 w-full h-full"
+    >
+      <img
+        alt="A scenic view of Iceland"
+        class="absolute inset-0 ease-in-out w-full h-screen object-cover transition-opacity duration-1000 opacity-100"
+        src="/project2/src/assets/iceland.jpg"
+      />
+      <img
+        alt="A scenic view of Iceland"
+        class="absolute inset-0 ease-in-out w-full h-screen object-cover transition-opacity duration-1000 opacity-0"
+        src="/project2/src/assets/norway.jpg"
+      />
+      <img
+        alt="A scenic view of Iceland"
+        class="absolute inset-0 ease-in-out w-full h-screen object-cover transition-opacity duration-1000 opacity-0"
+        src="/project2/src/assets/india.jpg"
+      />
+    </div>
+    <section
+      class="container relative h-screen"
+    >
+      <section
+        class="absolute top-2/3 flex flex-col gap-8 w-full items-center md:items-start"
+      >
+        <section
+          class="flex flex-col md:flex-row items-center text-white text-6xl"
+        >
+          <p
+            class="mr-2"
+          >
+            Discover
+          </p>
+          <div
+            class="Typewriter"
+            data-testid="typewriter-wrapper"
+          >
+            <span
+              class="Typewriter__wrapper"
+            />
+            <span
+              class="Typewriter__cursor"
+            >
+              |
+            </span>
+          </div>
+        </section>
+        <a
+          class="inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-accent hover:text-accent-foreground h-10 bg-white/90 dark:bg-black/80 cursor-pointer text-3xl px-12 py-8 text-black dark:text-white w-fit group inline-flex items-center"
+          href="city-grid"
+        >
+          <section
+            class="flex items-center space-x-2"
+          >
+            <span>
+              Explore
+            </span>
+            <svg
+              class="transition-transform duration-300 group-hover:translate-x-1"
+              fill="currentColor"
+              height="1em"
+              stroke="currentColor"
+              stroke-width="0"
+              viewBox="0 0 448 512"
+              width="1em"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"
+              />
+            </svg>
+          </section>
+        </a>
+      </section>
+    </section>
+    <section
+      class="flex-grow flex justify-center items-start p-4 container mx-auto py-20"
+    >
+      <div
+        class="w-full flex flex-grow items-start"
+      >
+        <article
+          class="flex flex-col w-full items-center min-h-screen"
+        >
+          <section
+            class="flex flex-col my-4 w-full items-center"
+          >
+            <section
+              class="flex items-center gap-4 w-full z-20"
+            >
+              <input
+                class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 flex-grow"
+                data-cy="search-input"
+                name="Search field"
+                placeholder="Search"
+              />
+              <section
+                class="flex gap-2 items-center"
+              >
+                <section
+                  class="flex items-center"
+                  data-testid="desktop-header"
+                >
+                  <button
+                    aria-autocomplete="none"
+                    aria-controls="radix-:r0:"
+                    aria-expanded="false"
+                    class="flex h-10 items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 w-52"
+                    data-placeholder=""
+                    data-state="closed"
+                    dir="ltr"
+                    role="combobox"
+                    type="button"
+                  >
+                    <span
+                      style="pointer-events: none;"
+                    >
+                      Select Continent
+                    </span>
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-chevron-down h-4 w-4 opacity-50"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="m6 9 6 6 6-6"
+                      />
+                    </svg>
+                  </button>
+                  <button
+                    aria-autocomplete="none"
+                    aria-controls="radix-:r1:"
+                    aria-expanded="false"
+                    class="flex h-10 items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1 m-2 w-32"
+                    data-placeholder=""
+                    data-state="closed"
+                    dir="ltr"
+                    role="combobox"
+                    type="button"
+                  >
+                    <span
+                      style="pointer-events: none;"
+                    >
+                      Sort By
+                    </span>
+                    <svg
+                      aria-hidden="true"
+                      class="lucide lucide-chevron-down h-4 w-4 opacity-50"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="m6 9 6 6 6-6"
+                      />
+                    </svg>
+                  </button>
+                </section>
+                <button
+                  class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/80 dark:hover:bg-primary/80 h-10 px-4 py-2"
+                  data-testid="tw-button"
+                >
+                  Toggle View
+                </button>
+              </section>
+            </section>
+          </section>
+          <p
+            class="mb-2"
+          >
+             Showing 0 results 
+          </p>
+          <section
+            class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 w-full"
+          />
+          <span
+            class="text-2xl mt-8"
+          >
+            No cities found for the search ""
+          </span>
+        </article>
+      </div>
+    </section>
+  </div>
+</DocumentFragment>
+`;

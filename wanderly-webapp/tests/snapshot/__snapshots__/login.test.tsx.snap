@@ -1,0 +1,101 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`LoginPage Component > should match the snapshot 1`] = `
+<DocumentFragment>
+  <article
+    class="overflow-hidden h-screen"
+  >
+    <img
+      alt="City nightscape"
+      class="absolute inset-0 w-auto min-w-full h-full object-cover opacity-80 scale-115 -z-10"
+      src="/project2/src/assets/login_bg.jpg"
+    />
+    <section
+      class="relative flex h-full items-center justify-center w-full"
+    >
+      <div
+        class="rounded-lg border bg-card text-card-foreground shadow-sm bg-opacity-90 dark:bg-opacity-80 md:w-1/3 md:min-w-96"
+      >
+        <div
+          class="flex flex-col space-y-1.5 p-6"
+        >
+          <h3
+            class="text-2xl font-semibold leading-none tracking-tight"
+          >
+            Log in
+          </h3>
+          <p
+            class="text-sm text-muted-foreground"
+          >
+            Log in to Wanderly!
+          </p>
+        </div>
+        <div
+          class="p-6 pt-0"
+        >
+          <form
+            class="space-y-8"
+          >
+            <div
+              class="space-y-2"
+            >
+              <label
+                class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                for=":r0:-form-item"
+              >
+                Username
+              </label>
+              <input
+                aria-describedby=":r0:-form-item-description"
+                aria-invalid="false"
+                class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                id=":r0:-form-item"
+                name="username"
+                placeholder="Enter anything to continue"
+                value=""
+              />
+              <p
+                class="text-sm text-muted-foreground"
+                id=":r0:-form-item-description"
+              >
+                This is your public display name.
+              </p>
+            </div>
+            <div
+              class="space-y-2 hidden"
+            >
+              <label
+                class="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                for=":r1:-form-item"
+              >
+                Password
+              </label>
+              <input
+                aria-describedby=":r1:-form-item-description"
+                aria-invalid="false"
+                class="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                id=":r1:-form-item"
+                name="password"
+                placeholder="**********"
+                type="password"
+                value="12345678"
+              />
+            </div>
+            <button
+              class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/80 dark:hover:bg-primary/80 h-10 px-4 py-2 w-full"
+              type="submit"
+            >
+              Log in
+            </button>
+          </form>
+        </div>
+        <div
+          class="items-center p-6 pt-0 flex justify-center"
+        >
+          Don't have an account?
+        </div>
+      </div>
+    </section>
+  </article>
+</DocumentFragment>
+`;
