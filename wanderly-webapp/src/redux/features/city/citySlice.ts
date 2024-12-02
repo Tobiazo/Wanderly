@@ -136,7 +136,11 @@ const citySlice = createSlice({
         const city = action.payload.data.city;
         state.status = 'success';
         if (city) {
-          state.cities = [city];
+          const cityExists = state.cities.some((existingCity) => existingCity.name === city.name);
+          if (!cityExists) {
+            state.cities.push(city);
+          }
+          state.cities.sort((a, b) => a.name.localeCompare(b.name));
         }
       })
       .addCase(fetchCity.rejected, (state) => {

@@ -13,11 +13,17 @@ import globeBackgroundDark from '@/assets/night-sky.jpg';
 import { Button } from '@/components/ui/button';
 import { PAGE_SIZE } from '@/components/gridViewComponents/cityGrid';
 import BeatLoader from 'react-spinners/BeatLoader';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { InfoIcon, Shuffle } from 'lucide-react';
 import { Drawer, DrawerContent, DrawerOverlay } from '@/components/ui/drawer';
 import { Link } from 'react-router-dom';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
 
 type GlobeCountry = {
   name: string;
@@ -59,7 +65,7 @@ const GlobePage = () => {
   }, [isLoggedIn, user, allCities, showWantToVisit]);
 
   useEffect(() => {
-    if (!isLoggedIn && allCities?.length < PAGE_SIZE) {
+    if (allCities?.length < PAGE_SIZE) {
       dispatch(fetchAllCities());
     }
   }, [dispatch, isLoggedIn, allCities]);
@@ -185,9 +191,36 @@ const GlobePage = () => {
 
       {isMobile ? (
         <>
-          <Button onClick={() => setIsDrawerOpen(true)} className="absolute bottom-0 w-full z-50">
-            Select Destination
-          </Button>
+          <div className="w-full flex flex-col absolute z-50  bottom-4">
+            {selectedCountry && flightTime && (
+              <Dialog>
+                <DialogTrigger asChild>
+                  <Button variant="secondary" className=" w-4/5 mx-auto">
+                    Read More
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="w-4/5 rounded-lg p-4">
+                  <DialogHeader>
+                    <DialogTitle className="text-lg font-bold w-full">Oslo to {selectedCountry.name}</DialogTitle>
+                    <DialogDescription className="flex flex-col gap-1 w-full">
+                      <span>Flight time from Oslo: {flightTime}</span>
+                      <span>Latitude: {selectedCountry.lat}</span>
+                      <span>Longitude: {selectedCountry.lng}</span>
+                      <Link to={`/project2/${selectedCountry.name}`}>
+                        <Button variant="default" className="mt-4">
+                          Explore {selectedCountry.name}
+                        </Button>
+                      </Link>
+                    </DialogDescription>
+                  </DialogHeader>
+                </DialogContent>
+              </Dialog>
+            )}
+            <Button onClick={() => setIsDrawerOpen(true)} className="mx-auto mt-2 w-4/5">
+              Select Destination
+            </Button>
+          </div>
+
           <Drawer open={isDrawerOpen} onClose={() => setIsDrawerOpen(false)}>
             <DrawerOverlay />
             <DrawerContent>
@@ -254,21 +287,6 @@ const GlobePage = () => {
                   </CardContent>
                 </Card>
               </section>
-              {selectedCountry && flightTime && (
-                <section className="p-4">
-                  <Card className="flex flex-col items-center text-left justify-start">
-                    <CardHeader className="text-lg font-bold w-full">Oslo to {selectedCountry.name}</CardHeader>
-                    <CardContent className="flex flex-col gap-1 w-full">
-                      <span>Flight time from Oslo: {flightTime}</span>
-                      <span>Latitude: {selectedCountry.lat}</span>
-                      <span>Longitude: {selectedCountry.lng}</span>
-                      <Link to={`/project2/${selectedCountry.name}`}>
-                        <Button variant="default">Read more</Button>
-                      </Link>
-                    </CardContent>
-                  </Card>
-                </section>
-              )}
             </DrawerContent>
           </Drawer>
         </>
