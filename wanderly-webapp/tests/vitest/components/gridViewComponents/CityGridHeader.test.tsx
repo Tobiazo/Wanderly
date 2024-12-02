@@ -23,6 +23,7 @@ describe('CityGridHeader', () => {
     toggleView: false,
     setSearchTerm: mockSetSearchTerm,
     applyFilter: mockApplyFilter,
+    searchTerm: '',
   };
 
   it('renders the mobile header on small screens', () => {
