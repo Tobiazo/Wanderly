@@ -12,8 +12,8 @@ import { useSession } from '@/hooks/useSession';
 const links = [
   { name: 'Home', url: '/' },
   { name: 'Profile', url: '/profile' },
-  { name: 'Login', url: '/login' },
   { name: 'Globus', url: '/globe' },
+  { name: 'Login', url: '/login' },
 ];
 
 export default function NavbarMobile() {
@@ -47,8 +47,8 @@ export default function NavbarMobile() {
             ))}
           {user ? (
             <Button
-              variant="ghost"
-              className="p-2 text-xl h-[60px]"
+              variant="destructive"
+              className="p-2 text-xl h-[60px] w-full my-4"
               onClick={async () => {
                 await dispatch(userLoggedOut());
                 setOpen(false);

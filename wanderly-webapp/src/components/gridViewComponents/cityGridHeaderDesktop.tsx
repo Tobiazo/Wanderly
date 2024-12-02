@@ -37,6 +37,7 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
       <Select onValueChange={setContinentFilter}>
         <SelectTrigger className="w-52">
           <SelectValue
+            aria-label="Select Continent"
             placeholder={continentFilter && continentFilter !== 'none' ? continentFilter : 'Select Continent'}
           />
         </SelectTrigger>

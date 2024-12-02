@@ -58,10 +58,10 @@ const DestinationPage = () => {
   };
 
   useEffect(() => {
-    if (cityName) {
+    if (!city && cityName) {
       dispatch(fetchCity(cityName));
     }
-  }, [dispatch, cityStatus, cityName]);
+  }, [dispatch, cityStatus, cityName, city]);
 
   useEffect(() => {
     if (cityName) {
