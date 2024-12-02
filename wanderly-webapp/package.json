@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "tests": "npx cypress run && cd tests && vitest",
     "test:watch": "vitest --watch",
+    "test:vitest": "vitest",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest --coverage",
     "prettier": "npx prettier '**/*.{js,ts,tsx,css,md,yml}' --write",

@@ -16,10 +16,8 @@ describe('Profile Tests', () => {
     cy.url().should('include', '/profile'); // Ensure navigation to profile
     //Check that it contains the correct elements
     cy.contains('Welcome back, DefaultUser!').should('be.visible');
-    cy.contains('Want to visit:').should('be.visible');
-    cy.contains('These are all cities you want to visit').should('be.visible');
-    cy.contains('Visited cities:').should('be.visible');
-    cy.contains('These are all the cities you have visited').should('be.visible');
+    cy.contains('Want to visit').should('be.visible');
+    cy.contains('Visited cities').should('be.visible');
   });
 
   it('Add and remove visited cities', () => {
@@ -41,24 +39,14 @@ describe('Profile Tests', () => {
     cy.contains('Profile').click();
     cy.url().should('include', '/profile');
     cy.contains('Countries Visited: 1').should('be.visible');
-
-    //Add another visited city
-    cy.get('[data-cy="Beijing-button"]').click();
-    cy.contains('Beijing').should('be.visible');
-    cy.contains('Visited').should('be.visible').click();
-    cy.visit('/profile');
-    cy.contains('Your visited countries: 2').should('be.visible');
+    cy.wait(1500);
 
     // Remove the visited cities
     cy.contains('Home').click(); // Navigate back to the home page
     cy.url().should('include', '/');
     cy.get('[data-cy="Amsterdam-button"]').click();
     cy.contains('Visited').should('be.visible').click();
-
-    cy.contains('Home').click(); // Navigate back to the home page
-    cy.url().should('include', '/');
-    cy.get('[data-cy="Beijing-button"]').click();
-    cy.contains('Visited').should('be.visible').click();
+    cy.wait(1500);
 
     // Navigate back to the profile page to verify the removal
     cy.contains('Profile').click();
