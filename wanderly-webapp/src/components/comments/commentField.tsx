@@ -101,6 +101,7 @@ export function CommentInput({ cityName, review }: CommentInputProps) {
             <FormField
               control={form.control}
               name="description"
+              data-cy="description"
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Review</FormLabel>

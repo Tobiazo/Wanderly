@@ -49,6 +49,7 @@ describe('Homepage Test', () => {
 
   it('Filter by continent: Africa', () => {
     cy.visit('/');
+    cy.wait(5000);
     cy.contains('Select Continent').click();
     cy.focused().type('{downarrow}{enter}');
     cy.contains('Cairo');

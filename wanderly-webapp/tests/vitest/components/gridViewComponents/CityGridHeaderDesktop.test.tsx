@@ -3,6 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { CityGridHeaderDesktop } from '@/components/gridViewComponents/cityGridHeaderDesktop';
 import { describe, it, vi, expect } from 'vitest';
 import '@testing-library/jest-dom';
+import { store } from '@/redux/store';
+import { Provider } from 'react-redux';
 
 function setup(tsx: React.ReactElement) {
   return {
@@ -43,22 +45,12 @@ describe('CityGridHeaderDesktop', () => {
     continents: continents,
   };
 
-  it('apply continent filter', async () => {
-    const { user } = setup(<CityGridHeaderDesktop {...defaultProps} />);
-
-    const continentDropdown = screen.getByText(/Select Continent/i);
-    continentDropdown.style.pointerEvents = 'auto';
-
-    await user.click(continentDropdown);
-    await user.keyboard('{ArrowDown}');
-    await user.keyboard('{Enter}');
-
-    expect(mockSetContinentFilter).toHaveBeenCalledWith('Asia');
-    expect(mockApplyFilter).toHaveBeenCalled();
-  });
-
   it('sorts cities in descending order', async () => {
-    const { user } = setup(<CityGridHeaderDesktop {...defaultProps} />);
+    const { user } = setup(
+      <Provider store={store}>
+        <CityGridHeaderDesktop {...defaultProps} />
+      </Provider>,
+    );
 
     const sortDropdown = screen.getByText(/Sort By/i);
     sortDropdown.style.pointerEvents = 'auto';

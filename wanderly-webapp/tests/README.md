@@ -40,4 +40,6 @@ E2E tests are designed to mimic how an actual user interacts with the applicatio
 
 In contrast, component tests focus on isolated units, which often misses out on interactions between components and the full system. While individual components may function as expected in isolation, there can still be integration issues or unexpected behavior when they work together. E2E testing allows us to catch these issues before they reach production.
 
+Using mocking in our components that integrate with redux proved to be difficult. Redux themselves also recommend using E2E tests. We are aware of various packages such as [redux mock store](https://github.com/reduxjs/redux-mock-store?tab=readme-ov-file), however, these are deprecated and not recommended by the redux team.
+
 These are the main reasons we chose to prioritize E2E testing.
