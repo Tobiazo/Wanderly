@@ -18,9 +18,11 @@ import { useDebouncedCallback } from 'use-debounce';
 export const PAGE_SIZE = 12;
 
 const CityGrid = () => {
-  const [continentFilter, setContinentFilter] = useState('');
-  const [sortOrder, setSortOrder] = useState<'asc' | 'desc' | 'population-asc' | 'population-desc'>('asc');
-  const [searchTerm, setSearchTerm] = useState('');
+  const [continentFilter, setContinentFilter] = useState(sessionStorage.getItem('continentFilter') ?? '');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc' | 'population-asc' | 'population-desc'>(
+    (sessionStorage.getItem('sortOrder') as 'asc' | 'desc' | 'population-asc' | 'population-desc') ?? 'asc',
+  );
+  const [searchTerm, setSearchTerm] = useState(sessionStorage.getItem('searchTerm') ?? '');
   const [, setCurrentPage] = useState(0);
   const [toggleView, setToggleView] = useState(true);
   const [showSkeleton, setShowSkeleton] = useState(false);
@@ -100,6 +102,8 @@ const CityGrid = () => {
         searchTerm,
       }),
     );
+    sessionStorage.setItem('sortOrder', sortOrder);
+    sessionStorage.setItem('continentFilter', continentFilter);
   }, 25);
 
   useEffect(() => {
@@ -118,6 +122,7 @@ const CityGrid = () => {
           toggleView={toggleView}
           setToggleView={setToggleView}
           setSearchTerm={setSearchTerm}
+          searchTerm={searchTerm}
           applyFilter={debouncedApplyFilter}
         />
       </section>
