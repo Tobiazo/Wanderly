@@ -1,7 +1,7 @@
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { LoginForm } from '@/pages/login/loginForm';
 import { Button } from '@/components/ui/button';
-import loginBg from '@/assets/login_bg.jpg';
+import loginBg from '@/assets/login-bg.jpg';
 
 const LoginPage = () => {
   return (
