@@ -1,18 +1,24 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { useSession } from '@/hooks/useSession';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { pathUrl } from '@/lib/utils';
 import { ContinentChart } from './continentChart';
 import { useTheme } from '@/components/themeProvider';
 import { CityCard } from '@/components/gridViewComponents/cityCard';
 import ProfileMap from './ProfileMap';
+import { Button } from '@/components/ui/button.tsx';
+import { useAppDispatch } from '@/redux/hooks';
+import { userLoggedOut } from '@/redux/features/auth/authSlice';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
 
 const LIGHT_COLORS = ['#FF1493', '#FF69B4', '#FF4500', '#FF6347', '#FFA07A', '#FF8C00', '#FFD700'];
 const DARK_COLORS = ['#00008B', '#003366', '#2F4F4F', '#006400', '#228B22', '#4B0082', '#191970'];
 
 const Profile = () => {
   const { user, userStatus } = useSession();
+  const dispatch = useAppDispatch();
+  const isMobile = useMediaQuery();
   const { theme } = useTheme();
   const navigate = useNavigate();
   const [stats, setStats] = useState({
@@ -84,9 +90,24 @@ const Profile = () => {
   }, [user, countriesVisited]);
 
   return (
-    <article className="min-h-screen text-center pt-44 pb-10">
-      <h1 className="font-bold text-xl">Welcome back, {user?.username}!</h1>
-      <article className="text-center pt-10 flex flex-col md:flex-row gap-4">
+    <article className="min-h-screen text-center pt-24 md:pt-40 pb-10">
+      <section className="md:flex md:flex-row md:justify-between mx-4">
+        <h1 className="md:text-3xl text-2xl ">
+          Welcome back, <span className="font-semibold">{user?.username}</span>!
+        </h1>
+        {!isMobile && (<Button
+          asChild
+          className="w-40"
+          variant="destructive"
+          onClick={async () => {
+            dispatch(userLoggedOut());
+          }}
+        >
+          <Link to={pathUrl('/')}>Logout</Link>
+        </Button>
+      )}
+      </section>
+      <article className="text-center pt-4 md:pt-10 flex flex-col md:flex-row gap-4">
         <Card className="bg-slate-200 dark:bg-gray-900 flex-1">
           <CardHeader>
             <CardTitle>Statistics</CardTitle>
