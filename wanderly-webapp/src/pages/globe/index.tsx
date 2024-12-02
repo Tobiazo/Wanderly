@@ -11,9 +11,13 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import globeImage from '@/assets/earth-blue-marble.jpg';
 import globeBackgroundDark from '@/assets/night-sky.jpg';
 import { Button } from '@/components/ui/button';
-import { Link } from 'react-router-dom';
 import { PAGE_SIZE } from '@/components/gridViewComponents/cityGrid';
 import BeatLoader from 'react-spinners/BeatLoader';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { InfoIcon, Shuffle } from 'lucide-react';
+import { Drawer, DrawerContent, DrawerOverlay } from '@/components/ui/drawer';
+import { Link } from 'react-router-dom';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 type GlobeCountry = {
   name: string;
@@ -26,17 +30,18 @@ const GlobePage = () => {
   const globeRef = useRef<GlobeMethods | undefined>();
   const [selectedCountry, setSelectedCountry] = useState<GlobeCountry | null>(null);
   const [flightTime, setFlightTime] = useState<string | null>(null);
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 1024);
   const [windowSize, setWindowSize] = useState<number>(window.innerWidth);
+  const [showWantToVisit, setShowWantToVisit] = useState(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   const { user, isLoggedIn, userStatus } = useSession();
   const dispatch = useAppDispatch();
-
   const allCities = useAppSelector(selectAllCities);
 
   const destinations = useMemo(() => {
     const userDestinations =
-      isLoggedIn && user?.wantToVisitCity
+      isLoggedIn && user?.wantToVisitCity && showWantToVisit
         ? user.wantToVisitCity.map((city) => ({
             name: city.name,
             lat: city.latitude,
@@ -51,7 +56,7 @@ const GlobePage = () => {
           }));
 
     return [{ name: 'Oslo', lat: 59.911491, lng: 10.757933, color: 'red' }, ...userDestinations];
-  }, [isLoggedIn, user, allCities]);
+  }, [isLoggedIn, user, allCities, showWantToVisit]);
 
   useEffect(() => {
     if (!isLoggedIn && allCities?.length < PAGE_SIZE) {
@@ -65,7 +70,7 @@ const GlobePage = () => {
 
   const handleResize = useDebouncedCallback(() => {
     setWindowSize(window.innerWidth);
-    setIsMobile(window.innerWidth < 768);
+    setIsMobile(window.innerWidth < 1024);
   }, 300);
 
   useEffect(() => {
@@ -178,57 +183,177 @@ const GlobePage = () => {
         />
       </section>
 
-      <aside className="container relative h-screen flex flex-col pointer-events-none">
-        <section className="z-50 flex flex-col lg:flex-row justify-between items-center lg:items-start w-full h-full my-40 mx-1">
-          <section className="pointer-events-auto">
-            <Card className="w-fit max-w-xs">
-              <CardHeader className="text-lg font-bold">See how far it is to your favorite destinations</CardHeader>
-              <CardContent className="flex flex-col gap-1">
-                <Select
-                  onValueChange={(value) => {
-                    if (value === 'reset') {
-                      resetSelection();
-                    } else {
-                      const selectedCity = destinations.find((city) => city.name === value);
-                      handleLabelClick(selectedCity as GlobeCountry);
-                    }
-                  }}
-                >
-                  <SelectTrigger className="max-w-xs min-w-xs">
-                    {selectedCountry ? selectedCountry.name : 'Select a city'}
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="reset">{'Select a city'}</SelectItem>
-                    <SelectItem key={'Oslo'} value={'Oslo'} disabled>
-                      🏠Oslo
-                    </SelectItem>
-                    {destinations
-                      .filter((dest) => dest.name !== 'Oslo')
-                      .map((city) => (
-                        <SelectItem key={city.name} value={city.name}>
-                          {city.name}
+      {isMobile ? (
+        <>
+          <Button onClick={() => setIsDrawerOpen(true)} className="absolute bottom-0 w-full z-50">
+            Select Destination
+          </Button>
+          <Drawer open={isDrawerOpen} onClose={() => setIsDrawerOpen(false)}>
+            <DrawerOverlay />
+            <DrawerContent>
+              <section className="p-4 flex flex-col items-center justify-center">
+                <Card className="w-full">
+                  <CardHeader className="text-lg font-bold">See how far it is to your next destination!</CardHeader>
+                  <CardContent className="flex flex-col gap-1">
+                    <Select
+                      onValueChange={(value) => {
+                        if (value === 'reset') {
+                          resetSelection();
+                        } else {
+                          const selectedCity = destinations.find((city) => city.name === value);
+                          handleLabelClick(selectedCity as GlobeCountry);
+                        }
+                      }}
+                    >
+                      <SelectTrigger>{selectedCountry ? selectedCountry.name : 'Select a city'}</SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="reset">{'Select a city'}</SelectItem>
+                        <SelectItem key={'Oslo'} value={'Oslo'} disabled>
+                          🏠Oslo
                         </SelectItem>
-                      ))}
-                  </SelectContent>
-                </Select>
-              </CardContent>
-            </Card>
+                        {destinations
+                          .filter((dest) => dest.name !== 'Oslo')
+                          .map((city) => (
+                            <SelectItem key={city.name} value={city.name}>
+                              {city.name}
+                            </SelectItem>
+                          ))}
+                      </SelectContent>
+                    </Select>
+                    {isLoggedIn && (
+                      <section className="flex flex-row mt-2">
+                        <RadioGroup
+                          value={showWantToVisit ? 'wantToVisit' : 'allCities'}
+                          onValueChange={(value) => {
+                            setShowWantToVisit(value === 'wantToVisit');
+                            setSelectedCountry(null);
+                          }}
+                          className="flex gap-4 items-center"
+                        >
+                          <div className="flex items-center gap-2">
+                            <RadioGroupItem
+                              id="allCities"
+                              value="allCities"
+                              className="text-sm"
+                              aria-label="Show All Cities"
+                            />
+                            <label htmlFor="allCities">All Cities</label>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <RadioGroupItem
+                              id="wantToVisit"
+                              value="wantToVisit"
+                              className="text-sm"
+                              aria-label="Show Want To Visit"
+                            />
+                            <label htmlFor="wantToVisit">Want To Visit</label>
+                          </div>
+                        </RadioGroup>
+                      </section>
+                    )}
+                  </CardContent>
+                </Card>
+              </section>
+              {selectedCountry && flightTime && (
+                <section className="p-4">
+                  <Card className="flex flex-col items-center text-left justify-start">
+                    <CardHeader className="text-lg font-bold w-full">Oslo to {selectedCountry.name}</CardHeader>
+                    <CardContent className="flex flex-col gap-1 w-full">
+                      <span>Flight time from Oslo: {flightTime}</span>
+                      <span>Latitude: {selectedCountry.lat}</span>
+                      <span>Longitude: {selectedCountry.lng}</span>
+                      <Link to={`/project2/${selectedCountry.name}`}>
+                        <Button variant="default">Read more</Button>
+                      </Link>
+                    </CardContent>
+                  </Card>
+                </section>
+              )}
+            </DrawerContent>
+          </Drawer>
+        </>
+      ) : (
+        <aside className="container relative h-screen flex flex-col pointer-events-none">
+          <section className="z-50 flex flex-row justify-between items-start w-full h-full my-40 mx-1">
+            <section className="pointer-events-auto">
+              <Card className="w-fit max-w-xs">
+                <CardHeader className="text-lg font-bold">See how far it is to your next destination!</CardHeader>
+                <CardContent className="flex flex-col gap-1">
+                  <Select
+                    onValueChange={(value) => {
+                      if (value === 'reset') {
+                        resetSelection();
+                      } else {
+                        const selectedCity = destinations.find((city) => city.name === value);
+                        handleLabelClick(selectedCity as GlobeCountry);
+                      }
+                    }}
+                  >
+                    <SelectTrigger>{selectedCountry ? selectedCountry.name : 'Select a city'}</SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="reset">{'Select a city'}</SelectItem>
+                      <SelectItem key={'Oslo'} value={'Oslo'} disabled>
+                        🏠Oslo
+                      </SelectItem>
+                      {destinations
+                        .filter((dest) => dest.name !== 'Oslo')
+                        .map((city) => (
+                          <SelectItem key={city.name} value={city.name}>
+                            {city.name}
+                          </SelectItem>
+                        ))}
+                    </SelectContent>
+                  </Select>
+                  {isLoggedIn && (
+                    <section className="flex flex-row mt-2">
+                      <RadioGroup
+                        value={showWantToVisit ? 'wantToVisit' : 'allCities'}
+                        onValueChange={(value) => {
+                          setShowWantToVisit(value === 'wantToVisit');
+                          setSelectedCountry(null);
+                        }}
+                        className="flex gap-4 items-center"
+                      >
+                        <div className="flex items-center gap-2">
+                          <RadioGroupItem
+                            id="allCities"
+                            value="allCities"
+                            className="text-sm"
+                            aria-label="Show All Cities"
+                          />
+                          <label htmlFor="allCities">All Cities</label>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <RadioGroupItem
+                            id="wantToVisit"
+                            value="wantToVisit"
+                            className="text-sm"
+                            aria-label="Show Want To Visit"
+                          />
+                          <label htmlFor="wantToVisit">Want To Visit</label>
+                        </div>
+                      </RadioGroup>
+                    </section>
+                  )}
+                </CardContent>
+              </Card>
+            </section>
+            {selectedCountry && flightTime && (
+              <Card className="w-fit max-w-xs mr-4 pointer-events-auto">
+                <CardHeader className="text-lg font-bold">Oslo to {selectedCountry.name}</CardHeader>
+                <CardContent className="flex flex-col gap-1">
+                  <span>Flight time from Oslo: {flightTime}</span>
+                  <span>Latitude: {selectedCountry.lat}</span>
+                  <span>Longitude: {selectedCountry.lng}</span>
+                  <Link to={`/project2/${selectedCountry.name}`}>
+                    <Button variant="default">Read more</Button>
+                  </Link>
+                </CardContent>
+              </Card>
+            )}
           </section>
-          {selectedCountry && flightTime && (
-            <Card className="w-fit max-w-xs mr-4 pointer-events-auto">
-              <CardHeader className="text-lg font-bold">Oslo to {selectedCountry.name}</CardHeader>
-              <CardContent className="flex flex-col gap-1">
-                <span>Flight time from Oslo: {flightTime}</span>
-                <span>Latitude: {selectedCountry.lat}</span>
-                <span>Longitude: {selectedCountry.lng}</span>
-                <Link to={`/project2/${selectedCountry.name}`}>
-                  <Button variant="default">Read more</Button>
-                </Link>
-              </CardContent>
-            </Card>
-          )}
-        </section>
-      </aside>
+        </aside>
+      )}
     </article>
   );
 };
