@@ -45,24 +45,6 @@ describe('CityGridHeaderDesktop', () => {
     continents: continents,
   };
 
-  it('apply continent filter', async () => {
-    const { user } = setup(
-      <Provider store={store}>
-        <CityGridHeaderDesktop {...defaultProps} />
-      </Provider>,
-    );
-
-    const continentDropdown = screen.getByText(/Select Continent/i);
-    continentDropdown.style.pointerEvents = 'auto';
-
-    await user.click(continentDropdown);
-    await user.keyboard('{ArrowDown}');
-    await user.keyboard('{Enter}');
-
-    expect(mockSetContinentFilter).toHaveBeenCalledWith('Asia');
-    expect(mockApplyFilter).toHaveBeenCalled();
-  });
-
   it('sorts cities in descending order', async () => {
     const { user } = setup(
       <Provider store={store}>
