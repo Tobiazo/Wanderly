@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '../ui/button';
 import { City } from '@/types/city';
 import { Card, CardContent, CardFooter, CardHeader } from '../ui/card';
-import goldenGateImage from '@/assets/goldenGateBridge.jpg';
+import goldenGateImage from '@/assets/golden-gate-bridge.jpg';
 
 const CityListItem = ({ city }: { city: City }) => {
   const navigate = useNavigate();
