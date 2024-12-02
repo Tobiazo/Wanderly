@@ -34,21 +34,29 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
 
   return (
     <section className="flex items-center" data-testid="desktop-header">
-      <Select onValueChange={setContinentFilter}>
-        <SelectTrigger className="w-52">
+      <Select onValueChange={setContinentFilter} aria-label="Select Continent">
+        <SelectTrigger
+          className="w-52"
+          aria-haspopup="listbox"
+          aria-expanded={!!continentFilter}
+          aria-controls="continent-listbox"
+          aria-label="Select Continent"
+        >
           <SelectValue
-            aria-label="Select Continent"
             placeholder={continentFilter && continentFilter !== 'none' ? continentFilter : 'Select Continent'}
           />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            <SelectItem value="none">All Continents</SelectItem>
+            <SelectItem value="none" aria-label="All Continents">
+              All Continents
+            </SelectItem>
             {continents.map((continent) => (
               <SelectItem
                 key={continent.name}
                 value={continent.name}
                 disabled={!allowedFilters.continents?.map((e) => e.continentId).includes(continent.name)}
+                aria-label={`${continent.name} (${allowedFilters.continents?.find((e) => e.continentId === continent.name)?.count ?? 0})`}
               >
                 {continent.name} ({allowedFilters.continents?.find((e) => e.continentId === continent.name)?.count ?? 0}
                 )
@@ -58,18 +66,26 @@ const CityGridHeaderDesktop: React.FC<CityGridHeaderDesktopProps> = ({
         </SelectContent>
       </Select>
 
-      <Select onValueChange={setSortOrder}>
-        <SelectTrigger className="m-2 w-32">
+      <Select onValueChange={setSortOrder} aria-label="Select Sorting">
+        <SelectTrigger className="m-2 w-32" aria-label="Select Sorting">
           <SelectValue placeholder="Sort By" />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
-            <SelectLabel>Alphabetic</SelectLabel>
-            <SelectItem value="asc">A to Z</SelectItem>
-            <SelectItem value="desc">Z to A</SelectItem>
-            <SelectLabel>Population</SelectLabel>
-            <SelectItem value="population-asc">Low to High</SelectItem>
-            <SelectItem value="population-desc">High to Low</SelectItem>
+            <SelectLabel id="alphabetic-label">Alphabetic</SelectLabel>
+            <SelectItem value="asc" aria-label="Sort A to Z">
+              A to Z
+            </SelectItem>
+            <SelectItem value="desc" aria-label="Sort Z to A">
+              Z to A
+            </SelectItem>
+            <SelectLabel id="population-label">Population</SelectLabel>
+            <SelectItem value="population-asc" aria-label="Sort Low to High">
+              Low to High
+            </SelectItem>
+            <SelectItem value="population-desc" aria-label="Sort High to Low">
+              High to Low
+            </SelectItem>
           </SelectGroup>
         </SelectContent>
       </Select>
