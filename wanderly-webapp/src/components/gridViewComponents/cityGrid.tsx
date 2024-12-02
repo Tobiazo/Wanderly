@@ -46,13 +46,13 @@ const CityGrid = () => {
           currentPage: page,
           continent: continentFilter === 'none' ? '' : continentFilter,
           sortOrder,
-          searchTerm: '',
+          searchTerm,
         }),
       );
 
       loadingRef.current = false;
     },
-    [dispatch, continentFilter, sortOrder],
+    [dispatch, continentFilter, sortOrder, searchTerm],
   );
 
   //Only show skeletons if the page has been loading for 250 ms, to avoid flickering when searching or filtering (with a good connection).
