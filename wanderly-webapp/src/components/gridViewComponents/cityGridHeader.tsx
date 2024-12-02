@@ -20,6 +20,7 @@ interface CityGridHeaderProps {
   continentFilter: string;
   toggleView: boolean;
   setSearchTerm: (value: string) => void;
+  searchTerm: string;
   applyFilter: () => void;
 }
 const CityGridHeader: React.FC<CityGridHeaderProps> = ({
@@ -30,6 +31,7 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
   setToggleView,
   toggleView,
   setSearchTerm,
+  searchTerm,
   applyFilter,
 }) => {
   const dispatch = useAppDispatch();
@@ -46,12 +48,14 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
 
   const debounce = useDebouncedCallback((value: string) => {
     setSearchTerm(value);
+    sessionStorage.setItem('searchTerm', value);
     applyFilter();
   }, 200);
 
   return (
     <section className="flex items-center gap-4 w-full z-20">
       <Input
+        defaultValue={searchTerm}
         name="Search field"
         placeholder="Search"
         className="flex-grow"
@@ -74,6 +78,7 @@ const CityGridHeader: React.FC<CityGridHeaderProps> = ({
           <CityGridHeaderDesktop
             applyFilter={applyFilter}
             setSortOrder={setSortOrder}
+            sortOrder={sortOrder}
             setContinentFilter={setContinentFilter}
             continentFilter={continentFilter}
             continents={continents}
